@@ -277,18 +277,13 @@ html.dark .dropdown-button.active .dropdown-arrow {
 }
 
 .dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    width: 100%;
+    position: fixed;
     background-color: white;
     border: 1px solid #e2e8f0;
     border-top: none;
     border-radius: 0 0 0.375rem 0.375rem;
-    margin-top: -1px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    z-index: 10;
+    z-index: 9999;
     max-height: 240px;
     overflow-y: auto;
     animation: slideDown 0.2s ease;

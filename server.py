@@ -1711,6 +1711,18 @@ class ThreadingHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     allow_reuse_address = True
     daemon_threads = True
 
+    def handle_error(self, request, client_address):
+        import sys
+        exc_type = sys.exc_info()[0]
+        # Ignora erros de conexão abortada pelo cliente (normais em navegadores)
+        if exc_type in (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            return
+        # Ignora WinError 10053 / 10054 (Windows: conexão encerrada pelo cliente)
+        exc_val = sys.exc_info()[1]
+        if exc_val and hasattr(exc_val, 'winerror') and exc_val.winerror in (10053, 10054):
+            return
+        super().handle_error(request, client_address)
+
 
 if __name__ == "__main__":
     try:

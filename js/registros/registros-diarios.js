@@ -231,6 +231,15 @@ export class RegistrosManager {
             }
         });
 
+        // Fechar dropdowns ao rolar a página
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.action-dropdown .dropdown-menu:not(.hidden)').forEach(menu => {
+                menu.classList.add('hidden');
+                const button = menu.closest('.action-dropdown')?.querySelector('.dropdown-button');
+                if (button) button.classList.remove('active');
+            });
+        }, { capture: true, passive: true });
+
         // Inicia verificação inicial de solicitações pendentes
         this.checkPendingRequests();
         setInterval(() => this.checkPendingRequests(), 10000);
@@ -1177,6 +1186,15 @@ export class RegistrosManager {
                 menu.classList.add('hidden');
                 dropdownButton.classList.remove('active');
             } else {
+                const btnRect = dropdownButton.getBoundingClientRect();
+                // backdrop-filter em .theme-glass-panel cria um novo bloco contentor para
+                // position:fixed, então coordenadas fixas são relativas a esse painel, não à viewport.
+                // Subtraímos a posição do painel para compensar.
+                const glassPanel = dropdownButton.closest('.theme-glass-panel');
+                const panelRect = glassPanel ? glassPanel.getBoundingClientRect() : { top: 0, left: 0 };
+                menu.style.top = `${btnRect.bottom - panelRect.top}px`;
+                menu.style.left = `${btnRect.left - panelRect.left}px`;
+                menu.style.width = `${btnRect.width}px`;
                 menu.classList.remove('hidden');
                 dropdownButton.classList.add('active');
             }

@@ -44,7 +44,7 @@ keystore.properties
 # android/  # Uncomment to ignore entire android folder
 .env
 
-# Dados sensíveis - Sistema Offline
+# Dados sensíveis e gerados em tempo de execução - NÃO commitar
 dados/auth/.key
 dados/auth/.jwt_secret
 dados/auth/tokens.json
@@ -60,9 +60,24 @@ dados/relatorios/*.txt
 dados/relatorios/*.pdf
 dados/qrcodes/*.png
 
+# Arquivos de dados do navegador/runtime
+dados/navegador/*.json
+dados/navegador/clientes/*.json
+dados/navegador/registros/*.json
+dados/imagens/*
+
 # Desktop data files (generated at runtime)
 dados/desktop/*.json
-dados/navegador/clientes/*.json
+
+# Banco de dados local e arquivos gerados
+database.db
+*.db
+*.db-shm
+*.db-wal
+
+# Pacotes gerados
+Bicicletario_Portatil.zip
+*.zip
 
 # Manter apenas estrutura de diretórios (add .gitkeep files se necessário)
 # dados/auth/

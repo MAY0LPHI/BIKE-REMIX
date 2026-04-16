@@ -19,3 +19,8 @@ bcrypt
 cryptography
 flask
 flask-cors
+argon2-cffi
+bcrypt
+cryptography
+flask
+flask-cors

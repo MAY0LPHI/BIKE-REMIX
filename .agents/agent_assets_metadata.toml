@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "F76YjuVUU_eeo4xO6_gg9"
+uri = "file://Bicicletario_Portatil.zip"
+type = "unspecified"
+title = "Bicicletário Portátil - VERSÃO FINAL com style.css"
+
+[[outputs]]
+id = "Jm4De9ww6IjqrCrl-Q9tM"
+uri = "file://DOCUMENTACAO.md"
+type = "text"
+title = "Documentação Completa do Bicicletário"

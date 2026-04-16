@@ -18,8 +18,14 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "server.py" (
-    echo [ERRO] Arquivo server.py nao encontrado!
+if exist "iniciar.py" (
+    set START_CMD=python iniciar.py
+    echo [OK] Versao protegida detectada
+) else if exist "server.py" (
+    set START_CMD=python server.py
+    echo [OK] Versao original detectada
+) else (
+    echo [ERRO] Arquivos do sistema nao encontrados!
     echo Execute este script dentro da pasta do projeto.
     echo.
     pause
@@ -29,18 +35,33 @@ if not exist "server.py" (
 echo [OK] Python encontrado
 echo [OK] Pasta do projeto correta
 echo.
+echo Liberando portas 5000 e 5001...
+
+:: Encerra processos nas portas de forma mais rapida
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":5000 " ^| findstr "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":5001 " ^| findstr "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
+
 echo Iniciando servidor...
 echo.
 
-:: Tenta encerrar processos nas portas 5000 e 5001
-for /f "tokens=5" %%a in ('netstat -aon ^| find ":5000" ^| find "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
-for /f "tokens=5" %%a in ('netstat -aon ^| find ":5001" ^| find "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
+start /B %START_CMD%
 
-start /B python server.py
+:: Aguarda servidor ficar pronto verificando a porta (mais rapido que espera fixa)
+set TENTATIVAS=0
+:AGUARDAR
+set /a TENTATIVAS+=1
+timeout /t 1 /nobreak >nul
+netstat -ano | findstr ":5000 " | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    if %TENTATIVAS% lss 30 (
+        echo Aguardando servidor... [%TENTATIVAS%s]
+        goto AGUARDAR
+    ) else (
+        echo [AVISO] Servidor demorou para responder, abrindo mesmo assim...
+    )
+)
 
-timeout /t 6 /nobreak >nul
-
-echo [OK] Servidor iniciado!
+echo [OK] Servidor pronto!
 echo.
 echo Abrindo navegador em http://localhost:5000
 echo.

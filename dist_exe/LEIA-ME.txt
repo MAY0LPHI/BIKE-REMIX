@@ -1,0 +1,16 @@
+BICICLETÁRIO - Sistema de Gerenciamento
+========================================
+
+Como usar:
+  1. Abra a pasta e clique duas vezes em "Bicicletario.exe"
+  2. O sistema irá abrir automaticamente no seu navegador
+  3. Para encerrar, feche a janela preta que aparece no fundo
+
+Dados:
+  - Todos os dados ficam salvos na pasta "dados/" ao lado do .exe
+  - Faça backup desta pasta regularmente
+
+Credenciais padrão:
+  - Dono:        CELO123 / CELO123
+  - Admin:       admin / admin123
+  - Funcionário: Funcionario / 1234

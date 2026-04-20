@@ -2120,6 +2120,13 @@
                     e.stopPropagation();
                     this.toggle();
                 };
+                this.handleMenuClick = (e) => {
+                    const option = e.target.closest('.dropdown-option');
+                    if (option) {
+                        e.stopPropagation();
+                        this.selectOption(option);
+                    }
+                };
                 this.init();
             }
 
@@ -2139,15 +2146,11 @@
                     this.button.addEventListener('click', this.handleToggle);
                 }
 
-                // Adiciona listener de clique em cada opção do dropdown
-                this.options.forEach(option => {
-                    const handler = (e) => {
-                        e.stopPropagation();
-                        this.selectOption(option);
-                    };
-                    option.removeEventListener('click', handler);
-                    option.addEventListener('click', handler);
-                });
+                // Usa delegação de evento no menu para evitar stacking de listeners nas opções
+                if (this.menu) {
+                    this.menu.removeEventListener('click', this.handleMenuClick);
+                    this.menu.addEventListener('click', this.handleMenuClick);
+                }
 
                 // Fecha o dropdown ao clicar fora dele
                 document.removeEventListener('click', this.handleClickOutside);

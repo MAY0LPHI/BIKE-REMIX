@@ -1314,6 +1314,9 @@ export class ConfiguracaoManager {
                 const bikesJsonRaw = get('bikes_json');
                 const comentariosRaw = get('comentarios');
 
+                const bikesJsonRaw = get('bikes_json');
+                const comentariosRaw = get('comentarios');
+
                 if (!clientMap.has(cpf)) {
                     clientMap.set(cpf, { nome: nomeRaw, cpf, telefone, categoria, bikes: [], comentarios: [] });
                 } else {
@@ -1370,7 +1373,7 @@ export class ConfiguracaoManager {
 
         const clientMap = new Map();
 
-        const SKIP_SHEET_PATTERNS = [/orientaç/i, /procedimento/i, /^planilha\d/i, /instrução/i];
+        const SKIP_SHEET_PATTERNS = [/^\d{2}_\d{2}_\d{4}$/, /orientaç/i, /procedimento/i, /^planilha\d/i, /instrução/i];
 
         if (fileData.type === 'xlsx') {
             const sheetsToProcess = fileData.sheets.filter(s => !SKIP_SHEET_PATTERNS.some(p => p.test(s.name)));

@@ -79,6 +79,8 @@ export class DadosManager {
             deleteCategoriasCount: document.getElementById('delete-categorias-count'),
             deleteDataBtn: document.getElementById('delete-data-btn'),
             deleteStatus: document.getElementById('delete-status'),
+            btnMarcarSemTelefone: document.getElementById('btn-marcar-sem-telefone'),
+            manutencaoTelefoneStatus: document.getElementById('manutencao-telefone-status'),
         };
         this.init();
     }
@@ -139,6 +141,9 @@ export class DadosManager {
         }
         if (this.elements.deleteDataBtn) {
             this.elements.deleteDataBtn.addEventListener('click', () => this.handleDeleteData());
+        }
+        if (this.elements.btnMarcarSemTelefone) {
+            this.elements.btnMarcarSemTelefone.addEventListener('click', () => this.handleMarcarSemTelefone());
         }
 
         this.updateDeleteCounts();
@@ -1667,5 +1672,56 @@ export class DadosManager {
         if (sectionApagarDados) {
             sectionApagarDados.style.display = canLimparDados ? '' : 'none';
         }
+    }
+
+    async handleMarcarSemTelefone() {
+        const statusEl = this.elements.manutencaoTelefoneStatus;
+        if (!statusEl) return;
+
+        const clientes = this.app.data.clients || [];
+        const semTelefone = clientes.filter(c => !c.telefone || !c.telefone.replace(/\D/g, ''));
+
+        if (semTelefone.length === 0) {
+            statusEl.innerHTML = '<p class="text-green-600 dark:text-green-400">Todos os clientes já possuem número de telefone cadastrado.</p>';
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 5000);
+            return;
+        }
+
+        const COMENTARIO = 'Atualizar número de telefone — sem registro na planilha principal';
+        const currentSession = Auth.getCurrentSession();
+        const usuario = currentSession?.username || 'Sistema';
+        const dataAgora = new Date().toISOString();
+
+        let marcados = 0;
+        for (const client of semTelefone) {
+            if (!client.comentarios) client.comentarios = [];
+            const jatem = client.comentarios.some(c => c.texto === COMENTARIO);
+            if (!jatem) {
+                client.comentarios.push({
+                    id: Utils.generateUUID(),
+                    usuario,
+                    data: dataAgora,
+                    texto: COMENTARIO
+                });
+                await Storage.saveClient(client);
+                marcados++;
+            }
+        }
+
+        logAction('manutencao', 'clientes', null, {
+            acao: 'marcar_sem_telefone',
+            total: semTelefone.length,
+            marcados
+        });
+
+        const msg = marcados > 0
+            ? `${marcados} cliente(s) marcado(s) com comentário de atualização de telefone.`
+            : `Todos os ${semTelefone.length} cliente(s) sem telefone já tinham o comentário.`;
+
+        statusEl.innerHTML = `<p class="text-amber-600 dark:text-amber-400 font-medium">${msg}</p>
+            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">Total sem telefone: ${semTelefone.length} cliente(s)</p>`;
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 8000);
     }
 }

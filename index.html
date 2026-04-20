@@ -1195,6 +1195,24 @@
                                 <div id="import-system-status" class="hidden text-sm"></div>
                             </div>
                         </div>
+
+                        <div id="section-manutencao-dados" class="theme-glass-panel p-6 rounded-2xl">
+                            <h2 class="text-lg font-semibold mb-4 flex items-center text-slate-800 dark:text-slate-100">
+                                <i data-lucide="wrench" class="mr-2 h-5 w-5 text-amber-600 dark:text-amber-400"></i>
+                                Manutenção de Dados
+                            </h2>
+                            <div class="space-y-3">
+                                <div class="theme-glass-table-row backdrop-blur-md p-3 rounded-md">
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">Verificar telefones ausentes</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-500 mt-1">Localiza todos os clientes sem número de telefone e adiciona um comentário solicitando atualização.</p>
+                                </div>
+                                <button type="button" id="btn-marcar-sem-telefone"
+                                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500 transition-colors">
+                                    Marcar Clientes sem Telefone
+                                </button>
+                                <div id="manutencao-telefone-status" class="hidden text-sm"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="section-apagar-dados" class="mt-8">

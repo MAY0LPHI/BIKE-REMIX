@@ -467,12 +467,22 @@ export class DadosManager {
                     } else {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, { type: 'array' });
-                        const sheetName = workbook.SheetNames.includes('CADASTROS')
-                            ? 'CADASTROS'
-                            : workbook.SheetNames[0];
-                        const sheet = workbook.Sheets[sheetName];
-                        const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
-                        resolve(jsonData);
+
+                        const skipPatterns = [/orientaç/i, /procedimento/i, /^planilha\d/i, /instrução/i];
+                        let sheetNames = workbook.SheetNames.filter(
+                            name => !skipPatterns.some(p => p.test(name))
+                        );
+                        if (sheetNames.includes('CADASTROS')) {
+                            sheetNames = ['CADASTROS', ...sheetNames.filter(n => n !== 'CADASTROS')];
+                        }
+
+                        const allRows = [];
+                        for (const name of sheetNames) {
+                            const sheet = workbook.Sheets[name];
+                            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
+                            allRows.push(...rows);
+                        }
+                        resolve(allRows);
                     }
                 } catch (error) {
                     reject(error);

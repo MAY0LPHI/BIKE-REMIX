@@ -3,7 +3,7 @@
  * Provides offline support and caching strategies
  */
 
-const CACHE_NAME = 'bicicletario-cache-v17';
+const CACHE_NAME = 'bicicletario-cache-v18';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

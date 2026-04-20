@@ -467,8 +467,11 @@ export class DadosManager {
                     } else {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, { type: 'array' });
-                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                        const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                        const sheetName = workbook.SheetNames.includes('CADASTROS')
+                            ? 'CADASTROS'
+                            : workbook.SheetNames[0];
+                        const sheet = workbook.Sheets[sheetName];
+                        const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
                         resolve(jsonData);
                     }
                 } catch (error) {
@@ -486,59 +489,116 @@ export class DadosManager {
         });
     }
 
+    _detectColumns(rows) {
+        for (let i = 0; i < Math.min(rows.length, 10); i++) {
+            const row = rows[i];
+            if (!row || !row.length) continue;
+            const norm = row.map(c => String(c || '').toLowerCase().replace(/\s+/g, ' ').trim());
+
+            const nomeIdx = norm.findIndex(c => c === 'nome completo' || c === 'nome');
+            const cpfIdx = norm.findIndex(c => c.includes('documento') || c === 'cpf' || c.includes('cpf'));
+
+            if (nomeIdx >= 0 && cpfIdx >= 0) {
+                return {
+                    headerRow: i,
+                    nome: nomeIdx,
+                    cpf: cpfIdx,
+                    telefone: norm.findIndex(c => c.includes('telefone') || c.includes('fone') || c.includes('cel')),
+                    categoria: norm.findIndex(c => c === 'qra' || c === 'categoria' || c.includes('categor')),
+                    modelo: norm.findIndex(c => c.includes('modelo') || c.includes('marca')),
+                    cor: norm.findIndex(c => c === 'cor'),
+                    tipo: norm.findIndex(c => c === 'bicicleta' || c === 'tipo')
+                };
+            }
+
+            const legacyNome = norm.findIndex(c => c === 'nome' || c === 'name');
+            const legacyCpf = norm.findIndex(c => c === 'cpf' || c === 'documento');
+            if (legacyNome === 0 && legacyCpf >= 1) {
+                return {
+                    headerRow: i,
+                    nome: 0,
+                    telefone: 1,
+                    cpf: 2,
+                    categoria: 3,
+                    modelo: -1,
+                    cor: -1,
+                    tipo: -1
+                };
+            }
+        }
+        return { headerRow: -1, nome: 0, telefone: 1, cpf: 2, categoria: 3, modelo: -1, cor: -1, tipo: -1 };
+    }
+
     processImportData(rows) {
         let imported = 0;
         const categoriasExistentes = Storage.loadCategorias();
         let categoriasDirty = false;
-
         const existingCpfs = new Set(this.app.data.clients.map(c => c.cpf.replace(/\D/g, '')));
 
-        rows.forEach((row, index) => {
-            if (index === 0 && (row[0]?.toLowerCase().includes('nome') || row[0]?.toLowerCase().includes('name'))) {
-                return;
-            }
+        const col = this._detectColumns(rows);
+        const dataStart = col.headerRow + 1;
 
-            if (row.length >= 3 && row[0] && row[2]) {
-                const nome = String(row[0]).trim().toUpperCase();
-                const telefoneRaw = String(row[1] || '').trim();
-                const telefone = telefoneRaw.replace(/\D/g, '');
-                const cpf = String(row[2]).replace(/\D/g, '');
-                const categoriaRaw = row.length >= 4 ? String(row[3] || '').trim().toUpperCase() : '';
+        const batchByCpf = new Map();
 
+        for (let i = dataStart; i < rows.length; i++) {
+            const row = rows[i];
+            if (!row || row.length < 2) continue;
+
+            const nome = String(row[col.nome] || '').trim().toUpperCase();
+            const cpfRaw = String(row[col.cpf] || '').replace(/\D/g, '');
+
+            if (!nome || !cpfRaw || !Utils.validateCPF(cpfRaw)) continue;
+            if (existingCpfs.has(cpfRaw)) continue;
+
+            const telefoneRaw = col.telefone >= 0 ? String(row[col.telefone] || '') : '';
+            const telefone = telefoneRaw.replace(/\D/g, '');
+            const categoriaRaw = col.categoria >= 0 ? String(row[col.categoria] || '').trim().toUpperCase() : '';
+            const modelo = col.modelo >= 0 ? String(row[col.modelo] || '').trim() : '';
+            const cor = col.cor >= 0 ? String(row[col.cor] || '').trim() : '';
+            const tipo = col.tipo >= 0 ? String(row[col.tipo] || '').trim() : '';
+
+            if (!batchByCpf.has(cpfRaw)) {
                 let categoria = '';
                 if (categoriaRaw) {
-                    if (categoriaRaw in categoriasExistentes) {
-                        categoria = categoriaRaw;
-                    } else {
+                    if (!(categoriaRaw in categoriasExistentes)) {
                         categoriasExistentes[categoriaRaw] = Storage.getDefaultEmoji(categoriaRaw);
                         categoriasDirty = true;
-                        categoria = categoriaRaw;
                     }
+                    categoria = categoriaRaw;
                 }
-
-                if (nome && cpf && Utils.validateCPF(cpf)) {
-                    if (!existingCpfs.has(cpf)) {
-                        const newClient = {
-                            id: Utils.generateUUID(),
-                            nome: nome,
-                            cpf: cpf,
-                            telefone: telefone,
-                            categoria: categoria,
-                            comentarios: [],
-                            bicicletas: []
-                        };
-                        this.app.data.clients.push(newClient);
-                        existingCpfs.add(cpf);
-                        imported++;
-                    }
-                }
+                batchByCpf.set(cpfRaw, {
+                    id: Utils.generateUUID(),
+                    nome,
+                    cpf: cpfRaw,
+                    telefone,
+                    categoria,
+                    comentarios: [],
+                    bicicletas: []
+                });
             }
-        });
+
+            const modeloFinal = modelo || tipo || '';
+            const marcaFinal = modelo || '';
+            if (modeloFinal || cor) {
+                batchByCpf.get(cpfRaw).bicicletas.push({
+                    id: Utils.generateUUID(),
+                    modelo: modeloFinal,
+                    marca: marcaFinal,
+                    cor: cor,
+                    foto: null
+                });
+            }
+        }
+
+        for (const [cpf, client] of batchByCpf) {
+            this.app.data.clients.push(client);
+            existingCpfs.add(cpf);
+            imported++;
+        }
 
         if (categoriasDirty) {
             Storage.saveCategorias(categoriasExistentes);
         }
-
         if (this.app.configuracaoManager) {
             this.app.configuracaoManager.renderCategorias();
         }

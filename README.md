@@ -1,134 +1,181 @@
-# 🚲 Sistema de Gerenciamento de Bicicletário
+# 🚲 Bicicletário — Shopping Boulevard V.V.
 
-**Sistema completo para gestão de estacionamento de bicicletas** | Versão 3.2 (Clean Code & Documentação)
+**Sistema completo de gerenciamento de estacionamento de bicicletas** | Versão 6.2.0
 
-[![Replit](https://img.shields.io/badge/Executar-Replit-blue)](https://replit.com)
+[![Versão](https://img.shields.io/badge/versão-6.2.0-blue)](https://github.com/MAY0LPHI/BICICLET)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-yellow)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Doc](https://img.shields.io/badge/Documenta%C3%A7%C3%A3o-100%25%20PT--BR-yellow.svg)](#)
+[![Docs](https://img.shields.io/badge/docs-PT--BR-orange)](DOCUMENTACAO.md)
 
 ---
 
 ## 📋 Sobre o Projeto
 
-Sistema web profissional para gerenciamento de bicicletários, desenvolvido para **BICICLETARIO SHOP. BOULEVARD V.V.**, com funcionalidades completas de cadastro, controle de acesso, auditoria e relatórios.
-
-### ✨ Principais Funcionalidades
-
-- ✅ **Gerenciamento de Clientes** - Cadastro completo com validação de CPF e categorização.
-- ✅ **Controle de Bicicletas** - Registro detalhado com múltiplas bikes por cliente.
-- ✅ **Registros de Entrada/Saída** - Sistema de controle de acesso com histórico.
-- ✅ **Sistema de Permissões** - Perfis hierárquicos (Dono, Admin, Funcionário).
-- ✅ **Auditoria Completa** - Rastreamento de todas as ações do sistema.
-- ✅ **Exportação/Importação** - Backup completo em CSV/Excel/JSON.
-- ✅ **Temas e Personalização** - Temas Claro/Escuro e Cores Personalizadas.
-- ✅ **Categorias Personalizadas** - Organize clientes por tipo de serviço com ícones.
-- ✅ **Sistema de Pernoite** - Controle especial para bikes que ficam durante a noite.
-- ✅ **🎮 Módulo de Jogos** - Sistema de entretenimento com Ranking e Conquistas.
-- ✅ **🌐 Modo Offline Completo** - Funciona 100% sem internet com sincronização automática.
-- ✅ **💾 SQLite Local** - Banco de dados robusto com backup automático.
-- ✅ **📝 Clean Code & Documentação** - 100% do código JavaScript e HTML documentado e padronizado em Português-BR para facilitar onboarding de novos desenvolvedores.
+Sistema web profissional desenvolvido para o **Bicicletário do Shopping Boulevard V.V.** Roda como servidor Python local e é acessado pelo navegador — sem instalação de app, funciona em qualquer computador da rede.
 
 ---
 
-## 🚀 Início Rápido
+## ✨ Funcionalidades
 
-### Executando Localmente
+| Módulo | Descrição |
+|--------|-----------|
+| 👤 **Clientes** | Cadastro completo com validação de CPF, foto e categorização |
+| 🚲 **Bicicletas** | Múltiplas bikes por cliente com foto, modelo, cor e número de quadro |
+| 📋 **Registros** | Entrada e saída diária com histórico, pernoite e observações |
+| 👥 **Usuários** | Perfis hierárquicos — Dono, Admin e Funcionário |
+| 🔍 **Auditoria** | Rastreamento completo de ações com filtros por data e usuário |
+| 📊 **Dashboard** | Gráficos e estatísticas exclusivos para o Dono |
+| 💾 **Backup** | Backup automático e manual em ZIP/JSON, restauração com um clique |
+| 📥 **Import/Export** | Excel, CSV e JSON com detecção automática de colunas |
+| 🎮 **Jogos** | 15 mini-jogos com ranking e conquistas para clientes aguardando |
+| 📱 **Totem** | Autoatendimento mobile — clientes se identificam pelo celular via QR |
+| 🌙 **Dark Mode** | Tema claro/escuro com persistência em localStorage |
+| 📶 **Offline** | Service Worker PWA — funciona sem internet |
 
-#### Opção 1: Scripts de Inicialização (Recomendado)
+---
 
+## 🚀 Como Executar
+
+### No Replit
+O workflow **"Start application"** já está configurado. Clique em **Run** e acesse pelo preview na porta 5000.
+
+### Versão Portátil (Windows — sem instalação)
+1. Gere o pacote portátil:
+   ```bash
+   python3 criar_pacote_portatil.py
+   ```
+2. Extraia `Bicicletario_Portatil.zip` em qualquer pasta
+3. Execute `INICIAR.bat` (duplo clique)
+   - Na primeira execução, baixa Python automaticamente (~7MB)
+4. Acesse `http://localhost:5000` ou compartilhe o IP da rede com outros computadores
+
+### Via terminal
 ```bash
-# Windows
-scripts/INICIAR-NAVEGADOR.bat
-
-# Linux/Mac
-bash scripts/INICIAR-NAVEGADOR.sh
+python server.py
+# Acesse: http://localhost:5000
 ```
 
-#### Opção 2: Servidor Web Python
+---
 
+## 🔑 Credenciais Padrão
+
+| Usuário | Senha | Papel |
+|---------|-------|-------|
+| `CELO123` | `CELO123` | Dono do Sistema |
+| `admin` | `admin123` | Administrador |
+| `Funcionario` | `1234` | Funcionário |
+
+> Criadas automaticamente no primeiro boot se não existirem.
+
+---
+
+## 🏗️ Arquitetura
+
+```
+Navegador  ──HTTP/REST──▶  server.py (Python, porta 5000)
+                               ├── db_manager.py    (SQLite)
+                               ├── auth_manager.py  (bcrypt / SHA-256)
+                               ├── background_jobs.py (import assíncrono)
+                               ├── jwt_manager.py   (tokens mobile)
+                               └── qr_generator.py  (QR totem)
+```
+
+**Frontend:** HTML + CSS (glass design) + JavaScript ES Modules (sem framework)  
+**Backend:** Python `http.server` puro (sem Flask em produção)  
+**Banco:** SQLite em `dados/database/bicicletario.db`
+
+---
+
+## 📁 Estrutura de Arquivos
+
+```
+/
+├── server.py                  # Servidor principal
+├── db_manager.py              # Banco SQLite
+├── auth_manager.py            # Autenticação
+├── index.html                 # Painel admin (6 abas)
+├── style.css                  # CSS customizado (glass, dark mode)
+├── sw.js                      # Service Worker (PWA/offline)
+├── js/
+│   ├── app-modular.js         # Entry point — orquestra todos os módulos
+│   ├── cadastros/             # Clientes e bicicletas
+│   ├── registros/             # Entrada/saída diária
+│   ├── usuarios/              # Gerenciamento de usuários e auditoria
+│   ├── configuracao/          # Ajustes, categorias, tema
+│   ├── dados/                 # Import/export e backups
+│   ├── jogos/                 # 15 mini-jogos
+│   ├── dono/                  # Dashboard exclusivo do dono
+│   └── shared/                # 21 módulos compartilhados (auth, storage, modals...)
+├── css/
+│   └── tailwind-compiled.css  # Tailwind pré-compilado (78KB)
+├── libs/
+│   ├── tailwind.min.js        # Tailwind CDN offline (499KB)
+│   ├── lucide.js              # Ícones SVG
+│   └── xlsx.full.min.js       # SheetJS (export Excel)
+├── dados/                     # Dados em runtime (não versionado)
+│   ├── database/bicicletario.db
+│   ├── auth/
+│   └── imagens/
+├── DOCUMENTACAO.md            # Documentação técnica completa (handoff)
+├── criar_pacote_portatil.py   # Gera o ZIP portátil para Windows
+└── INICIAR.bat                # Launcher Windows sem instalação
+```
+
+---
+
+## 📦 Dependências
+
+**Python** (instalação automática no modo portátil):
+```
+cryptography   # Criptografia de dados (obrigatório)
+bcrypt         # Hash seguro de senhas (opcional — fallback SHA-256)
+qrcode         # QR code para totem (opcional)
+Pillow         # Imagens para QR (opcional)
+PyJWT          # Tokens JWT mobile (opcional)
+```
+
+**Node.js** (só para recompilar o Tailwind CSS):
 ```bash
-# Inicie o servidor (porta 5000)
-python3 server.py
+npm install -D tailwindcss@3
+npx tailwindcss -i css/tailwind-input.css -o css/tailwind-compiled.css --minify
 ```
-Acesse: `http://localhost:5000`
 
 ---
 
-## 📚 Documentação e Manuais
+## 🔒 Segurança
 
-### 🆕 Manuais Detalhados
-- **[MANUAL_JOGOS.md](docs/MANUAL_JOGOS.md)** - Guia dos jogos, ranking e conquistas.
-- **[MANUAL_CONFIGURACAO.md](docs/MANUAL_CONFIGURACAO.md)** - Guia de temas, categorias e backups.
-
-### 🎯 Guias Básicos
-- **[README-PRINCIPAL.md](docs/legacy/README-PRINCIPAL.md)** - Guia completo de uso (Legacy).
-- **[GUIA-MODO-OFFLINE.md](docs/legacy/GUIA-MODO-OFFLINE.md)** - Guia completo sobre o funcionamento offline.
-- **[INSTRUCOES-USO.md](docs/legacy/INSTRUCOES-USO.md)** - Instruções detalhadas de operação.
-
-### 🔧 Documentação Técnica
-- **[ESTRUTURA.md](docs/legacy/ESTRUTURA.md)** - Organização modular do código.
-- **[SISTEMA-ARQUIVOS.md](docs/legacy/SISTEMA-ARQUIVOS.md)** - Estrutura de armazenamento.
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-bicicletario/
-├── 📂 js/                          # Código JavaScript modular
-│   ├── cadastros/                  # Módulos de cadastro
-│   ├── registros/                  # Controle de entrada/saída
-│   ├── jogos/                      # Módulo de jogos e ranking
-│   ├── configuracao/               # Configurações do sistema
-│   └── shared/                     # Utilitários compartilhados
-├── 📂 docs/                        # Manuais atuais
-│   └── legacy/                     # Documentação antiga
-├── 📂 tests/                       # Arquivos de teste e templates auxiliares
-├── 📂 legado/                      # Scripts antigos e backups manuais
-├── 📂 scripts/                     # Scripts de inicialização
-├── 📂 electron/                    # Aplicação desktop
-├── 📄 index.html                   # Página principal
-├── 📄 server.py                    # Servidor web Python
-└── 📄 package.json                 # Configuração Node/Electron
-```
+- Senhas com **bcrypt** (custo 12) ou SHA-256 + salt como fallback
+- Sessões via **JWT** armazenadas em `sessionStorage`
+- **Auditoria** de todas as ações críticas no banco SQLite
+- Headers de segurança em todas as respostas HTTP
 
 ---
 
 ## 📅 Histórico de Versões
 
-- **v3.4** (02/03/2026) - ⚡ **Produtividade e Automações de UX**
-  - Implementação de Atalhos Globais de Teclado (Busca Rápidas, Logout, Navegação).
-  - Guia de Ajuda integrado com painel interativo.
-  - Tutorial Passo-a-Passo com marcações visuais na tela para novos membros.
-  - Duplo-clique para dar Saída diretamente na aba de Registros.
-  - Automações de foco (Nome) e confirmações via `Enter`/`Esc` nos modais.
-- **v3.3** (24/02/2026) - 🧹 **Reorganização, Limpeza e Otimização**
-  - Limpeza da raiz do projeto, criando as pastas `tests/` e isolando backups em `legado/`.
-  - Refatoração para remover duplicação de validação de CPF (`utils.js` e `validator.js`).
-  - Otimização do processamento de imagens de bicicletas em um método centralizado no controller.
-- **v3.2** (15/02/2026) - 📝 **Clean Code & Documentação 100% PT-BR**
-  - Revisão, tradução e padronização completa de todos os 18 módulos JS e 5 arquivos HTML.
-  - Implementação de JSDoc em todos os módulos para facilitar o onboarding de Devs.
-- **v3.1** (23/01/2026) - 🎮 **Módulo de Jogos + Configuração Avançada**
-  - Jogos integrados: Snake, Doom, Termo, Memória, etc.
-  - Customização de Temas (Cores e Presets).
-  - Documentação atualizada (Manuais novos).
-- **v3.0** (03/01/2026) - 🌐 **Sistema Offline Completo**
-  - SQLite com backup automático.
-  - Autenticação offline segura.
-  - Sincronização automática.
-- **v2.2** - Categorias e Melhorias Desktop.
-- **v2.0** - Sistema de Auditoria.
-- **v1.0** - Versão Inicial.
+| Versão | Data | Destaques |
+|--------|------|-----------|
+| **v6.2.0** | Abr/2026 | Seleção visual de bicicletas, busca de cliente com autocomplete, correção de dropdowns em modais, filtro de auditoria com select nativo, documentação completa |
+| **v6.1.2** | Abr/2026 | Ajustes de configuração, documentação e segurança |
+| **v6.1.1** | Abr/2026 | Otimização de performance, novos jogos e melhorias |
+| **v6.1.0** | Mar/2026 | Desempenho e robustez |
+| **v6.0.x** | Mar/2026 | Versão 6.0 — atualização completa (partes 1–4) |
+| **v5.x** | Jan–Fev/2026 | Correções, reorganização, upload de arquivos, modo online |
+| **v3.x** | Jan/2026 | Módulo de jogos, clean code, documentação PT-BR |
+| **v3.0** | Jan/2026 | SQLite, autenticação offline, sincronização automática |
 
 ---
 
-## 💡 Suporte
+## 📖 Documentação Técnica
 
-Para dúvidas ou problemas:
-- Consulte a pasta `docs/`.
-- Verifique o [troubleshooting](docs/legacy/DESKTOP-TROUBLESHOOTING.md).
+Consulte o arquivo **[DOCUMENTACAO.md](DOCUMENTACAO.md)** para:
+- Arquitetura detalhada e esquema do banco de dados
+- API REST completa (todos os endpoints)
+- Como funciona o sistema de dropdowns e CSS
+- Histórico completo de bugs e melhorias
+- Checklist para próximo desenvolvedor
+- Comandos úteis de manutenção
 
 ---
 
-**Desenvolvido com ❤️ para otimizar a gestão de bicicletários**
+**Desenvolvido para o Bicicletário do Shopping Boulevard V.V.**

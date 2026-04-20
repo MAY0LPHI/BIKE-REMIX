@@ -1,3 +1,9 @@
+# Replit / editor internos
+.agents/
+.canvas/
+attached_assets/
+.local/
+
 # Dependencies
 node_modules/
 
@@ -85,3 +91,5 @@ Bicicletario_Portatil.zip
 # dados/logs/
 # dados/relatorios/
 
+
+.git.backup.*

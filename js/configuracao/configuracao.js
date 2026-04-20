@@ -1076,7 +1076,8 @@ export class ConfiguracaoManager {
 
             this.showImportStatus('Importando clientes...', 'info', 60);
             await this.delay(100);
-            const imported = this.processImportData(data);
+            const result = this.processImportData(data);
+            const imported = result.imported || 0;
 
             if (imported > 0) {
                 const totalClients = this.app.data.clients.length;
@@ -1094,8 +1095,12 @@ export class ConfiguracaoManager {
                 this.showImportStatus(`${imported} cliente(s) importado(s) com sucesso!`, 'success', 100);
                 this.elements.importFile.value = '';
                 this.elements.importBtn.disabled = true;
+            } else if (result.totalValidos > 0 && result.jaExistentes === result.totalValidos) {
+                this.showImportStatus(`Todos os ${result.totalValidos} cliente(s) do arquivo já estão cadastrados (CPF duplicado).`, 'warning', null);
+            } else if (result.totalValidos > 0) {
+                this.showImportStatus(`${result.totalValidos} cliente(s) lido(s), mas ${result.jaExistentes} já existia(m). Nenhum novo importado.`, 'warning', null);
             } else {
-                this.showImportStatus('Nenhum cliente válido encontrado no arquivo.', 'warning', null);
+                this.showImportStatus('Nenhum cliente válido encontrado no arquivo. Verifique se as colunas Nome e CPF/Documento existem.', 'warning', null);
             }
         } catch (error) {
             console.error('Erro ao importar:', error);
@@ -1133,13 +1138,18 @@ export class ConfiguracaoManager {
                         const rows = text.split('\n').map(row =>
                             row.split(',').map(cell => this.sanitizeCsvCell(cell))
                         );
-                        resolve(rows);
+                        resolve({ type: 'csv', rows });
                     } else {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, { type: 'array' });
-                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                        const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-                        resolve(jsonData);
+
+                        const sheets = workbook.SheetNames.map(sheetName => {
+                            const sheet = workbook.Sheets[sheetName];
+                            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+                            return { name: sheetName, rows };
+                        }).filter(s => s.rows.length > 0);
+
+                        resolve({ type: 'xlsx', sheets });
                     }
                 } catch (error) {
                     reject(error);
@@ -1156,57 +1166,261 @@ export class ConfiguracaoManager {
         });
     }
 
-    processImportData(rows) {
+    processImportData(fileData) {
         let imported = 0;
+        let totalValidos = 0;
+        let jaExistentes = 0;
         const categoriasExistentes = Storage.loadCategorias();
 
-        rows.forEach((row, index) => {
-            if (index === 0 && (row[0]?.toLowerCase().includes('nome') || row[0]?.toLowerCase().includes('name'))) {
-                return;
-            }
+        const cleanText = (s) => String(s || '')
+            .replace(/[\r\n\t]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
 
-            if (row.length >= 3 && row[0] && row[2]) {
-                const nomeRaw = String(row[0]).trim().toUpperCase();
-                const nome = this.sanitizeCategory(nomeRaw);
-                const telefoneRaw = String(row[1] || '').trim();
-                const telefone = telefoneRaw.replace(/\D/g, '');
-                const cpf = String(row[2]).replace(/\D/g, '');
-                const categoriaRawValue = row.length >= 4 ? String(row[3] || '').trim().toUpperCase() : '';
-                const categoriaRaw = this.sanitizeCategory(categoriaRawValue);
+        const formatName = (s) => {
+            let n = cleanText(s).toUpperCase();
+            n = n.replace(/[^A-ZÀ-Ÿ0-9 .'\-()/]/g, '');
+            return n.replace(/\s+/g, ' ').trim();
+        };
 
-                let categoria = '';
-                if (categoriaRaw) {
-                    if (categoriaRaw in categoriasExistentes) {
-                        categoria = categoriaRaw;
-                    } else {
-                        categoriasExistentes[categoriaRaw] = Storage.getDefaultEmoji(categoriaRaw);
-                        Storage.saveCategorias(categoriasExistentes);
-                        categoria = categoriaRaw;
+        const formatPhone = (s) => {
+            const digits = String(s || '').replace(/\D/g, '');
+            if (!digits) return '';
+            const d = digits.length === 13 && digits.startsWith('55') ? digits.slice(2)
+                    : digits.length === 12 && digits.startsWith('55') ? digits.slice(2)
+                    : digits;
+            if (d.length === 11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+            if (d.length === 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+            return d;
+        };
+
+        const MARCA_FIXES = {
+            'HOUNSTON': 'HOUSTON', 'HOSTON': 'HOUSTON', 'HOSUTON': 'HOUSTON',
+            'CALOY': 'CALOI', 'CALLOI': 'CALOI',
+            'OXNI': 'OUXI', 'OUXY': 'OUXI',
+            'MONAK': 'MONARK', 'MONARQUE': 'MONARK',
+            'BTUIN': 'BTWIN', 'B TWIN': 'BTWIN',
+            'TRACK BIKES': 'TRACK', 'TRACK&BIKES': 'TRACK',
+            'S\\M': 'S/M', 'SM': 'S/M', 'S M': 'S/M', 'SEM MARCA': 'S/M',
+            'S/MARCA': 'S/M', 'NAO INFORMADO': 'S/M', 'NÃO INFORMADO': 'S/M',
+        };
+
+        const formatMarca = (s) => {
+            let m = cleanText(s).toUpperCase().replace(/\s+/g, ' ');
+            m = m.replace(/[.,;]+$/g, '').trim();
+            if (!m) return 'S/M';
+            return MARCA_FIXES[m] || m;
+        };
+
+        const ARO_REGEX = /\b(?:ARO\s*)?(20|24|26|27[.,]5|29|700)\b/i;
+        const COR_NOISE = /\b(QUADRO\s+(RETO|BAIXO)|QDR\s+(RETO|BAIXO)|4\s+BAIXO|C\/MARCHA|C\s*\/?\s*MARCHA|S\/PARALAMA|COM\s+CESTA|DE\s+CESTA|FREIO\s+A\s+DISCO|AMORTECEDOR|APOIO\s+NA\s+FRENTE|BANCO\s+LARGO|ELETRICA|ELÉTRICA)\b/gi;
+
+        const extractAro = (s) => {
+            const txt = String(s || '');
+            const match = txt.match(ARO_REGEX);
+            return match ? match[1].replace(',', '.') : '';
+        };
+
+        const detectModelo = (corStr, marca) => {
+            const t = String(corStr || '').toUpperCase();
+            if (/ELETRIC|ELÉTRIC/.test(t)) return 'Elétrica';
+            if (/QUADRO\s+BAIXO|QDR\s+BAIXO|4\s+BAIXO|PASSEIO|CESTA/.test(t)) return 'Urbana';
+            if (/QUADRO\s+RETO|QDR\s+RETO|MARCHA|AMORTECEDOR|FREIO\s+A\s+DISCO/.test(t)) return 'Mountain Bike';
+            if (/INFANTIL|CRIANÇ|ARO\s*1[26]|ARO\s*20/.test(t)) return 'Infantil';
+            return marca && marca !== 'S/M' ? marca : 'Padrão';
+        };
+
+        const formatCor = (s) => {
+            let c = cleanText(s).toUpperCase();
+            if (!c) return '';
+            c = c.replace(ARO_REGEX, ' ');
+            c = c.replace(COR_NOISE, ' ');
+            c = c.replace(/\bC\/\b/g, ' ');
+            c = c.replace(/[,;]+/g, ' ');
+            c = c.replace(/\s+/g, ' ').trim();
+            c = c.replace(/^[\s\-/.]+|[\s\-/.]+$/g, '');
+            return c || 'NÃO INFORMADO';
+        };
+
+        const formatCategoria = (s) => {
+            let c = cleanText(s).toUpperCase();
+            c = c.replace(/FUNCION[ÁA]RIO[S]?/g, 'FUNCIONARIO');
+            c = c.replace(/^LOJ[AI]STA$/, 'LOJISTA');
+            return c;
+        };
+
+        const FIELD_ALIASES = {
+            nome:       ['nome completo', 'nome', 'name', 'proprietario'],
+            cpf:        ['documento', 'cpf', 'doc', 'cpf/cnpj'],
+            telefone:   ['telefone', 'celular', 'fone', 'tel', 'phone', 'contato'],
+            categoria:  ['qra', 'categoria', 'cat', 'plano'],
+            marca:      ['modelo/marca', 'modelo', 'marca', 'brand', 'fabricante', 'model'],
+            cor:        ['cor', 'color', 'cores'],
+            aro:        ['aro'],
+            bikes_json: ['bicicletas', 'bikes', 'bicis'],
+            comentarios:['comentários', 'comentarios', 'obs', 'observacao', 'observações'],
+        };
+
+        const SKIP_PATTERNS = ['nº cartão', 'cartao', 'cartão', 'nº cart', 'num cart', 'n cart', 'numero cart', 'número cart', 'nro cart'];
+
+        const isSkipColumn = (cell) => SKIP_PATTERNS.some(p => cell.includes(p));
+
+        const detectHeader = (rows) => {
+            for (let i = 0; i < Math.min(rows.length, 10); i++) {
+                const row = rows[i];
+                if (!row) continue;
+                const rowLower = row.map(c => String(c || '').trim().toLowerCase());
+                const tempMap = {};
+                for (const [field, aliases] of Object.entries(FIELD_ALIASES)) {
+                    for (let j = 0; j < rowLower.length; j++) {
+                        const cell = rowLower[j];
+                        if (!cell || isSkipColumn(cell)) continue;
+                        if (aliases.some(a => cell === a || cell.includes(a))) {
+                            if (tempMap[field] === undefined) tempMap[field] = j;
+                            break;
+                        }
                     }
                 }
-
-                if (nome && cpf && Utils.validateCPF(cpf)) {
-                    const exists = this.app.data.clients.some(c => c.cpf.replace(/\D/g, '') === cpf);
-
-                    if (!exists) {
-                        const newClient = {
-                            id: Utils.generateUUID(),
-                            nome: nome,
-                            cpf: cpf,
-                            telefone: telefone,
-                            categoria: categoria,
-                            comentarios: [],
-                            bicicletas: []
-                        };
-                        this.app.data.clients.push(newClient);
-                        imported++;
-                    }
+                if (tempMap.nome !== undefined && tempMap.cpf !== undefined) {
+                    return { headerIdx: i, colMap: tempMap };
                 }
             }
-        });
+            return null;
+        };
+
+        const processRows = (rows, sheetCategoria) => {
+            const detected = detectHeader(rows);
+            if (!detected) return;
+            const { headerIdx, colMap } = detected;
+
+            for (let i = headerIdx + 1; i < rows.length; i++) {
+                const row = rows[i];
+                if (!row || row.every(c => !c)) continue;
+
+                const get = (field) => colMap[field] !== undefined ? String(row[colMap[field]] || '').trim() : '';
+
+                const nomeRaw = formatName(get('nome'));
+                const cpf = get('cpf').replace(/\D/g, '');
+
+                if (!nomeRaw || !cpf || !Utils.validateCPF(cpf)) continue;
+
+                const telefone = formatPhone(get('telefone'));
+                const categoriaColuna = formatCategoria(get('categoria'));
+                const categoria = categoriaColuna || sheetCategoria || '';
+                const marcaRaw = get('marca');
+                const corRaw = get('cor');
+                const aroFromCol = get('aro');
+
+                const bikesJsonRaw = get('bikes_json');
+                const comentariosRaw = get('comentarios');
+
+                if (!clientMap.has(cpf)) {
+                    clientMap.set(cpf, { nome: nomeRaw, cpf, telefone, categoria, bikes: [], comentarios: [] });
+                } else {
+                    const entry = clientMap.get(cpf);
+                    if (!entry.telefone && telefone) entry.telefone = telefone;
+                    if (!entry.categoria && categoria) entry.categoria = categoria;
+                }
+
+                const addBike = (raw) => {
+                    const corOriginal = String(raw.cor || '').trim();
+                    const marca = formatMarca(raw.marca || raw.modelo || '');
+                    const aro = (raw.aro && String(raw.aro).trim()) || extractAro(corOriginal) || extractAro(raw.modelo || '');
+                    const cor = formatCor(corOriginal);
+                    const modeloInput = cleanText(raw.modelo || '').toUpperCase();
+                    const modelo = (modeloInput && modeloInput !== marca) ? modeloInput : detectModelo(corOriginal, marca);
+
+                    if (marca === 'S/M' && cor === 'NÃO INFORMADO' && !aro) return;
+                    if (marca === '1' && cor === '1') return;
+
+                    const key = `${marca}|${cor}|${aro}`.toLowerCase();
+                    const existing = clientMap.get(cpf).bikes;
+                    if (!existing.some(b => `${b.marca}|${b.cor}|${b.aro || ''}`.toLowerCase() === key)) {
+                        existing.push({
+                            modelo: modelo,
+                            marca: marca,
+                            cor: cor,
+                            aro: aro,
+                            descricao: `${modelo} ${marca}`.trim(),
+                        });
+                    }
+                };
+
+                if (bikesJsonRaw && bikesJsonRaw !== '[]') {
+                    try {
+                        const arr = JSON.parse(bikesJsonRaw);
+                        if (Array.isArray(arr)) arr.forEach(b => addBike(b));
+                    } catch(e) {
+                        if (bikesJsonRaw) addBike({ marca: bikesJsonRaw, cor: corRaw, aro: aroFromCol });
+                    }
+                } else if (marcaRaw || corRaw) {
+                    addBike({ marca: marcaRaw, modelo: marcaRaw, cor: corRaw, aro: aroFromCol });
+                }
+
+                if (comentariosRaw && comentariosRaw !== '[]') {
+                    try {
+                        const comArr = JSON.parse(comentariosRaw);
+                        if (Array.isArray(comArr) && comArr.length > 0) {
+                            clientMap.get(cpf).comentarios = comArr;
+                        }
+                    } catch(e) {}
+                }
+            }
+        };
+
+        const clientMap = new Map();
+
+        const SKIP_SHEET_PATTERNS = [/orientaç/i, /procedimento/i, /^planilha\d/i, /instrução/i];
+
+        if (fileData.type === 'xlsx') {
+            const sheetsToProcess = fileData.sheets.filter(s => !SKIP_SHEET_PATTERNS.some(p => p.test(s.name)));
+            sheetsToProcess.forEach(sheet => processRows(sheet.rows, ''));
+        } else {
+            processRows(fileData.rows, '');
+        }
+
+        for (const [cpf, data] of clientMap) {
+            totalValidos++;
+            let categoria = '';
+            if (data.categoria) {
+                if (data.categoria in categoriasExistentes) {
+                    categoria = data.categoria;
+                } else {
+                    categoriasExistentes[data.categoria] = Storage.getDefaultEmoji(data.categoria);
+                    Storage.saveCategorias(categoriasExistentes);
+                    categoria = data.categoria;
+                }
+            }
+
+            const exists = this.app.data.clients.some(c => c.cpf.replace(/\D/g, '') === cpf);
+            if (exists) jaExistentes++;
+            if (!exists) {
+                const bicicletas = data.bikes.map(b => ({
+                    id: Utils.generateUUID(),
+                    modelo: b.modelo || '',
+                    marca: b.marca || '',
+                    cor: b.cor || '',
+                    aro: b.aro || '',
+                    descricao: b.descricao || b.modelo || b.marca || '',
+                    ativa: true,
+                    fotos: [],
+                }));
+
+                this.app.data.clients.push({
+                    id: Utils.generateUUID(),
+                    nome: data.nome,
+                    cpf: cpf,
+                    telefone: data.telefone,
+                    categoria: categoria,
+                    comentarios: data.comentarios || [],
+                    bicicletas: bicicletas,
+                });
+                imported++;
+            }
+        }
 
         this.renderCategorias();
-        return imported;
+        return { imported, totalValidos, jaExistentes };
     }
 
     exportToExcel() {
@@ -2634,12 +2848,12 @@ export class ConfiguracaoManager {
                     const bicicletasSheet = workbook.Sheets['Bicicletas'];
                     const categoriasSheet = workbook.Sheets['Categorias'];
 
-                    if (!clientesSheet || !registrosSheet) {
-                        throw new Error('Arquivo inválido. Certifique-se de que contém ao menos as abas: Clientes e Registros');
+                    if (!clientesSheet) {
+                        throw new Error('Arquivo inválido. Certifique-se de que contém ao menos a aba: Clientes');
                     }
 
                     const clientesData = XLSX.utils.sheet_to_json(clientesSheet, { header: 1 });
-                    const registrosData = XLSX.utils.sheet_to_json(registrosSheet, { header: 1 });
+                    const registrosData = registrosSheet ? XLSX.utils.sheet_to_json(registrosSheet, { header: 1 }) : [];
                     const usuariosData = usuariosSheet ? XLSX.utils.sheet_to_json(usuariosSheet, { header: 1 }) : [];
                     const bicicletasData = bicicletasSheet ? XLSX.utils.sheet_to_json(bicicletasSheet, { header: 1 }) : [];
                     const categoriasData = categoriasSheet ? XLSX.utils.sheet_to_json(categoriasSheet, { header: 1 }) : [];

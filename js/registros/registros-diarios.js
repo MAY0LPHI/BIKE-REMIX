@@ -117,7 +117,14 @@ export class RegistrosManager {
             cancelEditRegistroBtn: document.getElementById('cancel-edit-registro'),
             editRegistroIdInput: document.getElementById('edit-registro-id'),
             editRegistroClientSelect: document.getElementById('edit-registro-client'),
+            editRegistroClientSearch: document.getElementById('edit-registro-client-search'),
+            editRegistroClientDropdown: document.getElementById('edit-registro-client-dropdown'),
+            editRegistroClientClear: document.getElementById('edit-registro-client-clear'),
             editRegistroBikeSelect: document.getElementById('edit-registro-bike'),
+            editRegistroBikeBtn: document.getElementById('edit-registro-bike-btn'),
+            editRegistroBikeText: document.getElementById('edit-registro-bike-text'),
+            editRegistroBikeMenu: document.getElementById('edit-registro-bike-menu'),
+            editRegistroBikeCustomDropdown: document.getElementById('edit-registro-bike-custom-dropdown'),
             editRegistroCategoriaSelect: document.getElementById('edit-registro-categoria'),
             editRegistroEntradaInput: document.getElementById('edit-registro-entrada'),
             editRegistroSaidaInput: document.getElementById('edit-registro-saida'),
@@ -1380,16 +1387,7 @@ export class RegistrosManager {
 
         this.elements.editRegistroIdInput.value = registroId;
 
-        this.elements.editRegistroClientSelect.innerHTML = '<option value="">Selecione um cliente</option>';
-        this.app.data.clients.forEach(client => {
-            const option = document.createElement('option');
-            option.value = client.id;
-            option.textContent = `${client.nome} (${client.cpf})`;
-            if (client.id === registro.clientId) {
-                option.selected = true;
-            }
-            this.elements.editRegistroClientSelect.appendChild(option);
-        });
+        this.setupClientCombobox(registro.clientId);
 
         this.populateBikeSelect(registro.clientId, registro.bikeId);
 
@@ -1424,6 +1422,168 @@ export class RegistrosManager {
     handleClientChange(e) {
         const clientId = e.target.value;
         this.populateBikeSelect(clientId);
+    }
+
+    setupClientCombobox(selectedClientId) {
+        const searchInput = this.elements.editRegistroClientSearch;
+        const dropdown = this.elements.editRegistroClientDropdown;
+        const hiddenInput = this.elements.editRegistroClientSelect;
+        const clearBtn = this.elements.editRegistroClientClear;
+        if (!searchInput || !dropdown || !hiddenInput) return;
+
+        // Pré-construir índice de busca normalizado uma única vez
+        const normalize = (s) => (s || '').toString().toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const onlyDigits = (s) => (s || '').toString().replace(/\D/g, '');
+        this._clientSearchIndex = this.app.data.clients.map(c => ({
+            id: c.id,
+            nome: c.nome || '',
+            cpf: c.cpf || '',
+            telefone: c.telefone || '',
+            _nomeNorm: normalize(c.nome),
+            _cpfDigits: onlyDigits(c.cpf),
+            _telDigits: onlyDigits(c.telefone)
+        }));
+
+        // Inicializa com cliente já selecionado
+        // autoOpenBike: true ao selecionar manualmente, false na abertura inicial do modal
+        const setSelection = (client, autoOpenBike = false) => {
+            if (client) {
+                hiddenInput.value = client.id;
+                searchInput.value = `${client.nome} (${client.cpf})`;
+                searchInput.dataset.selected = '1';
+                clearBtn?.classList.remove('hidden');
+            } else {
+                hiddenInput.value = '';
+                searchInput.value = '';
+                delete searchInput.dataset.selected;
+                clearBtn?.classList.add('hidden');
+            }
+            dropdown.classList.add('hidden');
+            // Notifica change para popular bicicletas
+            hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+            // Se troca manual de cliente e ainda não há bike selecionada, abre o painel de bike
+            if (autoOpenBike && client) {
+                setTimeout(() => {
+                    const bikeHidden = this.elements.editRegistroBikeSelect;
+                    if (!bikeHidden?.value && this._toggleBikeDropdown) {
+                        this._toggleBikeDropdown(true);
+                    }
+                }, 50);
+            }
+        };
+
+        const initialClient = this._clientSearchIndex.find(c => c.id === selectedClientId);
+        setSelection(initialClient);
+
+        // Busca filtrada (limitada a 50 resultados para performance)
+        const renderResults = (term) => {
+            const termNorm = normalize(term).trim();
+            const termDigits = onlyDigits(term);
+            let results;
+            if (!termNorm && !termDigits) {
+                results = this._clientSearchIndex.slice(0, 50);
+            } else {
+                results = [];
+                const max = 50;
+                for (let i = 0; i < this._clientSearchIndex.length && results.length < max; i++) {
+                    const c = this._clientSearchIndex[i];
+                    const matchNome = termNorm && c._nomeNorm.includes(termNorm);
+                    const matchCpf = termDigits && c._cpfDigits.includes(termDigits);
+                    const matchTel = termDigits && c._telDigits.includes(termDigits);
+                    if (matchNome || matchCpf || matchTel) results.push(c);
+                }
+            }
+
+            if (results.length === 0) {
+                dropdown.innerHTML = `<div class="dropdown-option" style="cursor:default;font-style:italic;opacity:0.7;">Nenhum cliente encontrado</div>`;
+            } else {
+                const total = this._clientSearchIndex.length;
+                let html = '';
+                for (const c of results) {
+                    const tel = c.telefone ? `<span style="font-size:0.7rem;opacity:0.75;margin-left:6px;">📞 ${c.telefone}</span>` : '';
+                    html += `<div class="dropdown-option combo-item" data-id="${c.id}" style="line-height:1.35;">
+                        <span style="font-weight:600;">${c.nome}</span>
+                        <br><span style="font-size:0.72rem;opacity:0.75;">CPF: ${c.cpf}</span>${tel}
+                    </div>`;
+                }
+                if (results.length === 50 && total > 50) {
+                    html += `<div class="dropdown-option" style="cursor:default;font-style:italic;font-size:0.72rem;opacity:0.6;text-align:center;">Mostrando 50 de ${total}. Refine a busca para ver mais.</div>`;
+                }
+                dropdown.innerHTML = html;
+            }
+            const comboContainer = document.getElementById('edit-registro-client-combo');
+            if (comboContainer) {
+                dropdown.style.position = 'absolute';
+                dropdown.style.top = (comboContainer.offsetHeight + 4) + 'px';
+                dropdown.style.left = '0';
+                dropdown.style.width = comboContainer.offsetWidth + 'px';
+                dropdown.style.zIndex = '10025';
+            }
+            dropdown.classList.remove('hidden');
+        };
+
+        // Remove handlers antigos clonando os elementos seria complexo;
+        // usamos flags para evitar re-bind
+        if (!this._clientComboBound) {
+            this._clientComboBound = true;
+            let debounceTimer = null;
+
+            searchInput.addEventListener('focus', () => {
+                renderResults(searchInput.dataset.selected ? '' : searchInput.value);
+            });
+
+            searchInput.addEventListener('input', () => {
+                delete searchInput.dataset.selected;
+                hiddenInput.value = '';
+                clearBtn?.classList.toggle('hidden', !searchInput.value);
+                if (debounceTimer) clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => renderResults(searchInput.value), 120);
+            });
+
+            dropdown.addEventListener('click', (e) => {
+                const item = e.target.closest('.combo-item');
+                if (!item) return;
+                const id = item.dataset.id;
+                const c = this._clientSearchIndex.find(x => x.id === id);
+                if (c) setSelection(c, true);
+            });
+
+            clearBtn?.addEventListener('click', () => {
+                setSelection(null, false);
+                searchInput.focus();
+            });
+
+            // Fecha dropdown ao clicar fora
+            document.addEventListener('mousedown', (e) => {
+                const combo = document.getElementById('edit-registro-client-combo');
+                if (combo && !combo.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                    // Se digitou texto sem selecionar, restaura seleção válida ou limpa
+                    if (!searchInput.dataset.selected && hiddenInput.value) {
+                        const c = this._clientSearchIndex.find(x => x.id === hiddenInput.value);
+                        if (c) {
+                            searchInput.value = `${c.nome} (${c.cpf})`;
+                            searchInput.dataset.selected = '1';
+                        }
+                    } else if (!searchInput.dataset.selected && searchInput.value && !hiddenInput.value) {
+                        searchInput.value = '';
+                        clearBtn?.classList.add('hidden');
+                    }
+                }
+            });
+
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    dropdown.classList.add('hidden');
+                    searchInput.blur();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const first = dropdown.querySelector('.combo-item');
+                    if (first) first.click();
+                }
+            });
+        }
     }
 
     updateEditCategoriaDropdown(categorias, selectedCategoria) {
@@ -1496,22 +1656,90 @@ export class RegistrosManager {
     }
 
     populateBikeSelect(clientId, selectedBikeId = null) {
-        this.elements.editRegistroBikeSelect.innerHTML = '<option value="">Selecione uma bicicleta</option>';
+        const hiddenInput = this.elements.editRegistroBikeSelect;
+        const menu = this.elements.editRegistroBikeMenu;
+        const textEl = this.elements.editRegistroBikeText;
+        const btn = this.elements.editRegistroBikeBtn;
+
+        // Reset
+        hiddenInput.value = '';
+        if (textEl) textEl.textContent = 'Selecione uma bicicleta';
+        if (btn) btn.classList.remove('active');
+        if (menu) { menu.innerHTML = ''; menu.classList.add('hidden'); }
 
         if (!clientId) return;
 
         const client = this.getClientById(clientId);
-        if (!client || !client.bicicletas) return;
+        if (!client || !client.bicicletas || client.bicicletas.length === 0) {
+            if (menu) menu.innerHTML = `<div class="dropdown-option" style="cursor:default;font-style:italic;opacity:0.7;">Nenhuma bicicleta cadastrada</div>`;
+            return;
+        }
 
-        client.bicicletas.forEach(bike => {
-            const option = document.createElement('option');
-            option.value = bike.id;
-            option.textContent = `${bike.modelo} (${bike.marca} - ${bike.cor})`;
-            if (bike.id === selectedBikeId) {
-                option.selected = true;
+        const toggleBikeDropdown = (open) => {
+            menu.classList.toggle('hidden', !open);
+            btn?.classList.toggle('active', open);
+            if (open && btn) {
+                menu.style.position = 'absolute';
+                menu.style.top = btn.offsetHeight + 'px';
+                menu.style.left = '0';
+                menu.style.width = btn.offsetWidth + 'px';
+                menu.style.zIndex = '10025';
+                menu.style.marginTop = '4px';
             }
-            this.elements.editRegistroBikeSelect.appendChild(option);
+            if (textEl) textEl.style.opacity = hiddenInput.value ? '1' : '0.6';
+        };
+        this._toggleBikeDropdown = toggleBikeDropdown;
+
+        // Bind toggle + item click once
+        if (!this._bikeBtnBound) {
+            this._bikeBtnBound = true;
+
+            btn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = menu.classList.contains('hidden');
+                // Fecha dropdown de cliente se aberto
+                document.getElementById('edit-registro-client-dropdown')?.classList.add('hidden');
+                // Fecha dropdown de Categoria se aberto
+                const catMenu = document.querySelector('#edit-registro-categoria-dropdown .dropdown-menu');
+                catMenu?.classList.add('hidden');
+                toggleBikeDropdown(isHidden);
+            });
+
+            menu.addEventListener('click', (e) => {
+                const item = e.target.closest('.dropdown-option');
+                if (!item || !item.dataset.bikeId) return;
+                hiddenInput.value = item.dataset.bikeId;
+                if (textEl) { textEl.textContent = item.dataset.label; textEl.style.opacity = '1'; }
+                menu.querySelectorAll('.dropdown-option').forEach(o => o.classList.remove('selected'));
+                item.classList.add('selected');
+                toggleBikeDropdown(false);
+            });
+
+            document.addEventListener('mousedown', (e) => {
+                const wrapper = document.getElementById('edit-registro-bike-custom-dropdown');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    toggleBikeDropdown(false);
+                }
+            });
+        }
+
+        // Popula itens
+        let html = '';
+        client.bicicletas.forEach(bike => {
+            const label = `${bike.modelo} (${bike.marca} - ${bike.cor})`;
+            const isSelected = bike.id === selectedBikeId;
+            html += `<div class="dropdown-option${isSelected ? ' selected' : ''}" data-bike-id="${bike.id}" data-label="${label.replace(/"/g, '&quot;')}">${label}</div>`;
         });
+        menu.innerHTML = html;
+
+        // Seleciona inicial
+        if (selectedBikeId) {
+            const bike = client.bicicletas.find(b => b.id === selectedBikeId);
+            if (bike) {
+                hiddenInput.value = bike.id;
+                if (textEl) textEl.textContent = `${bike.modelo} (${bike.marca} - ${bike.cor})`;
+            }
+        }
     }
 
     formatDateTimeLocal(date) {
@@ -1607,32 +1835,24 @@ export class RegistrosManager {
         const bikeAtual = client.bicicletas.find(b => b.id === registro.bikeId);
         const outrasBikes = client.bicicletas.filter(b => b.id !== registro.bikeId);
 
-        let options = outrasBikes.map((bike, idx) =>
-            `${idx + 1}. ${bike.modelo} (${bike.marca} - ${bike.cor})`
-        ).join('\n');
-
         const bikeAtualInfo = bikeAtual ? `${bikeAtual.modelo} (${bikeAtual.marca} - ${bikeAtual.cor})` : 'Desconhecida';
 
-        const escolhaText = `Bicicleta atual: ${bikeAtualInfo}\n\nEscolha a nova bicicleta:\n${options}\n\nDigite o número:`;
-        const escolha = await Modals.showInputPrompt(escolhaText, 'Trocar Bicicleta');
+        const novaBike = await Modals.showBikeSelector(outrasBikes, {
+            title: 'Trocar Bicicleta',
+            currentBikeInfo: bikeAtualInfo
+        });
 
-        if (escolha !== null && escolha.trim() !== '') {
-            const index = parseInt(escolha) - 1;
-            if (index >= 0 && index < outrasBikes.length) {
-                const novaBike = outrasBikes[index];
-                registro.bikeId = novaBike.id;
-                registro.bikeSnapshot = {
-                    modelo: novaBike.modelo,
-                    marca: novaBike.marca,
-                    cor: novaBike.cor
-                };
-                await Storage.saveRegistro(registro);
-                this.renderDailyRecords();
-                this.app.bicicletasManager.renderClientDetails();
-                await Modals.showAlert('Bicicleta trocada com sucesso!', 'Sucesso');
-            } else {
-                await Modals.showAlert('Opção inválida! Selecione um número válido.', 'Erro');
-            }
+        if (novaBike) {
+            registro.bikeId = novaBike.id;
+            registro.bikeSnapshot = {
+                modelo: novaBike.modelo,
+                marca: novaBike.marca,
+                cor: novaBike.cor
+            };
+            await Storage.saveRegistro(registro);
+            this.renderDailyRecords();
+            this.app.bicicletasManager.renderClientDetails();
+            await Modals.showAlert('Bicicleta trocada com sucesso!', 'Sucesso');
         }
     }
 
@@ -1664,35 +1884,27 @@ export class RegistrosManager {
             return;
         }
 
-        let options = bikesDisponiveis.map((bike, idx) =>
-            `${idx + 1}. ${bike.modelo} (${bike.marca} - ${bike.cor})`
-        ).join('\n');
+        const bikeSelecionada = await Modals.showBikeSelector(bikesDisponiveis, {
+            title: 'Adicionar Outra Bike'
+        });
 
-        const escolha = await Modals.showInputPrompt(`Escolha uma bicicleta para adicionar:\n${options}\n\nDigite o número:`, 'Adicionar Outra Bike');
-
-        if (escolha !== null && escolha.trim() !== '') {
-            const index = parseInt(escolha) - 1;
-            if (index >= 0 && index < bikesDisponiveis.length) {
-                const bikeSelecionada = bikesDisponiveis[index];
-                const novoRegistro = {
-                    id: Utils.generateUUID(),
-                    dataHoraEntrada: registroOriginal.dataHoraEntrada,
-                    dataHoraSaida: null,
-                    clientId: clientId,
-                    bikeId: bikeSelecionada.id,
-                    bikeSnapshot: {
-                        modelo: bikeSelecionada.modelo,
-                        marca: bikeSelecionada.marca,
-                        cor: bikeSelecionada.cor
-                    }
-                };
-                this.app.data.registros.push(novoRegistro);
-                await Storage.saveRegistro(novoRegistro);
-                this.renderDailyRecords();
-                await Modals.showAlert('Bicicleta adicionada ao mesmo registro com sucesso!', 'Sucesso');
-            } else {
-                await Modals.showAlert('Opção inválida! Selecione um número válido.', 'Erro');
-            }
+        if (bikeSelecionada) {
+            const novoRegistro = {
+                id: Utils.generateUUID(),
+                dataHoraEntrada: registroOriginal.dataHoraEntrada,
+                dataHoraSaida: null,
+                clientId: clientId,
+                bikeId: bikeSelecionada.id,
+                bikeSnapshot: {
+                    modelo: bikeSelecionada.modelo,
+                    marca: bikeSelecionada.marca,
+                    cor: bikeSelecionada.cor
+                }
+            };
+            this.app.data.registros.push(novoRegistro);
+            await Storage.saveRegistro(novoRegistro);
+            this.renderDailyRecords();
+            await Modals.showAlert('Bicicleta adicionada ao mesmo registro com sucesso!', 'Sucesso');
         }
     }
 

@@ -31,6 +31,7 @@ class SSEBroadcaster:
         self._clients = []
         self._lock = threading.Lock()
         self._last_job_broadcast = 0
+        self._pending_broadcast_timer = None
 
     def subscribe(self):
         q = queue.Queue(maxsize=100)
@@ -55,15 +56,37 @@ class SSEBroadcaster:
             for q in dead:
                 self._clients.remove(q)
 
-    def broadcast_jobs(self):
-        now = time.time()
-        if now - self._last_job_broadcast < 0.3:
-            return
-        self._last_job_broadcast = now
+    def _do_broadcast_jobs(self):
         if JOB_MANAGER is not None:
             active = JOB_MANAGER.get_active_jobs()
             recent = JOB_MANAGER.get_recent_jobs(5)
             self.broadcast('jobs', {'active': active, 'recent': recent})
+
+    def broadcast_jobs(self, force=False):
+        now = time.time()
+        with self._lock:
+            if force or (now - self._last_job_broadcast >= 0.3):
+                self._last_job_broadcast = now
+                if self._pending_broadcast_timer is not None:
+                    self._pending_broadcast_timer.cancel()
+                    self._pending_broadcast_timer = None
+                do_now = True
+            else:
+                do_now = False
+                if self._pending_broadcast_timer is None:
+                    delay = 0.3 - (now - self._last_job_broadcast)
+                    timer = threading.Timer(max(delay, 0.05), self._delayed_broadcast)
+                    timer.daemon = True
+                    self._pending_broadcast_timer = timer
+                    timer.start()
+        if do_now:
+            self._do_broadcast_jobs()
+
+    def _delayed_broadcast(self):
+        with self._lock:
+            self._pending_broadcast_timer = None
+            self._last_job_broadcast = time.time()
+        self._do_broadcast_jobs()
 
     def broadcast_changes(self):
         if JOB_MANAGER is not None:
@@ -140,11 +163,11 @@ def _patch_job_manager_for_sse(jm):
 
     def complete_job(job_id, result=None, message='Concluído com sucesso!'):
         _orig_complete(job_id, result, message)
-        SSE_BROADCASTER.broadcast_jobs()
+        SSE_BROADCASTER.broadcast_jobs(force=True)
 
     def fail_job(job_id, error):
         _orig_fail(job_id, error)
-        SSE_BROADCASTER.broadcast_jobs()
+        SSE_BROADCASTER.broadcast_jobs(force=True)
 
     jm.notify_change = notify_change
     jm.start_job = start_job

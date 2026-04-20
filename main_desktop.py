@@ -48,7 +48,7 @@ def get_local_ip():
         return '127.0.0.1'
 
 
-def open_browser(port, delay=2.0):
+def open_browser(port, delay=1.0):
     time.sleep(delay)
     webbrowser.open(f'http://127.0.0.1:{port}/')
 

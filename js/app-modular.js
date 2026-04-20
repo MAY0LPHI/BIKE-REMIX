@@ -536,7 +536,7 @@ class App {
 
     async ensureConfiguracao() {
         if (!this.configuracaoManager) {
-            const { ConfiguracaoManager } = await import('./configuracao/configuracao.js');
+            const { ConfiguracaoManager } = await import('./configuracao/configuracao.js?v=3');
             this.configuracaoManager = new ConfiguracaoManager(this);
             this.configuracaoManager.applyPermissionsToUI();
         }
@@ -554,7 +554,7 @@ class App {
 
     async ensureUsuarios() {
         if (!this.usuariosManager) {
-            const { Usuarios } = await import('./usuarios/usuarios.js');
+            const { Usuarios } = await import('./usuarios/usuarios.js?v=3');
             this.usuariosManager = Usuarios;
         }
         return this.usuariosManager;

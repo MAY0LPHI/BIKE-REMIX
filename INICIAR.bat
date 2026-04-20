@@ -44,12 +44,19 @@ del "runtime\get-pip.py"
 echo  [4/4] Instalando dependencias...
 "runtime\python.exe" -m pip install cryptography --quiet --no-warn-script-location 2> nul
 
+echo  [5/5] Pre-compilando arquivos para inicio rapido...
+"runtime\python.exe" -m compileall -q . 2> nul
+
 echo.
 echo  Configuracao concluida!
 echo.
 
 :run
 title Bicicletario - Rodando (mantenha esta janela aberta)
+
+:: Compila arquivos novos/modificados (rapido se nada mudou)
+"runtime\python.exe" -m compileall -q . 2> nul
+
 echo  --------------------------------------------------
 echo   IMPORTANTE: Se o Windows perguntar sobre
 echo   Firewall, clique em "Permitir acesso"

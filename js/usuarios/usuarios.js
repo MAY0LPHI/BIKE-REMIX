@@ -903,8 +903,11 @@ export class Usuarios {
         if (!userFilter) return;
 
         const users = Auth.getAllUsers();
+
+        // Popula o select de usuários
         userFilter.innerHTML = '<option value="todos">Todos os usuários</option>' +
             users.map(user => `<option value="${user.id}">${user.nome} (@${user.username})</option>`).join('');
+
 
         const endDate = document.getElementById('audit-end-date');
         if (endDate && !endDate.value) {

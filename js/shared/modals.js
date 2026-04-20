@@ -57,14 +57,17 @@ export const Modals = {
     },
 
     showWithIcon(title, content, iconName = null) {
-        this.close();
+        // Remove TODOS os modais dinâmicos existentes imediatamente (previne modal-fantasma)
+        document.querySelectorAll('#dynamic-modal').forEach(el => el.remove());
+        this.currentModal = null;
+        if (this.cleanup) { this.cleanup(); this.cleanup = null; }
 
         const iconHtml = iconName
             ? `<i data-lucide="${iconName}" class="w-6 h-6 text-blue-600 dark:text-blue-400 mr-2"></i>`
             : '';
 
         const modalHtml = `
-            <div id="dynamic-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 opacity-0 transition-opacity duration-300">
+            <div id="dynamic-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 transition-opacity duration-300" style="z-index:9000;">
                 <div class="modal-content bg-white dark:bg-slate-800 rounded-xl shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
                     <div class="sticky top-0 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex items-center justify-between rounded-t-xl">
                         <h2 class="text-xl font-semibold text-slate-800 dark:text-slate-200 flex items-center">${iconHtml}${title}</h2>
@@ -80,14 +83,23 @@ export const Modals = {
         `;
 
         document.body.insertAdjacentHTML('beforeend', modalHtml);
-        this.currentModal = document.getElementById('dynamic-modal');
+        // Referencia o último elemento inserido, não o primeiro com esse ID
+        this.currentModal = document.body.lastElementChild;
 
         lucide.createIcons();
 
+        // Fechar ao clicar no backdrop
+        this.currentModal.addEventListener('click', (e) => {
+            if (e.target === this.currentModal) this.close();
+        });
+
+        const modalRef = this.currentModal;
         setTimeout(() => {
-            this.currentModal.classList.remove('opacity-0');
-            this.currentModal.querySelector('.modal-content').classList.remove('scale-95');
-            this.currentModal.querySelector('.modal-content').classList.add('scale-100');
+            if (modalRef && modalRef.isConnected) {
+                modalRef.classList.remove('opacity-0');
+                const mc = modalRef.querySelector('.modal-content');
+                if (mc) { mc.classList.remove('scale-95'); mc.classList.add('scale-100'); }
+            }
         }, 10);
     },
 
@@ -99,6 +111,8 @@ export const Modals = {
 
         const modal = this.currentModal;
         if (modal) {
+            // Desabilita cliques imediatamente para não bloquear a UI durante o fade
+            modal.style.pointerEvents = 'none';
             modal.classList.add('opacity-0');
 
             const modalContent = modal.querySelector('.modal-content');
@@ -107,12 +121,8 @@ export const Modals = {
                 modalContent.classList.add('scale-95');
             }
 
-            setTimeout(() => {
-                modal.remove();
-                if (this.currentModal === modal) {
-                    this.currentModal = null;
-                }
-            }, 300);
+            this.currentModal = null;
+            setTimeout(() => modal.remove(), 300);
         }
     },
 
@@ -578,6 +588,70 @@ export const Modals = {
                 imageModal.classList.remove('opacity-0');
             }
         }, 10);
+    },
+
+    showBikeSelector(bikes, { title = 'Selecionar Bicicleta', currentBikeInfo = null } = {}) {
+        return new Promise((resolve) => {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);';
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const modal = document.createElement('div');
+            modal.style.cssText = `background:${isDark ? '#1e293b' : '#fff'};border-radius:1rem;box-shadow:0 25px 50px rgba(0,0,0,0.35);width:100%;max-width:380px;margin:1rem;overflow:hidden;`;
+
+            const headerBg = isDark ? '#0f172a' : '#f8fafc';
+            const textMain = isDark ? '#f1f5f9' : '#1e293b';
+            const textSub = isDark ? '#94a3b8' : '#64748b';
+            const divColor = isDark ? '#334155' : '#e2e8f0';
+
+            let headerHtml = `<div style="padding:1.25rem 1.5rem 1rem;background:${headerBg};border-bottom:1px solid ${divColor};">
+                <h3 style="margin:0;font-size:1rem;font-weight:700;color:${textMain};">${title}</h3>
+                ${currentBikeInfo ? `<p style="margin:0.25rem 0 0;font-size:0.78rem;color:${textSub};">Atual: <strong>${currentBikeInfo}</strong></p>` : ''}
+            </div>`;
+
+            let listHtml = `<div style="padding:0.75rem;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:0.5rem;">`;
+            bikes.forEach((bike, idx) => {
+                const cardBg = isDark ? 'rgba(30,41,59,0.6)' : '#f8fafc';
+                const cardBorder = isDark ? '#334155' : '#e2e8f0';
+                listHtml += `<button type="button" data-idx="${idx}"
+                    style="display:flex;align-items:center;gap:0.75rem;padding:0.875rem 1rem;border-radius:0.625rem;border:1.5px solid ${cardBorder};background:${cardBg};cursor:pointer;text-align:left;transition:all 0.15s;width:100%;"
+                    onmouseover="this.style.borderColor='#3b82f6';this.style.background='${isDark ? 'rgba(37,99,235,0.15)' : 'rgba(239,246,255,1)'}';"
+                    onmouseout="this.style.borderColor='${cardBorder}';this.style.background='${cardBg}';">
+                    <div style="flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:50%;background:${isDark ? 'rgba(37,99,235,0.2)' : '#dbeafe'};display:flex;align-items:center;justify-content:center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${isDark ? '#60a5fa' : '#2563eb'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 0 0-1-1h-1l-5 8h7l1-4"/><path d="m12 6 5 8"/></svg>
+                    </div>
+                    <div style="flex:1;min-width:0;">
+                        <p style="margin:0;font-size:0.875rem;font-weight:600;color:${textMain};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${bike.modelo}</p>
+                        <p style="margin:0.15rem 0 0;font-size:0.72rem;color:${textSub};">${bike.marca} · ${bike.cor}</p>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${textSub}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>`;
+            });
+            listHtml += `</div>`;
+
+            const footerHtml = `<div style="padding:0.75rem 1.5rem 1rem;display:flex;justify-content:flex-end;border-top:1px solid ${divColor};">
+                <button type="button" id="_bike-sel-cancel" style="padding:0.4rem 1rem;font-size:0.875rem;color:${textSub};background:none;border:none;cursor:pointer;border-radius:0.5rem;">Cancelar</button>
+            </div>`;
+
+            modal.innerHTML = headerHtml + listHtml + footerHtml;
+            overlay.appendChild(modal);
+            document.body.appendChild(overlay);
+
+            const close = (result) => {
+                document.removeEventListener('keydown', handleEsc);
+                overlay.remove();
+                resolve(result);
+            };
+
+            modal.querySelectorAll('button[data-idx]').forEach((btn) => {
+                btn.addEventListener('click', () => close(bikes[parseInt(btn.dataset.idx)]));
+            });
+            modal.querySelector('#_bike-sel-cancel').addEventListener('click', () => close(null));
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) close(null); });
+
+            const handleEsc = (e) => { if (e.key === 'Escape') close(null); };
+            document.addEventListener('keydown', handleEsc);
+        });
     }
 };
 

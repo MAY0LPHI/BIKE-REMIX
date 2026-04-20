@@ -1297,3 +1297,168 @@ html.dark .theme-outline-btn:hover {
     background-color: rgba(255, 255, 255, 0.1) !important;
     border-color: rgba(255, 255, 255, 0.6) !important;
 }
+/* ── Edit Registro Modal: unifica visual de todos os dropdowns com theme-glass-input ── */
+
+/* Trigger button (Categoria) — mesmo visual do theme-glass-input */
+#edit-registro-modal .dropdown-button {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(203, 213, 225, 0.6) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.5rem 0.75rem !important;
+    color: #1e293b !important;
+    min-height: 38px;
+    font-size: 0.875rem !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+html.dark #edit-registro-modal .dropdown-button {
+    background: rgba(15, 23, 42, 0.4) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    color: #f1f5f9 !important;
+}
+
+#edit-registro-modal .dropdown-button.active,
+#edit-registro-modal .dropdown-button:hover {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+html.dark #edit-registro-modal .dropdown-button.active,
+html.dark #edit-registro-modal .dropdown-button:hover {
+    background: rgba(15, 23, 42, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+}
+
+#edit-registro-modal .dropdown-button .dropdown-arrow {
+    color: rgba(100, 116, 139, 0.8) !important;
+    transition: transform 0.2s ease;
+}
+
+#edit-registro-modal .dropdown-button.active .dropdown-arrow {
+    color: var(--color-primary) !important;
+    transform: rotate(180deg);
+}
+
+/* Containers com posicionamento relativo para o menu ficar sob o botao */
+#edit-registro-modal .custom-dropdown-wrapper {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+#edit-registro-modal .custom-dropdown {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+/* Menu posicionado absolutamente, mesmo tamanho do botao-pai */
+#edit-registro-modal .dropdown-menu {
+    position: absolute !important;
+    top: 100%;
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    z-index: 10025 !important;
+    border-radius: 0.5rem !important;
+    max-height: 240px !important;
+    overflow-y: auto !important;
+    margin-top: 4px;
+}
+
+/* Bicicleta custom dropdown wrapper — precisa de posição relativa para o menu absoluto */
+#edit-registro-bike-custom-dropdown {
+    position: relative !important;
+}
+
+/* ─── Filtro de Usuário — Aba Auditoria (select nativo estilizado) ── */
+.audit-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.audit-native-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background-color: white;
+    color: #334155;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.audit-native-select:hover {
+    border-color: #cbd5e1;
+}
+
+.audit-native-select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+html.dark .audit-native-select {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+    color-scheme: dark;
+}
+
+html.dark .audit-native-select:hover {
+    border-color: #60a5fa !important;
+}
+
+html.dark .audit-native-select:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2) !important;
+}
+
+html.dark .audit-native-select option {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+.audit-select-arrow {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    transition: color 0.15s ease;
+}
+
+html.dark .audit-select-arrow {
+    color: #94a3b8 !important;
+}
+
+/* Esconde o botão de calendário nativo dos inputs datetime no modal de edição
+   para evitar que apareça "por baixo" dos dropdowns abertos (limitação do Chromium) */
+#edit-registro-modal input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    display: none !important;
+}
+
+/* Garante que os itens do dropdown tenham fundo opaco (evita transparência) */
+#edit-registro-modal .dropdown-menu .dropdown-option {
+    background-color: white !important;
+}
+
+html.dark #edit-registro-modal .dropdown-menu .dropdown-option {
+    background-color: #1e293b !important;
+}
+
+html.dark #edit-registro-modal .dropdown-menu .dropdown-option:hover,
+html.dark #edit-registro-modal .dropdown-menu .dropdown-option.selected {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+}

@@ -1,5 +1,5 @@
 # Bicicletário — Documentação Completa do Projeto
-> Gerado em Abril/2026. Este documento serve como handoff completo para qualquer IA ou desenvolvedor continuar o projeto.
+> Atualizado em Abril/2026. Este documento serve como handoff completo para qualquer IA ou desenvolvedor continuar o projeto.
 
 ---
 
@@ -120,7 +120,7 @@ O sistema roda como **servidor Python local** e o frontend é acessado pelo nave
 │       ├── utils.js
 │       ├── config.js
 │       ├── constants.js
-│       ├── modals.js
+│       ├── modals.js            ← CustomDropdown class + utilitários de modal
 │       ├── notifications.js
 │       ├── hotkeys.js
 │       ├── help-guide.js
@@ -290,9 +290,11 @@ Contém todas as classes proprietárias:
 - `.liquid-glass-item` / `.liquid-glass-item.active` — tabs de navegação (ativa = azul)
 - `.theme-glass-panel` / `.theme-glass-header` — efeito glass/frosted nos painéis
 - `.theme-glass-action-btn` — botões de ação
-- `.dropdown-button` / `.dropdown-menu` — dropdowns custom
+- `.theme-glass-input` — inputs dentro dos modais/formulários
+- `.dropdown-button` / `.dropdown-menu` — dropdowns custom (JS-driven)
+- `.audit-native-select` / `.audit-select-wrapper` — select nativo estilizado (filtro de auditoria)
 - Variáveis CSS: `--color-primary` (#2563eb), `--color-secondary`, `--theme-primary`
-- Animações: fadeIn, slideUp, scaleIn
+- Animações: fadeIn, slideUp, scaleIn, slideDown
 - Modo escuro: seletores `html.dark .classe`
 
 ### Camada 2: Tailwind CSS (utilitários)
@@ -311,7 +313,59 @@ Controlado por classe `dark` no `<html>`. O script IIFE no `<head>` do `index.ht
 
 ---
 
-## 9. VERSÃO PORTÁTIL — DETALHES
+## 9. SISTEMA DE DROPDOWNS — COMO FUNCIONA
+
+O projeto usa **dois sistemas de dropdown**, usados em contextos diferentes:
+
+### CustomDropdown (JS-driven) — `js/shared/modals.js`
+Usado nos modais de edição/cadastro e em filtros de categoria.
+
+```js
+const dd = new CustomDropdown(containerEl, options, onChange);
+// options: [{ value, label, icon? }]
+// onChange: function(value, label)
+```
+
+**Como funciona internamente:**
+- Cria `.dropdown-button` + `.dropdown-menu` dentro do container
+- `.dropdown-menu` usa `position: fixed` + `z-index: 9999` para não ser cortado por `overflow:hidden` do painel pai
+- JS calcula `top/left` via `getBoundingClientRect()` no momento da abertura
+- `closeIfClickedOutside` no `document` fecha ao clicar fora (listener de bubbling)
+- Exposto em `window.CustomDropdown` para uso em módulos ES
+
+**Regras de z-index:**
+- `.dropdown-menu` = `z-index: 9999` (global)
+- Modais = `z-index: 10000+`
+- Para dropdowns DENTRO de modais: `z-index: 10020+` (ver CSS do modal de edição)
+
+### Select Nativo Estilizado — Filtro de Auditoria
+Usado no filtro "Usuário" da aba Auditoria (`index.html`).
+
+**Por que select nativo?** O custom dropdown JS nessa posição específica apresentava problema de não abrir (possível conflito de listeners com o `setupEventListeners` do módulo de usuários). A solução mais confiável foi usar `<select>` nativo com `appearance: none` estilizado via CSS.
+
+```html
+<div class="audit-select-wrapper">
+    <select id="audit-user-filter" class="audit-native-select">
+        <option value="todos">Todos os usuários</option>
+    </select>
+    <svg class="audit-select-arrow">...</svg>
+</div>
+```
+
+Classes CSS:
+- `.audit-select-wrapper` — container `position: relative`
+- `.audit-native-select` — `appearance: none`, borda arredondada, dark mode
+- `.audit-select-arrow` — ícone SVG posicionado com `position: absolute; pointer-events: none`
+
+**O select é populado por JS** em `usuarios.js → initAuditReport()`:
+```js
+userFilter.innerHTML = '<option value="todos">Todos os usuários</option>' +
+    users.map(u => `<option value="${u.id}">${u.nome} (@${u.username})</option>`).join('');
+```
+
+---
+
+## 10. VERSÃO PORTÁTIL — DETALHES
 
 ### Como gerar o ZIP
 ```bash
@@ -339,9 +393,28 @@ Definidos em `criar_pacote_portatil.py`:
 
 ---
 
-## 10. HISTÓRICO DE MUDANÇAS (SESSÃO ATUAL)
+## 11. HISTÓRICO DE MUDANÇAS
 
-### Bug 1 — Dropdown "Registros Diários" sumindo atrás do painel
+### v6.1.0 — Performance e robustez
+- Otimizações de startup e cache de módulos JS
+- Melhorias no processo de import de planilhas (multi-sheet, mapeamento flexível de colunas)
+- Suporte a dados de bicicletas em múltiplos formatos de arquivo
+- Import em lotes para evitar timeout em bases grandes
+- Monitoramento de jobs em tempo real com polling SSE
+
+### v6.1.1 — Otimização de Performance, Novos Jogos e Melhorias
+- Melhorias de performance geral no carregamento
+- Novos jogos adicionados
+- Diversas melhorias de UX
+
+### v6.1.2 — Ajustes de configuração, documentação e segurança
+- Ajustes de configuração do sistema
+- Documentação atualizada
+- Melhorias de segurança
+
+### v6.2.0 — Melhorias de UX: Dropdowns, Modais e Seleção de Bicicletas
+
+#### Bug 1 — Dropdown "Registros Diários" sumindo atrás do painel
 **Problema**: `.dropdown-menu` com `position:absolute` ficava cortado pelo `overflow:hidden` e pelo `backdrop-filter` do `.theme-glass-panel` (que cria novo containing block).
 
 **Solução** (`js/registros/registros-diarios.js`):
@@ -349,7 +422,7 @@ Definidos em `criar_pacote_portatil.py`:
 - JS calcula posição: `btnRect.bottom - panelRect.top + panelEl.scrollTop` compensando o `backdrop-filter`
 - Listener de scroll fecha dropdowns abertos automaticamente
 
-### Bug 2 — Versão portátil sem estilo visual
+#### Bug 2 — Versão portátil sem estilo visual
 **Causa raiz**: `style.css` (32KB, CSS customizado completo) **nunca era incluído no ZIP**.
 
 **Solução** (`criar_pacote_portatil.py`):
@@ -361,7 +434,42 @@ Definidos em `criar_pacote_portatil.py`:
 - Variáveis CSS não definidas (`--color-primary`, etc.)
 - Os fundos escuros ainda funcionavam (Tailwind CDN resolvia)
 
-### Melhoria — Tailwind CSS compilado
+#### Bug 3 — Modais bloqueando interface / sumindo atrás de outros elementos
+**Problema**: Modal de edição de registro ficava atrás do painel glass, e após fechar o modal o sistema ficava não-responsivo.
+
+**Solução** (`js/shared/modals.js`, `style.css`):
+- Z-index do overlay do modal elevado para `z-index: 10000`
+- Dropdowns DENTRO do modal de edição de registro recebem `z-index: 10020`
+- CSS específico para `#edit-registro-modal` garante que fica acima do backdrop
+- Correção do `pointer-events: none` no overlay após fechar
+
+#### Melhoria — Seleção visual de bicicletas no modal de registro
+**Antes**: Dropdown simples mostrando apenas nome/cor da bike.
+
+**Depois** (`js/registros/registros-diarios.js`, `js/shared/modals.js`):
+- Selector visual com cards de bicicleta (foto em miniatura ou ícone fallback)
+- Exibe: modelo, cor, número de quadro
+- Destaque da bike selecionada com borda azul
+- Troca de cliente no modal atualiza automaticamente a lista de bikes disponíveis
+- Pesquisa inteligente de cliente com dropdown de sugestões em tempo real
+
+#### Melhoria — Busca de cliente no modal de edição de registro
+**Antes**: Campo `<select>` simples com todos os clientes.
+
+**Depois** (`js/registros/registros-diarios.js`):
+- Campo de texto com busca em tempo real
+- Dropdown de sugestões com nome + CPF formatado
+- Ao selecionar cliente, a lista de bikes é filtrada automaticamente
+- Visual alinhado com o padrão glass do sistema
+
+#### Melhoria — Consistência visual dos dropdowns
+Todos os dropdowns custom do sistema (`CustomDropdown`) padronizados:
+- Mesma largura do campo de origem (calculada via `getBoundingClientRect`)
+- Borda arredondada `0.5rem`
+- Hover e seleção com `--color-primary`
+- Dark mode consistente em todos
+
+#### Melhoria — Tailwind CSS compilado
 **Problema**: `css/tailwind-compiled.css` estava com 0 bytes (vazio).
 
 **Solução**:
@@ -371,7 +479,7 @@ npx tailwindcss -i css/tailwind-compiled.css -o css/tailwind-compiled.css --mini
 ```
 Agora tem 78KB com todas as classes Tailwind usadas no HTML e JS.
 
-### Melhoria — Erros `WinError 10053` no console do servidor portátil
+#### Melhoria — Erros `WinError 10053` no console do servidor portátil
 **Problema**: Windows mostrava `ConnectionAbortedError: [WinError 10053]` quando o browser fechava conexões normalmente.
 
 **Solução** (`server.py`, classe `ThreadingHTTPServer`):
@@ -387,9 +495,24 @@ def handle_error(self, request, client_address):
     super().handle_error(request, client_address)
 ```
 
+#### Fix — Filtro "Usuário" na aba Auditoria não abria
+**Problema**: O dropdown customizado JS (`CustomDropdown`) nessa posição específica não abria ao clicar. Múltiplas tentativas de correção (flag `_dropdownBound`, delegação de eventos, diagnóstico via `console.log`) não foram conclusivas em debug remoto.
+
+**Solução definitiva** (`index.html`, `style.css`, `js/usuarios/usuarios.js`):
+- Substituído `CustomDropdown` por `<select>` nativo com `appearance: none`
+- Novo CSS: `.audit-native-select` + `.audit-select-wrapper` (visual idêntico aos outros inputs)
+- Código morto removido: método `_initAuditUserDropdown`, atualização do menu no `initAuditReport`, referências ao wrapper em `clearAuditFilters`
+- Evento `change` nativo já é ouvido pelo `setupEventListeners` de `usuarios.js` — zero adaptação necessária
+
+#### Cache Busting — Service Worker
+**Estratégia**: Service Worker usa `Cache First`. Ao alterar arquivos JS, a versão do cache deve ser incrementada para forçar revalidação:
+- `sw.js`: incrementar `CACHE_NAME = 'bicicletario-cache-vN'`
+- `index.html`: incrementar `?v=N` nos `<script>` e `<link>` críticos
+- Import dinâmico em `app-modular.js`: incrementar `?v=N` no import de módulos lazy
+
 ---
 
-## 11. PENDÊNCIAS / ISSUES CONHECIDOS
+## 12. PENDÊNCIAS / ISSUES CONHECIDOS
 
 ### 🔴 Crítico
 1. **Versão portátil — visual ainda pode estar errado** se o usuário estiver usando um ZIP gerado ANTES da correção do `style.css`. A solução é regenerar o ZIP com `python3 criar_pacote_portatil.py` e garantir que `style.css` aparece na lista do ZIP.
@@ -410,14 +533,16 @@ def handle_error(self, request, client_address):
 
 4. **Firewall Windows**: Na primeira vez que o servidor abre porta 5000, o Windows pode bloquear. O `.bat` informa o usuário mas não há confirmação automática.
 
-### 🟢 Baixo
-5. **Aviso do Tailwind CDN**: O console do browser mostra `cdn.tailwindcss.com should not be used in production`. É um warning do próprio script Tailwind e não afeta o funcionamento.
+5. **Outros CustomDropdown não auditados**: Após substituir o filtro de Auditoria por select nativo, os demais `CustomDropdown` do sistema (categoria em configurações, bikes nos modais) não foram individualmente verificados em todos os cenários de múltiplas visitas à aba. Podem apresentar o mesmo problema de listeners empilhados.
 
-6. **bcrypt opcional**: Se `bcrypt` não estiver instalado (ambiente embeddable mínimo), o auth cai para SHA-256. Funciona mas é menos seguro.
+### 🟢 Baixo
+6. **Aviso do Tailwind CDN**: O console do browser mostra `cdn.tailwindcss.com should not be used in production`. É um warning do próprio script Tailwind e não afeta o funcionamento.
+
+7. **bcrypt opcional**: Se `bcrypt` não estiver instalado (ambiente embeddable mínimo), o auth cai para SHA-256. Funciona mas é menos seguro.
 
 ---
 
-## 12. DEPENDÊNCIAS PYTHON
+## 13. DEPENDÊNCIAS PYTHON
 
 `requirements.txt`:
 ```
@@ -433,7 +558,7 @@ PyJWT           # JWT tokens (opcional, fallback HMAC)
 
 ---
 
-## 13. COMPORTAMENTO DOS JOGOS
+## 14. COMPORTAMENTO DOS JOGOS
 
 - **15 jogos** em `js/jogos/jogos.js` (~8170 linhas, ~352KB)
 - **Carregamento lazy**: só baixa quando o usuário clica na aba "Jogos"
@@ -445,7 +570,7 @@ PyJWT           # JWT tokens (opcional, fallback HMAC)
 
 ---
 
-## 14. COMO FAZER BACKUP DO BANCO
+## 15. COMO FAZER BACKUP DO BANCO
 
 ### Via interface web
 Aba "Dados" → seção "Backup" → "Criar Backup"
@@ -464,7 +589,7 @@ dados/database/bicicletario.db
 
 ---
 
-## 15. SEGURANÇA E AUTENTICAÇÃO
+## 16. SEGURANÇA E AUTENTICAÇÃO
 
 - **Senhas**: bcrypt (custo 12) com fallback para SHA-256 + salt
 - **Sessão**: Token JWT via `jwt_manager.py`, armazenado em `sessionStorage` no browser
@@ -477,17 +602,19 @@ dados/database/bicicletario.db
 
 ---
 
-## 16. AMBIENTE REPLIT
+## 17. AMBIENTE REPLIT
 
 - **Workflow**: "Start application" → `python server.py`
 - **Porta**: 5000 (bind em `0.0.0.0`)
 - **Node.js**: v20.20.0 (para compilar Tailwind)
 - **Python**: 3.11+ (ambiente Nix)
 - **Pacotes Node**: `tailwindcss@3` em `devDependencies` (package.json)
+- **Service Worker**: `sw.js` — cache v17 (atualizar ao mudar arquivos JS críticos)
+- **Integração GitHub**: via `GITHUB_TOKEN` (secret Replit), remote `https://github.com/MAY0LPHI/BICICLET`
 
 ---
 
-## 17. CHECKLIST PARA PRÓXIMO DESENVOLVEDOR
+## 18. CHECKLIST PARA PRÓXIMO DESENVOLVEDOR
 
 Antes de entregar ao usuário final:
 
@@ -497,12 +624,14 @@ Antes de entregar ao usuário final:
 - [ ] Confirmar que banco de dados **não** está incluído no ZIP (dados de produção separados)
 - [ ] Testar login com CELO123/CELO123, admin/admin123, Funcionario/1234
 - [ ] Verificar que entrada e saída de bicicleta funcionam
+- [ ] Verificar que o filtro "Usuário" na aba Auditoria (select nativo) popula corretamente os usuários
 - [ ] Verificar que backup automático está configurado
 - [ ] Testar acesso de segundo computador via IP de rede
+- [ ] Ao modificar JS: incrementar `CACHE_NAME` no `sw.js` e `?v=N` nos `<script>` do `index.html`
 
 ---
 
-## 18. COMANDOS ÚTEIS
+## 19. COMANDOS ÚTEIS
 
 ```bash
 # Gerar ZIP portátil
@@ -522,4 +651,13 @@ python3 -c "from db_manager import get_db_manager; db=get_db_manager(); print(db
 
 # Ver usuários cadastrados
 python3 -c "from auth_manager import get_auth_manager; a=get_auth_manager(); print(a.list_users())"
+
+# Verificar sincronização com GitHub
+git rev-list --left-right --count origin/main...HEAD
+# Saída esperada: "0 0" (em sincronia)
+
+# Push para GitHub (usar GITHUB_TOKEN)
+git remote set-url origin https://${GITHUB_TOKEN}@github.com/MAY0LPHI/BICICLET.git
+git push origin main
+git remote set-url origin https://github.com/MAY0LPHI/BICICLET.git
 ```

@@ -172,17 +172,24 @@ class ImportWorker:
         try:
             self.job_manager.start_job(job_id, 'Importando clientes...')
             
-            for i, client in enumerate(clients):
-                if storage_mode == 'sqlite' and self.db_manager:
-                    self.db_manager.save_cliente(client)
-                else:
-                    self._save_client_json(client)
-                
+            if storage_mode == 'sqlite' and self.db_manager:
                 self.job_manager.update_progress(
-                    job_id, i + 1, 
-                    f'Salvando cliente {i + 1} de {len(clients)}...'
+                    job_id, 0,
+                    f'Salvando {len(clients)} clientes em lote...'
                 )
-                time.sleep(0.01)
+                self.db_manager.save_all_clientes(clients)
+                self.job_manager.update_progress(
+                    job_id, len(clients),
+                    f'{len(clients)} clientes salvos!'
+                )
+            else:
+                for i, client in enumerate(clients):
+                    self._save_client_json(client)
+                    if (i + 1) % 50 == 0 or i + 1 == len(clients):
+                        self.job_manager.update_progress(
+                            job_id, i + 1,
+                            f'Salvando cliente {i + 1} de {len(clients)}...'
+                        )
             
             self.job_manager.complete_job(job_id, {
                 'imported': len(clients)
@@ -272,17 +279,27 @@ class ImportWorker:
             current = 0
             total = len(clients) + len(registros) + len(usuarios) + (1 if categorias else 0)
             
-            for i, client in enumerate(clients):
+            if clients:
                 if storage_mode == 'sqlite' and self.db_manager:
-                    self.db_manager.save_cliente(client)
+                    self.job_manager.update_progress(
+                        job_id, current,
+                        f'Salvando {len(clients)} clientes em lote...'
+                    )
+                    self.db_manager.save_all_clientes(clients)
+                    current += len(clients)
+                    self.job_manager.update_progress(
+                        job_id, current,
+                        f'{len(clients)} clientes salvos!'
+                    )
                 else:
-                    self._save_client_json(client)
-                current += 1
-                self.job_manager.update_progress(
-                    job_id, current,
-                    f'Salvando cliente {i + 1} de {len(clients)}...'
-                )
-                time.sleep(0.005)
+                    for i, client in enumerate(clients):
+                        self._save_client_json(client)
+                        current += 1
+                        if (i + 1) % 50 == 0 or i + 1 == len(clients):
+                            self.job_manager.update_progress(
+                                job_id, current,
+                                f'Salvando cliente {i + 1} de {len(clients)}...'
+                            )
             
             for i, registro in enumerate(registros):
                 if storage_mode == 'sqlite' and self.db_manager:

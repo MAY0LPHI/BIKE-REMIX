@@ -103,7 +103,7 @@
       que os imports ES6 (import/export) funcionem corretamente no navegador.
       Todo o comportamento dinâmico do sistema parte daqui.
     -->
-    <script type="module" src="js/app-modular.js?v=7"></script>
+    <script type="module" src="js/app-modular.js?v=9"></script>
 
     <!-- CSS do Tailwind pré-compilado: contém apenas as classes realmente usadas no HTML -->
     <link rel="stylesheet" href="css/tailwind-compiled.css?v=1">
@@ -1045,11 +1045,10 @@
                                         class="block w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/30 dark:file:text-blue-400">
                                 </div>
                                 <div class="theme-glass-table-row backdrop-blur-md p-3 rounded-md">
-                                    <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Formato
-                                            esperado:</strong> Nome, Telefone, CPF, Categoria (nesta ordem)</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-500">A categoria é opcional</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-500 mt-1">Os dados serão importados
-                                        e adicionados aos clientes existentes.</p>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Planilha do Bicicletário (Boulevard)</strong> — detecção automática de colunas.</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-500 mt-1">Usa a aba <strong>CADASTROS</strong> se existir, senão processa todas as abas com dados válidos.</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-500 mt-1">Colunas: <em>Nome Completo · Documento (CPF) · Modelo/Marca · Cor · QRA (Categoria) · Telefone</em></p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-500 mt-1">Múltiplas bikes por cliente são agrupadas automaticamente.</p>
                                 </div>
                                 <button type="button" id="import-btn" disabled
                                     class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -1375,10 +1374,14 @@
                             <div>
                                 <label
                                     class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Usuário</label>
-                                <select id="audit-user-filter"
-                                    class="w-full px-3 py-2 theme-glass-input rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <option value="todos">Todos os usuários</option>
-                                </select>
+                                <div class="audit-select-wrapper">
+                                    <select id="audit-user-filter" class="audit-native-select">
+                                        <option value="todos">Todos os usuários</option>
+                                    </select>
+                                    <svg class="audit-select-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
                             </div>
                             <div class="flex items-end">
                                 <button id="audit-clear-filters"
@@ -1925,33 +1928,49 @@
                 <form id="edit-registro-form" class="space-y-4">
                     <input type="hidden" id="edit-registro-id">
                     <div>
-                        <label for="edit-registro-client"
+                        <label for="edit-registro-client-search"
                             class="block text-sm font-medium text-slate-700 dark:text-slate-300">Cliente</label>
-                        <select id="edit-registro-client" required
-                            class="mt-1 block w-full px-3 py-2 theme-glass-input rounded-xl text-sm shadow-sm dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
-                            <option value="">Selecione um cliente</option>
-                        </select>
+                        <div class="relative mt-1" id="edit-registro-client-combo">
+                            <input type="text" id="edit-registro-client-search" autocomplete="off"
+                                placeholder="Buscar por nome, CPF ou telefone..."
+                                class="block w-full px-3 py-2 pr-9 theme-glass-input rounded-xl text-sm shadow-sm dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                            <button type="button" id="edit-registro-client-clear"
+                                class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
+                                tabindex="-1" title="Limpar">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                            <div id="edit-registro-client-dropdown"
+                                class="hidden absolute z-[10020] mt-1 w-full max-h-72 overflow-y-auto dropdown-menu" style="position:absolute;border-radius:0.375rem;border-top:1px solid #e2e8f0;">
+                            </div>
+                        </div>
+                        <input type="hidden" id="edit-registro-client" required>
                     </div>
                     <div>
                         <label for="edit-registro-bike"
                             class="block text-sm font-medium text-slate-700 dark:text-slate-300">Bicicleta</label>
-                        <select id="edit-registro-bike" required
-                            class="mt-1 block w-full px-3 py-2 theme-glass-input rounded-xl text-sm shadow-sm dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
-                            <option value="">Selecione uma bicicleta</option>
-                        </select>
+                        <div class="relative mt-1" id="edit-registro-bike-custom-dropdown">
+                            <div id="edit-registro-bike-btn"
+                                class="dropdown-button flex items-center justify-between w-full cursor-pointer select-none">
+                                <span id="edit-registro-bike-text" class="dropdown-text truncate">Selecione uma bicicleta</span>
+                                <svg id="edit-registro-bike-arrow" class="dropdown-arrow flex-shrink-0 ml-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div id="edit-registro-bike-menu" class="dropdown-menu hidden">
+                            </div>
+                        </div>
+                        <input type="hidden" id="edit-registro-bike" required>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                             <i data-lucide="tag" class="w-4 h-4 inline mr-1"></i>
                             Categoria
                         </label>
-                        <div class="custom-dropdown-wrapper">
-                            <div class="custom-dropdown" id="edit-registro-categoria-dropdown">
+                        <div class="custom-dropdown-wrapper" id="edit-registro-categoria-dropdown">
+                            <div class="custom-dropdown">
                                 <div class="dropdown-button">
-                                    <span class="dropdown-text">Selecione uma categoria (opcional)</span>
-                                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="24"
-                                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <span class="dropdown-text"><i data-lucide="settings" class="w-4 h-4 inline mr-2"></i>Selecione uma categoria (opcional)</span>
+                                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </div>
@@ -2139,6 +2158,14 @@
                 if (!this.menu || !this.button) return;
                 this.menu.classList.toggle('hidden');
                 this.button.classList.toggle('active');
+                if (!this.menu.classList.contains('hidden')) {
+                    this.menu.style.position = 'absolute';
+                    this.menu.style.top = this.button.offsetHeight + 'px';
+                    this.menu.style.left = '0';
+                    this.menu.style.width = this.button.offsetWidth + 'px';
+                    this.menu.style.zIndex = '10025';
+                    this.menu.style.marginTop = '4px';
+                }
             }
 
             selectOption(option) {
@@ -2147,7 +2174,10 @@
                 const text = option.textContent.trim();
 
                 if (this.text) this.text.textContent = text;
-                if (this.select) this.select.value = value;
+                if (this.select) {
+                    this.select.value = value;
+                    this.select.dispatchEvent(new Event('change', { bubbles: true }));
+                }
 
                 this.options.forEach(opt => opt.classList.remove('selected'));
                 option.classList.add('selected');
@@ -2174,6 +2204,9 @@
                 return this.select ? this.select.value : '';
             }
         }
+
+        // Expõe a classe globalmente para uso em módulos ES
+        window.CustomDropdown = CustomDropdown;
 
         // Inicializa todos os dropdowns customizados quando o DOM estiver pronto
         document.addEventListener('DOMContentLoaded', () => {

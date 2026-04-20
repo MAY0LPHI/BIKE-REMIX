@@ -698,16 +698,17 @@ class DatabaseManager:
     # ==================== LIMPAR TODOS OS DADOS ====================
     
     def clear_all_clientes(self) -> Dict[str, Any]:
-        """Limpa todos os clientes e suas bicicletas"""
+        """Limpa todos os clientes, bicicletas e registros relacionados"""
         try:
             with self._get_connection() as conn:
                 cursor = conn.cursor()
                 cursor.execute("SELECT COUNT(*) as count FROM clientes")
                 count = cursor.fetchone()['count']
+                cursor.execute("DELETE FROM registros")
                 cursor.execute("DELETE FROM bicicletas")
                 cursor.execute("DELETE FROM clientes")
                 conn.commit()
-                logger.info(f"Todos os {count} clientes foram removidos")
+                logger.info(f"Todos os {count} clientes (e bicicletas/registros relacionados) foram removidos")
                 return {'success': True, 'deleted': count}
         except Exception as e:
             logger.error(f"Erro ao limpar clientes: {e}", exc_info=True)

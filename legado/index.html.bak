@@ -5520,6 +5520,13 @@
                     e.stopPropagation();
                     this.toggle();
                 };
+                this.handleMenuClick = (e) => {
+                    const option = e.target.closest('.dropdown-option');
+                    if (option) {
+                        e.stopPropagation();
+                        this.selectOption(option);
+                    }
+                };
                 this.init();
             }
 
@@ -5533,23 +5540,19 @@
                 this.text = this.dropdown.querySelector('.dropdown-text');
                 this.options = this.dropdown.querySelectorAll('.dropdown-option');
 
-                // Remove old listeners before adding new ones
+                // Remove listeners antigos antes de adicionar novos (evita duplicação)
                 if (this.button) {
                     this.button.removeEventListener('click', this.handleToggle);
                     this.button.addEventListener('click', this.handleToggle);
                 }
 
-                // Add click listeners to each option
-                this.options.forEach(option => {
-                    const handler = (e) => {
-                        e.stopPropagation();
-                        this.selectOption(option);
-                    };
-                    option.removeEventListener('click', handler);
-                    option.addEventListener('click', handler);
-                });
+                // Usa delegação de evento no menu para evitar stacking de listeners nas opções
+                if (this.menu) {
+                    this.menu.removeEventListener('click', this.handleMenuClick);
+                    this.menu.addEventListener('click', this.handleMenuClick);
+                }
 
-                // Handle clicks outside dropdown
+                // Fecha o dropdown ao clicar fora dele
                 document.removeEventListener('click', this.handleClickOutside);
                 document.addEventListener('click', this.handleClickOutside);
             }
@@ -5558,6 +5561,14 @@
                 if (!this.menu || !this.button) return;
                 this.menu.classList.toggle('hidden');
                 this.button.classList.toggle('active');
+                if (!this.menu.classList.contains('hidden')) {
+                    this.menu.style.position = 'absolute';
+                    this.menu.style.top = this.button.offsetHeight + 'px';
+                    this.menu.style.left = '0';
+                    this.menu.style.width = this.button.offsetWidth + 'px';
+                    this.menu.style.zIndex = '10025';
+                    this.menu.style.marginTop = '4px';
+                }
             }
 
             selectOption(option) {
@@ -5566,7 +5577,10 @@
                 const text = option.textContent.trim();
 
                 if (this.text) this.text.textContent = text;
-                if (this.select) this.select.value = value;
+                if (this.select) {
+                    this.select.value = value;
+                    this.select.dispatchEvent(new Event('change', { bubbles: true }));
+                }
 
                 this.options.forEach(opt => opt.classList.remove('selected'));
                 option.classList.add('selected');
@@ -5594,7 +5608,10 @@
             }
         }
 
-        // Initialize all custom dropdowns when DOM is ready
+        // Expõe a classe globalmente para uso em módulos ES
+        window.CustomDropdown = CustomDropdown;
+
+        // Inicializa todos os dropdowns customizados quando o DOM estiver pronto
         document.addEventListener('DOMContentLoaded', () => {
             window.categoriaDropdown = new CustomDropdown('categoria-dropdown', 'categoria');
             window.registroCategoriaDropdown = new CustomDropdown('registro-categoria-dropdown', 'registro-categoria');

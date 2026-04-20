@@ -361,7 +361,9 @@ export class DadosManager {
 
             this.showImportStatus('Importando clientes...', 'info', 60);
             await this.delay(100);
-            const imported = this.processImportData(data);
+            const imported = Array.isArray(data) && data.length > 0 && data[0]?.rows !== undefined
+                ? this.processMultiSheetImport(data)
+                : this.processImportData(data);
 
             if (imported > 0) {
                 const totalClients = this.app.data.clients.length;
@@ -476,13 +478,11 @@ export class DadosManager {
                             sheetNames = ['CADASTROS', ...sheetNames.filter(n => n !== 'CADASTROS')];
                         }
 
-                        const allRows = [];
-                        for (const name of sheetNames) {
-                            const sheet = workbook.Sheets[name];
-                            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
-                            allRows.push(...rows);
-                        }
-                        resolve(allRows);
+                        const sheets = sheetNames.map(name => ({
+                            name,
+                            rows: XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, raw: false, defval: '' })
+                        }));
+                        resolve(sheets);
                     }
                 } catch (error) {
                     reject(error);
@@ -537,6 +537,102 @@ export class DadosManager {
             }
         }
         return { headerRow: -1, nome: 0, telefone: 1, cpf: 2, categoria: 3, modelo: -1, cor: -1, tipo: -1 };
+    }
+
+    _sanitizeCategoria(raw) {
+        if (!raw) return '';
+        const v = String(raw).trim().toUpperCase();
+        if (!v || v.length > 40) return '';
+        if (/^\d+$/.test(v)) return '';
+        if (/\d{2}\/\d{2}\/\d{4}/.test(v)) return '';
+        if (v.replace(/\D/g, '').length > 6) return '';
+        return v;
+    }
+
+    processMultiSheetImport(sheets) {
+        let imported = 0;
+        const categoriasExistentes = Storage.loadCategorias();
+        let categoriasDirty = false;
+        const existingCpfs = new Set(this.app.data.clients.map(c => c.cpf.replace(/\D/g, '')));
+        const batchByCpf = new Map();
+
+        for (const { name, rows } of sheets) {
+            const col = this._detectColumns(rows);
+            if (col.headerRow === -1 && col.nome === 0 && col.cpf === 2) {
+                const hasNome = rows.slice(0, 5).some(r => r && r[0] && String(r[0]).trim().length > 2);
+                if (!hasNome) continue;
+            }
+            const dataStart = Math.max(0, col.headerRow + 1);
+
+            for (let i = dataStart; i < rows.length; i++) {
+                const row = rows[i];
+                if (!row || row.length < 2) continue;
+
+                const nome = String(row[col.nome] || '').trim().toUpperCase();
+                const cpfRaw = String(row[col.cpf] || '').replace(/\D/g, '');
+                if (!nome || nome.length < 2 || !cpfRaw || !Utils.validateCPF(cpfRaw)) continue;
+                if (existingCpfs.has(cpfRaw)) continue;
+
+                const telefoneRaw = col.telefone >= 0 ? String(row[col.telefone] || '') : '';
+                const telefone = telefoneRaw.replace(/\D/g, '');
+                const categoriaRaw = col.categoria >= 0 ? String(row[col.categoria] || '') : '';
+                const categoria = this._sanitizeCategoria(categoriaRaw);
+                const modelo = col.modelo >= 0 ? String(row[col.modelo] || '').trim() : '';
+                const cor = col.cor >= 0 ? String(row[col.cor] || '').trim() : '';
+                const tipo = col.tipo >= 0 ? String(row[col.tipo] || '').trim() : '';
+
+                if (!batchByCpf.has(cpfRaw)) {
+                    if (categoria && !(categoria in categoriasExistentes)) {
+                        categoriasExistentes[categoria] = Storage.getDefaultEmoji(categoria);
+                        categoriasDirty = true;
+                    }
+                    batchByCpf.set(cpfRaw, {
+                        id: Utils.generateUUID(),
+                        nome,
+                        cpf: cpfRaw,
+                        telefone,
+                        categoria: categoria || '',
+                        comentarios: [],
+                        bicicletas: []
+                    });
+                } else if (categoria && !batchByCpf.get(cpfRaw).categoria) {
+                    const client = batchByCpf.get(cpfRaw);
+                    client.categoria = categoria;
+                    if (!(categoria in categoriasExistentes)) {
+                        categoriasExistentes[categoria] = Storage.getDefaultEmoji(categoria);
+                        categoriasDirty = true;
+                    }
+                }
+
+                const modeloFinal = modelo || tipo || '';
+                if (modeloFinal || cor) {
+                    const client = batchByCpf.get(cpfRaw);
+                    const descricaoBike = [modeloFinal, cor].filter(Boolean).join(' / ');
+                    const jatem = client.bicicletas.some(b =>
+                        b.modelo === modeloFinal && b.cor === cor
+                    );
+                    if (!jatem) {
+                        client.bicicletas.push({
+                            id: Utils.generateUUID(),
+                            modelo: modeloFinal,
+                            marca: modeloFinal,
+                            cor,
+                            foto: null
+                        });
+                    }
+                }
+            }
+        }
+
+        for (const [cpf, client] of batchByCpf) {
+            this.app.data.clients.push(client);
+            existingCpfs.add(cpf);
+            imported++;
+        }
+
+        if (categoriasDirty) Storage.saveCategorias(categoriasExistentes);
+        if (this.app.configuracaoManager) this.app.configuracaoManager.renderCategorias();
+        return imported;
     }
 
     processImportData(rows) {

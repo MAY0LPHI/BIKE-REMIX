@@ -771,8 +771,6 @@ class SnakeGame {
             if (this.phaseProgress >= this.phaseTarget && this.phase < this.maxPhase) {
                 this.phase++;
                 this.phaseProgress = 0;
-                this.phaseTarget = 5his.phase++;
-                this.phaseProgress = 0;
                 this.phaseTarget = 50 + (this.phase - 1) * 25;
                 this.generateObstacles();
             } else if (this.phase >= this.maxPhase && this.phaseProgress >= this.phaseTarget) {

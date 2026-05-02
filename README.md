@@ -1,63 +1,134 @@
-# 🚲 Bicicletário — Shopping Boulevard V.V.
+# Bicicletário — Shopping Boulevard V.V.
 
 **Sistema completo de gerenciamento de estacionamento de bicicletas** | Versão 6.2.0
 
 [![Versão](https://img.shields.io/badge/versão-6.2.0-blue)](https://github.com/MAY0LPHI/BICICLET)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-yellow)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-PT--BR-orange)](DOCUMENTACAO.md)
 
 ---
 
-## 📋 Sobre o Projeto
+## Sobre o Projeto
 
-Sistema web profissional desenvolvido para o **Bicicletário do Shopping Boulevard V.V.** Roda como servidor Python local e é acessado pelo navegador — sem instalação de app, funciona em qualquer computador da rede.
+Sistema web profissional desenvolvido para o **Bicicletário do Shopping Boulevard V.V.**
 
----
-
-## ✨ Funcionalidades
-
-| Módulo | Descrição |
-|--------|-----------|
-| 👤 **Clientes** | Cadastro completo com validação de CPF, foto e categorização |
-| 🚲 **Bicicletas** | Múltiplas bikes por cliente com foto, modelo, cor e número de quadro |
-| 📋 **Registros** | Entrada e saída diária com histórico, pernoite e observações |
-| 👥 **Usuários** | Perfis hierárquicos — Dono, Admin e Funcionário |
-| 🔍 **Auditoria** | Rastreamento completo de ações com filtros por data e usuário |
-| 📊 **Dashboard** | Gráficos e estatísticas exclusivos para o Dono |
-| 💾 **Backup** | Backup automático e manual em ZIP/JSON, restauração com um clique |
-| 📥 **Import/Export** | Excel, CSV e JSON com detecção automática de colunas |
-| 🎮 **Jogos** | 15 mini-jogos com ranking e conquistas para clientes aguardando |
-| 📱 **Totem** | Autoatendimento mobile — clientes se identificam pelo celular via QR |
-| 🌙 **Dark Mode** | Tema claro/escuro com persistência em localStorage |
-| 📶 **Offline** | Service Worker PWA — funciona sem internet |
+Roda como servidor Python local na porta 5000 e é acessado pelo navegador — sem instalação de app, funciona em qualquer computador da rede. Suporta também modo Electron (desktop), app mobile via Capacitor e modo cloud (Flask/Gunicorn).
 
 ---
 
-## 🚀 Como Executar
+## Funcionalidades Principais
 
-### No Replit
-O workflow **"Start application"** já está configurado. Clique em **Run** e acesse pelo preview na porta 5000.
+### Cadastro de Clientes
+- Cadastro com CPF (validado), nome, telefone e categoria
+- Sistema de comentários por cliente
+- Busca e listagem com paginação progressiva (carregamento incremental)
+- Controle de clientes ativos/inativos
+- Permissões por papel: admin pode excluir, funcionário só visualiza
 
-### Versão Portátil (Windows — sem instalação)
-1. Gere o pacote portátil:
-   ```bash
-   python3 criar_pacote_portatil.py
-   ```
-2. Extraia `Bicicletario_Portatil.zip` em qualquer pasta
-3. Execute `INICIAR.bat` (duplo clique)
-   - Na primeira execução, baixa Python automaticamente (~7MB)
-4. Acesse `http://localhost:5000` ou compartilhe o IP da rede com outros computadores
+### Gerenciamento de Bicicletas
+- Múltiplas bicicletas por cliente
+- Campos: marca, modelo, cor, aro, descrição
+- Foto via câmera (câmera traseira preferida) ou upload de arquivo
+- Compressão automática de imagens (máx. 800px, JPEG 70%)
+- Edição e exclusão com confirmação
 
-### Via terminal
-```bash
-python server.py
-# Acesse: http://localhost:5000
-```
+### Registros Diários (Entradas e Saídas)
+- Registro de entrada e saída de bicicletas
+- Saída por duplo clique na linha da tabela
+- Entrada rápida pelo botão na lista de clientes
+- Reversão de saída ou remoção de acesso
+- Sistema de filtros: status (em aberto, saída, pernoite, removido) e categoria
+- Pernoite automático: registros sem saída há mais de 24h recebem badge "Pernoite"
+- Histórico organizado por data (ano > mês > dia)
+- Dashboard com gráfico de atividade semanal e horários de pico
+
+### Exportação de Dados
+- Exportação dos registros do dia em **CSV** e **PDF**
+- Exportação de clientes e sistema inteiro em **Excel (.xlsx)**, **CSV** e **JSON**
+- Importação de clientes e registros com detecção automática de colunas
+
+### Totem de Autoatendimento (QR Code)
+- Clientes escaneiam QR Code no totem ou pelo celular
+- Solicitam entrada ou saída sem intervenção do funcionário
+- Fila de solicitações pendentes atualizada a cada 10 segundos
+- Administrador aprova ou rejeita com motivo no modal de solicitações
+- Rota de cadastro mobile: `POST /api/mobile/register-client`
+- Rota de identificação: `POST /api/mobile/identify`
+- Rota de adição de bicicleta: `POST /api/mobile/bike/add`
+
+### Gerenciamento de Usuários
+- Três tipos de usuário: **Dono**, **Admin** e **Funcionário**
+- Permissões granulares por módulo e ação:
+
+| Módulo | Ações disponíveis |
+|--------|-------------------|
+| clientes | ver, adicionar, editar, excluir |
+| registros | ver, adicionar, editar, excluir, solicitacoes |
+| dados | ver, exportar, importar, exportarDados, importarDados, exportarSistema, importarSistema, limparDados |
+| configuracao | ver, gerenciarUsuarios, buscaAvancada, backupVer, backupGerenciar, storageVer, storageGerenciar |
+| jogos | ver |
+
+- Ativar/desativar usuário sem excluir
+- Troca de senha por qualquer admin
+
+### Auditoria
+- Log de todas as ações críticas (criação, edição, exclusão, login)
+- Filtros por data início/fim e por usuário
+- Exportável em Excel, CSV e PDF
+
+### Dashboard do Dono
+- Total de clientes e bicicletas cadastradas
+- Ocupação atual do pátio (bicicletas dentro)
+- Alertas de permanência superior a 24 horas
+- Gráfico de atividade semanal (entradas por dia)
+- Gráfico de horários de pico (entradas por hora, 0–23)
+- Capacidade máxima configurável com edição inline
+
+### Configurações
+- Categorias customizadas com emoji (criação, edição, exclusão)
+- Tema claro / escuro / sistema com persistência
+- Temas personalizados (cor primária e secundária)
+- Busca global por clientes, registros e bicicletas
+- Configurações de performance (debounce, limite de listas)
+- Configurações de notificações push automáticas
+- Histórico organizado por ano/mês
+- Monitor de jobs em background com barra de progresso
+
+### Notificações Automáticas
+- **Inatividade**: alerta quando nenhum cliente entrou/saiu por um período configurado
+- **Ronda por acesso**: solicita verificação após X movimentações
+- **Ronda periódica**: alerta de segurança em intervalos fixos
+
+### Backup
+- Backup automático e manual em arquivo ZIP
+- Restauração completa com um clique
+- Download direto do backup pelo navegador
+- Configurações de backup com agendamento
+
+### Mini-jogos (15 jogos)
+Sistema de entretenimento para clientes aguardando, com ranking e conquistas:
+
+| Categoria | Jogos |
+|-----------|-------|
+| Ação | Snake, Doom, Space Invaders, Breakout, Flappy Bird, Dinossauro |
+| Palavras | Typing, Termo, Termo Dueto, Termo Quarteto |
+| Diversos | Jogo da Memória, Caça Palavras, Cruzadinha, 2048, Brain Test |
+
+- Rankings por jogo salvos localmente (top 100 pontuações)
+- Conquistas com notificação toast ao desbloquear
+- Controle de acesso: permissão `jogos.ver` necessária
+
+### Outros Recursos
+- **PWA / Service Worker**: funciona offline após primeiro carregamento
+- **Compressão gzip**: arquivos estáticos (.js, .css, .html) servidos comprimidos
+- **SSE (Server-Sent Events)**: atualizações em tempo real de jobs e dados
+- **Proteção contra força bruta**: bloqueio após 5 tentativas de login por 15 min
+- **Atalhos de teclado**: hotkeys configuráveis para operações frequentes
+- **Modo multi-plataforma**: Web, Electron (desktop), Capacitor (mobile Android/iOS), PWA
 
 ---
 
-## 🔑 Credenciais Padrão
+## Credenciais Padrão
 
 | Usuário | Senha | Papel |
 |---------|-------|-------|
@@ -69,112 +140,326 @@ python server.py
 
 ---
 
-## 🏗️ Arquitetura
+## Como Executar
 
-```
-Navegador  ──HTTP/REST──▶  server.py (Python, porta 5000)
-                               ├── db_manager.py    (SQLite)
-                               ├── auth_manager.py  (bcrypt / SHA-256)
-                               ├── background_jobs.py (import assíncrono)
-                               ├── jwt_manager.py   (tokens mobile)
-                               └── qr_generator.py  (QR totem)
+### No Replit
+O workflow **"Start application"** já está configurado. Clique em **Run** e acesse pelo preview na porta 5000.
+
+### Via terminal (qualquer sistema)
+```bash
+python server.py
+# Acesse: http://localhost:5000
 ```
 
-**Frontend:** HTML + CSS (glass design) + JavaScript ES Modules (sem framework)  
-**Backend:** Python `http.server` puro (sem Flask em produção)  
-**Banco:** SQLite em `dados/database/bicicletario.db`
+### Windows sem instalação
+Execute `scripts/INICIAR.bat` com duplo clique. Na primeira execução, baixa Python automaticamente.
+
+### Cloud (Flask/Gunicorn)
+```bash
+pip install flask flask-cors gunicorn
+gunicorn app:app --bind 0.0.0.0:5000
+```
 
 ---
 
-## 📁 Estrutura de Arquivos
+## Arquitetura
+
+```
+Navegador (HTML + JS ES Modules)
+    │
+    ├── HTTP / REST / SSE
+    │
+    ▼
+server.py  (Python http.server, porta 5000)
+    ├── db_manager.py       ─── SQLite (dados/database/bicicletario.db)
+    ├── auth_manager.py     ─── Autenticação bcrypt / SHA-256
+    ├── background_jobs.py  ─── Jobs assíncronos com progresso SSE
+    └── storage_api.py      ─── API REST de armazenamento por arquivo
+```
+
+**Frontend:** HTML5 + CSS3 (glass design) + JavaScript ES Modules (sem framework)
+**Backend:** Python `http.server` puro (sem Flask para execução local)
+**Banco:** SQLite em `dados/database/bicicletario.db`
+**Deploy:** Flask + Gunicorn via `app.py` para ambientes cloud
+
+### Estratégias de armazenamento (detectadas automaticamente)
+
+| Ambiente | Estratégia |
+|----------|-----------|
+| Electron (desktop) | `window.electron.*` via IPC nativo |
+| Web com servidor | API REST `/api/*` (FileStorage) |
+| Navegador simples | localStorage (fallback) |
+
+---
+
+## API REST — Endpoints
+
+### Autenticação
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| POST | `/api/auth/login` | Login com username e password |
+
+### Clientes
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/clients` | Listar todos os clientes |
+| POST | `/api/client` | Criar/atualizar cliente |
+| GET | `/api/client/:id` | Buscar cliente por ID |
+| DELETE | `/api/client/:id` | Excluir cliente |
+| POST | `/api/clear/clients` | Limpar todos os clientes |
+| POST | `/api/import/clients` | Importar clientes em lote |
+
+### Registros
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/registros` | Listar registros |
+| POST | `/api/registro` | Criar registro |
+| GET | `/api/registro/:id` | Buscar registro |
+| DELETE | `/api/registro/:id` | Excluir registro |
+| POST | `/api/clear/registros` | Limpar registros |
+| POST | `/api/import/registros` | Importar registros em lote |
+
+### Categorias
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/categorias` | Listar categorias |
+| POST | `/api/categorias` | Salvar categorias |
+| POST | `/api/clear/categorias` | Limpar categorias |
+
+### Usuários
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/users` | Listar usuários |
+| POST | `/api/users` | Criar usuário |
+| PUT | `/api/users/:id` | Atualizar usuário |
+| DELETE | `/api/users/:id` | Excluir usuário |
+| POST | `/api/users/change-password` | Trocar senha |
+
+### Sistema e Configuração
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/health` | Status do servidor |
+| GET | `/api/storage-mode` | Modo de armazenamento atual |
+| GET/POST | `/api/system-config` | Configurações do sistema |
+| GET | `/api/sync/status` | Status de sincronização pendente |
+| POST | `/api/migrate` | Migrar dados JSON → SQLite |
+
+### Backup
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/backups` | Listar backups |
+| POST | `/api/backup` | Criar backup |
+| POST | `/api/backup/restore` | Restaurar backup |
+| POST | `/api/backup/upload` | Fazer upload de backup |
+| GET/POST | `/api/backup/settings` | Configurações de backup |
+| GET | `/api/backup/download/:id` | Baixar arquivo de backup |
+
+### Mobile e QR
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/solicitacoes` | Listar solicitações QR pendentes |
+| POST | `/api/solicitacoes` | Criar solicitação QR |
+| POST | `/api/solicitacoes/process` | Aprovar ou rejeitar solicitação |
+| POST | `/api/mobile/register-client` | Cadastro pelo totem mobile |
+| POST | `/api/mobile/bike/add` | Adicionar bike pelo mobile |
+| POST | `/api/mobile/identify` | Identificar cliente pelo mobile |
+
+### Jobs e Tempo Real
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/api/jobs` | Listar jobs ativos e recentes |
+| GET | `/api/job/:id` | Detalhe de um job |
+| GET | `/api/changes` | Contadores de mudanças |
+| GET | `/api/events` | Stream SSE de eventos em tempo real |
+| POST | `/api/notify-change` | Notificar mudança de dados |
+
+### Mídia
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| POST | `/api/upload-image` | Upload de imagem |
+| GET | `/api/audit` | Log de auditoria |
+| POST | `/api/audit` | Registrar ação de auditoria |
+
+---
+
+## Banco de Dados — Estrutura SQLite
+
+| Tabela | Campos principais |
+|--------|-------------------|
+| `clientes` | id, cpf (único), nome, telefone, categoria, comentarios, ativo, data_cadastro |
+| `bicicletas` | id, cliente_id (FK), descricao, marca, modelo, cor, aro, ativa |
+| `registros` | id, cliente_id (FK), bicicleta_id (FK), data_hora_entrada, data_hora_saida, pernoite, acesso_removido, origem |
+| `usuarios` | id, username (único), password_hash, nome, tipo, ativo, permissoes |
+| `auditoria` | id, usuario, acao, detalhes, timestamp |
+| `categorias` | id, nome (único), emoji |
+| `configuracoes` | chave, valor |
+| `sincronizacao_pendente` | tipo, operacao, dados, sincronizado |
+
+**Índices criados automaticamente:** CPF, nome (case-insensitive), cliente_id, bicicleta_id, data de entrada, usuário e timestamp de auditoria.
+
+**Otimizações SQLite:** WAL mode, cache de 20MB, mmap de 128MB, busy timeout de 5s, chaves estrangeiras ativas.
+
+---
+
+## Estrutura de Arquivos
 
 ```
 /
-├── server.py                  # Servidor principal
-├── db_manager.py              # Banco SQLite
-├── auth_manager.py            # Autenticação
-├── index.html                 # Painel admin (6 abas)
-├── style.css                  # CSS customizado (glass, dark mode)
-├── sw.js                      # Service Worker (PWA/offline)
+├── server.py                    # Servidor principal (HTTP + API REST)
+├── db_manager.py                # Gerenciador SQLite
+├── auth_manager.py              # Autenticação (bcrypt / SHA-256)
+├── background_jobs.py           # Jobs assíncronos e SSE
+├── storage_api.py               # API REST de armazenamento por arquivo
+├── app.py                       # Wrapper Flask para deploy cloud
+│
+├── index.html                   # Interface principal (6 abas)
+├── login.html                   # Tela de login
+├── dashboard.html               # Dashboard alternativo
+├── mobile-access.html           # Interface mobile
+├── admin-mobile.html            # Painel admin mobile
+├── admin-qr.html                # Gerador de QR para totem
+├── qrcode.html                  # Exibição de QR Code
+├── style.css                    # CSS customizado (glass, dark mode)
+├── sw.js                        # Service Worker (PWA/offline)
+├── manifest.json                # Manifesto PWA
+│
 ├── js/
-│   ├── app-modular.js         # Entry point — orquestra todos os módulos
-│   ├── cadastros/             # Clientes e bicicletas
-│   ├── registros/             # Entrada/saída diária
-│   ├── usuarios/              # Gerenciamento de usuários e auditoria
-│   ├── configuracao/          # Ajustes, categorias, tema
-│   ├── dados/                 # Import/export e backups
-│   ├── jogos/                 # 15 mini-jogos
-│   ├── dono/                  # Dashboard exclusivo do dono
-│   └── shared/                # 21 módulos compartilhados (auth, storage, modals...)
+│   ├── app-modular.js           # Entry point — orquestra todos os módulos
+│   ├── cadastros/
+│   │   ├── clientes.js          # ClientesManager: cadastro, busca, paginação
+│   │   └── bicicletas.js        # BicicletasManager: CRUD bikes, fotos, câmera
+│   ├── registros/
+│   │   ├── registros-diarios.js # RegistrosManager: entradas/saídas, filtros, exports
+│   │   └── conexoes-qr.js       # ConexoesQRManager: solicitações QR, aprovação
+│   ├── dono/
+│   │   └── dashboard.js         # DonoDashboard: métricas, gráficos, capacidade
+│   ├── usuarios/
+│   │   └── usuarios.js          # Usuarios: CRUD usuários, permissões, auditoria
+│   ├── configuracao/
+│   │   └── configuracao.js      # ConfiguracaoManager: categorias, tema, backup
+│   ├── jogos/
+│   │   └── jogos.js             # JogosManager: 15 mini-jogos, ranking, conquistas
+│   └── shared/
+│       ├── storage.js           # Camada de abstração de dados (localStorage/API/Electron)
+│       ├── auth.js              # Auth: login, sessão, permissões, brute-force protection
+│       ├── utils.js             # Utilitários: UUID, CPF, telefone, debounce
+│       ├── modals.js            # Modals: alert, confirm, prompt, showImage
+│       ├── notifications.js     # NotificationManager: inatividade, rondas
+│       ├── job-monitor.js       # JobMonitor: SSE, progresso, toasts
+│       ├── audit-logger.js      # logAction(): registro de auditoria
+│       ├── performance-config.js# PerformanceConfig: debounce, limites de lista
+│       ├── platform.js          # Detecção: web, electron, capacitor, PWA
+│       ├── file-storage.js      # FileStorage: API REST de arquivos
+│       ├── offline-storage.js   # Armazenamento offline
+│       ├── photo-handler.js     # Captura e compressão de fotos
+│       ├── config.js            # Config global (capacidade, horas de permanência)
+│       ├── constants.js         # Constantes do sistema
+│       ├── validator.js         # Validações de dados
+│       ├── sanitizer.js         # Sanitização de inputs
+│       ├── logger.js            # Logger do frontend
+│       ├── debug.js             # Utilitários de debug
+│       ├── hotkeys.js           # Atalhos de teclado
+│       ├── help-guide.js        # Guia de ajuda
+│       ├── system-loader.js     # Carregamento e inicialização do sistema
+│       └── modals.js            # Sistema de modais
+│
 ├── css/
-│   └── tailwind-compiled.css  # Tailwind pré-compilado (78KB)
+│   ├── tailwind-compiled.css    # Tailwind pré-compilado
+│   └── tailwind-input.css       # Source do Tailwind
 ├── libs/
-│   ├── tailwind.min.js        # Tailwind CDN offline (499KB)
-│   ├── lucide.js              # Ícones SVG
-│   └── xlsx.full.min.js       # SheetJS (export Excel)
-├── dados/                     # Dados em runtime (não versionado)
-│   ├── database/bicicletario.db
-│   ├── auth/
-│   └── imagens/
-├── DOCUMENTACAO.md            # Documentação técnica completa (handoff)
-├── criar_pacote_portatil.py   # Gera o ZIP portátil para Windows
-└── INICIAR.bat                # Launcher Windows sem instalação
+│   ├── tailwind.min.js          # Tailwind offline
+│   ├── lucide.js                # Ícones SVG Lucide
+│   └── xlsx.full.min.js         # SheetJS (export Excel)
+├── electron/
+│   ├── main.js                  # Processo principal do Electron
+│   ├── preload.js               # Preload (IPC bridge)
+│   └── storage-backend.js       # Backend de armazenamento nativo
+├── dados/                       # Dados em runtime (não versionado)
+│   ├── database/
+│   │   ├── bicicletario.db      # Banco SQLite principal
+│   │   └── backups/             # Backups automáticos
+│   ├── auth/                    # Tokens e chave de criptografia
+│   ├── imagens/                 # Fotos de bicicletas
+│   └── navegador/               # Dados em JSON (modo arquivo)
+├── scripts/
+│   ├── post-merge.sh            # Script executado após merge de PR
+│   ├── INICIAR.bat              # Launcher Windows
+│   └── check-system.js          # Verificação do sistema
+├── docs/                        # Documentação técnica
+└── tests/                       # Testes e verificações
 ```
 
 ---
 
-## 📦 Dependências
+## Dependências
 
-**Python** (instalação automática no modo portátil):
+### Python (backend)
 ```
-cryptography   # Criptografia de dados (obrigatório)
-bcrypt         # Hash seguro de senhas (opcional — fallback SHA-256)
-qrcode         # QR code para totem (opcional)
-Pillow         # Imagens para QR (opcional)
-PyJWT          # Tokens JWT mobile (opcional)
+# Obrigatório — já incluso no Python 3.11+
+sqlite3, http.server, zipfile, gzip, threading, logging
+
+# Opcionais — melhoram segurança e recursos
+cryptography>=41.0.0   # Criptografia AES (Fernet) para dados sensíveis
+bcrypt>=4.1.0          # Hash seguro de senhas (fallback: SHA-256)
+argon2-cffi>=23.1.0    # Hash alternativo de senhas
+
+# Para deploy cloud
+flask>=3.0.0
+flask-cors>=4.0.0
 ```
 
-**Node.js** (só para recompilar o Tailwind CSS):
+Instalar opcionais:
 ```bash
-npm install -D tailwindcss@3
+pip install cryptography bcrypt argon2-cffi flask flask-cors
+```
+
+### Node.js (apenas para recompilar o Tailwind)
+```bash
+npm install
 npx tailwindcss -i css/tailwind-input.css -o css/tailwind-compiled.css --minify
 ```
 
 ---
 
-## 🔒 Segurança
+## Segurança
 
-- Senhas com **bcrypt** (custo 12) ou SHA-256 + salt como fallback
-- Sessões via **JWT** armazenadas em `sessionStorage`
-- **Auditoria** de todas as ações críticas no banco SQLite
+- Senhas com **bcrypt** (custo 12) ou SHA-256 + salt como fallback automático
+- Proteção contra força bruta: **bloqueio após 5 tentativas** de login por 15 minutos
+- **Auditoria** de todas as ações críticas registradas no banco SQLite
+- Criptografia **AES via Fernet** para dados sensíveis em `dados/auth/` (quando `cryptography` disponível)
 - Headers de segurança em todas as respostas HTTP
+- Permissões granulares por módulo e ação — validadas no servidor e no cliente
 
 ---
 
-## 📅 Histórico de Versões
+## Histórico de Versões
 
 | Versão | Data | Destaques |
 |--------|------|-----------|
-| **v6.2.0** | Abr/2026 | Seleção visual de bicicletas, busca de cliente com autocomplete, correção de dropdowns em modais, filtro de auditoria com select nativo, documentação completa |
-| **v6.1.2** | Abr/2026 | Ajustes de configuração, documentação e segurança |
-| **v6.1.1** | Abr/2026 | Otimização de performance, novos jogos e melhorias |
+| **v6.2.0** | Abr/2026 | Seleção visual de bicicletas, busca com autocomplete, filtro de auditoria, documentação completa |
+| **v6.1.2** | Abr/2026 | Ajustes de configuração e segurança |
+| **v6.1.1** | Abr/2026 | Otimização de performance, novos jogos |
 | **v6.1.0** | Mar/2026 | Desempenho e robustez |
-| **v6.0.x** | Mar/2026 | Versão 6.0 — atualização completa (partes 1–4) |
-| **v5.x** | Jan–Fev/2026 | Correções, reorganização, upload de arquivos, modo online |
+| **v6.0.x** | Mar/2026 | Atualização completa da versão 6 |
+| **v5.x** | Jan–Fev/2026 | Reorganização, upload de arquivos, modo online |
 | **v3.x** | Jan/2026 | Módulo de jogos, clean code, documentação PT-BR |
 | **v3.0** | Jan/2026 | SQLite, autenticação offline, sincronização automática |
 
 ---
 
-## 📖 Documentação Técnica
+## Documentação Técnica
 
-Consulte o arquivo **[DOCUMENTACAO.md](DOCUMENTACAO.md)** para:
-- Arquitetura detalhada e esquema do banco de dados
-- API REST completa (todos os endpoints)
-- Como funciona o sistema de dropdowns e CSS
-- Histórico completo de bugs e melhorias
-- Checklist para próximo desenvolvedor
-- Comandos úteis de manutenção
+A pasta `docs/` contém documentação detalhada:
+
+- `DOCUMENTACAO.md` — Arquitetura e esquema do banco
+- `MANUAL_USUARIO.md` — Manual do usuário final
+- `MANUAL_CONFIGURACAO.md` — Guia de configuração
+- `MANUAL_JOGOS.md` — Documentação dos mini-jogos
+- `ESTRUTURA-DADOS.txt` — Estrutura completa dos dados
+- `EXPORTACAO-IMPORTACAO-DADOS.md` — Guia de importação/exportação
+- `NOTIFICACOES-E-ALARMES.md` — Sistema de alertas
+- `FUNCIONALIDADE-PERNOITE.md` — Controle de pernoites
+- `SECURITY.md` — Modelo de segurança
 
 ---
 

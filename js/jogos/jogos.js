@@ -8144,4 +8144,20 @@ class BrainTestGame {
         this.particles.forEach(p => {
             c.globalAlpha = p.life / 30;
             c.fillStyle = p.color;
-       
+            c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+        });
+        c.globalAlpha = 1;
+    }
+
+    stop() {
+        this.running = false;
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.canvas.removeEventListener('mousedown', this._onMouseDown);
+        this.canvas.removeEventListener('mousemove', this._onMouseMove);
+        this.canvas.removeEventListener('mouseup', this._onMouseUp);
+        this.canvas.removeEventListener('touchstart', this._onTouchStart);
+        this.canvas.removeEventListener('touchmove', this._onTouchMove);
+        this.canvas.removeEventListener('touchend', this._onTouchEnd);
+        document.removeEventListener('keydown', this._onKeyDown);
+    }
+}

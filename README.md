@@ -162,33 +162,81 @@ gunicorn app:app --bind 0.0.0.0:5000
 
 ---
 
-## Arquitetura
+## Arquitetura e Engenharia do Sistema
+
+O sistema foi arquitetado como uma aplicação modular de alto desempenho, adotando uma estratégia **SPA (Single Page Application)** no frontend e um modelo **Dual-Entry** no backend. Isso permite que ele execute tanto localmente como um binário leve de Desktop (via `server.py` nativo + SQLite), quanto em servidores de nuvem de larga escala (via Flask `app.py` + WSGI Gunicorn).
+
+### Diagrama de Blocos
 
 ```
-Navegador (HTML + JS ES Modules)
-    │
-    ├── HTTP / REST / SSE
-    │
-    ▼
-server.py  (Python http.server, porta 5000)
-    ├── db_manager.py       ─── SQLite (dados/database/bicicletario.db)
-    ├── auth_manager.py     ─── Autenticação bcrypt / SHA-256
-    ├── background_jobs.py  ─── Jobs assíncronos com progresso SSE
-    └── storage_api.py      ─── API REST de armazenamento por arquivo
+   SPA Frontend (HTML5 + Javascript ES Modules)
+          │
+          ├── Interceptor Global (injetor automático Bearer Auth)
+          │
+          ├── HTTP API (REST / SSE em tempo real)
+          │
+          ▼
+   Backend Python (Multi-Plataforma)
+     ├── [Desktop] server.py ──► http.server puro (sem dependências, porta 5000)
+     ├── [Cloud]   app.py    ──► Flask / WSGI Gunicorn (produção)
+     │
+     ├── db_manager.py       ──► SQLite engine (Modo WAL, mmap 128MB, cache 20MB)
+     ├── auth_manager.py     ──► Criptografia (Argon2 / bcrypt / AES-256)
+     └── background_jobs.py  ──► Threads assíncronas de sincronização & monitor SSE
 ```
 
-**Frontend:** HTML5 + CSS3 (glass design) + JavaScript ES Modules (sem framework)
-**Backend:** Python `http.server` puro (sem Flask para execução local)
-**Banco:** SQLite em `dados/database/bicicletario.db`
-**Deploy:** Flask + Gunicorn via `app.py` para ambientes cloud
+---
 
-### Estratégias de armazenamento (detectadas automaticamente)
+### Fluxo de Dados: Ciclo de Vida do Bootstrap (Inicialização)
 
-| Ambiente | Estratégia |
-|----------|-----------|
-| Electron (desktop) | `window.electron.*` via IPC nativo |
-| Web com servidor | API REST `/api/*` (FileStorage) |
-| Navegador simples | localStorage (fallback) |
+Quando o usuário acessa o sistema, uma sequência síncrona rigorosa é executada no frontend para garantir segurança de dados e evitar o fenômeno **FOUC** (Flash of Unstyled Content):
+
+1. **Anti-Flash Síncrono (Immediate IIFE):** Um script inline e imediato no `<head>` intercepta a carga do DOM, lê a chave `themePreference` no `localStorage` e atribui imediatamente o estilo de background do tema ao elemento `<html>`. Isso previne o piscar de tela branca por milissegundos antes do Tailwind carregar.
+2. **SystemLoader (`system-loader.js`):** Instancia e executa testes rápidos e síncronos na memória:
+   - *Verificação de Segurança:* Confirma acessibilidade do `localStorage` e integridade das estruturas JSON.
+   - *Inicialização do Núcleo:* Valida a injeção correta dos módulos fundamentais (`Storage`, `Auth`, `Utils`).
+   - *Carregamento de Protocolos:* Identifica o ambiente em execução (Electron IPC, REST API ou Offline Fallback).
+   - *Ativação de Módulos:* Executa o método `Auth.init()` e detecta a presença dos contêineres de UI.
+3. **Carregamento Assíncrono:** Remove a tela de carregamento (em apenas `150ms` de transição) e renderiza a tela de login ou o dashboard principal reativo.
+
+---
+
+### Mecanismo de Segurança de Camada
+
+A comunicação entre o cliente e o servidor é blindada por duas barreiras automáticas:
+
+*   **No Cliente (Interceptor Global - `auth.js`):** O método global `window.fetch` é decorado usando uma IIFE (Immediately Invoked Function Expression). Ela intercepta todas as chamadas HTTP direcionadas para `/api/*`, injetando automaticamente o header `Authorization: Bearer <token>` a partir da sessão ativa no `Storage`. Isso simplifica a escrita de novos módulos de negócio, removendo a necessidade de tratar cabeçalhos em solicitações individuais.
+*   **No Servidor (Rate Limiting & Privilege Guards):**
+    *   *Rate Limiter:* Monitora acessos por IP usando janela deslizante na memória. Limita `/api/auth/login` em 10 requisições/min (anti-força bruta) e rotas gerais em 120 requisições/min.
+    *   *Privilege Guard:* Middleware avalia o payload do Bearer Token e impede que usuários com papel `funcionario` acessem rotas do tipo `DELETE` ou endpoints administrativos (`/api/backup`, `/api/users`), retornando `403 Forbidden`.
+
+---
+
+### Fluxo de Check-in e Check-out Reativo
+
+```
+ Operador/Totem           JS Manager             Interceptor             Servidor API          SQLite/Storage
+       │                      │                       │                        │                      │
+       │─── Inicia entrada ──►│                       │                        │                      │
+       │    de bicicleta      │── Injeta Token ──────►│                        │                      │
+       │                      │   Bearer Header       │─── Envia POST ────────►│                      │
+       │                      │                       │    /api/registro       │── Valida Token ─────►│
+       │                      │                       │                        │   e insere no banco  │
+       │                      │                       │                        │◄── Sucesso (201) ────│
+       │                      │◄── Retorna Registro ──│                        │                      │
+       │◄── Atualiza UI ──────│    criado com sucesso │                        │                      │
+       │    (Áudio/Notif)     │                       │                        │                      │
+```
+
+---
+
+### Adaptação de Interface (Aesthetics & Mobile-First)
+
+*   **Mobile-First CSS Grid:** A interface foi construída usando uma hierarquia de pontos de quebra inteligentes. Resoluções abaixo de `640px` colapsam tabelas complexas em cartões dinâmicos (`responsive-table`), ocultam navegações horizontais e fixam uma **Bottom Navigation Bar** com alvos de toque de tamanho mínimo `52x48px` (WCAG 2.5.5).
+*   **iOS Safe-Area & Viewport Fit:** Uso de `viewport-fit=cover` e variáveis CSS dinâmicas baseadas em `env(safe-area-inset-bottom)` garantem que a barra inferior de navegação não fique atrás do indicador de gestos do sistema em iPhones e dispositivos Android modernos.
+*   **Autofill Override:** O estilo global de autofill do navegador (`-webkit-autofill`) é neutralizado usando sombras internas (`-webkit-box-shadow` inset com a cor exata do tema dark). Isso impede que campos de preenchimento automático fiquem com a cor branca original do navegador sob o tema escuro.
+
+---
 
 ---
 

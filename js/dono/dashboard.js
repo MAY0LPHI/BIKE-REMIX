@@ -69,28 +69,28 @@ export class DonoDashboard {
             const metrics = await this.calculateMetrics();
 
             const occupancyPercentage = Math.round((metrics.currentOccupancy / metrics.maxCapacity) * 100);
-            let occupancyColor = 'bg-blue-500';
-            if (occupancyPercentage > 75) occupancyColor = 'bg-amber-500';
-            if (occupancyPercentage > 90) occupancyColor = 'bg-red-500';
+            let occupancyColor = 'btn-premium';
+            if (occupancyPercentage > 75) occupancyColor = 'btn-premium-amber';
+            if (occupancyPercentage > 90) occupancyColor = 'btn-premium-red';
 
             container.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <!-- Card 1: Total Clientes -->
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 transition-all hover:shadow-md">
+                <div class="theme-glass-panel p-6 rounded-xl transition-all hover:shadow-md">
                     <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                        <div class="w-12 h-12 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-lg flex items-center justify-center">
                             <i data-lucide="users" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
                         </div>
-                        <span class="text-xs font-medium text-green-600 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-full">+${metrics.newClientsLast7Days} esta semana</span>
+                        <span class="text-xs font-medium text-green-600 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 px-2 py-1 rounded-full">+${metrics.newClientsLast7Days} esta semana</span>
                     </div>
                     <div class="text-3xl font-bold text-slate-800 dark:text-white mb-1">${metrics.totalClients}</div>
                     <p class="text-sm text-slate-500 dark:text-slate-400">Total de Clientes</p>
                 </div>
 
                 <!-- Card 2: Bicicletas Ativas -->
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 transition-all hover:shadow-md">
+                <div class="theme-glass-panel p-6 rounded-xl transition-all hover:shadow-md">
                     <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                        <div class="w-12 h-12 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-lg flex items-center justify-center">
                             <i data-lucide="bike" class="w-6 h-6 text-purple-600 dark:text-purple-400"></i>
                         </div>
                     </div>
@@ -99,24 +99,24 @@ export class DonoDashboard {
                 </div>
 
                 <!-- Card 3: Ocupação Atual (Com Barra de Progresso) -->
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 transition-all hover:shadow-md">
+                <div class="theme-glass-panel p-6 rounded-xl transition-all hover:shadow-md">
                     <div class="flex items-center justify-between mb-2">
-                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg flex items-center justify-center">
+                        <div class="w-12 h-12 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 rounded-lg flex items-center justify-center transition-colors">
                             <i data-lucide="parking-circle" class="w-6 h-6 text-indigo-600 dark:text-indigo-400"></i>
                         </div>
-                        <span class="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded-full">${occupancyPercentage}% Ocupado</span>
+                        <span class="text-xs font-medium text-slate-600 dark:text-slate-300 theme-glass-panel  px-2 py-1 rounded-full">${occupancyPercentage}% Ocupado</span>
                     </div>
                     <div class="flex items-end justify-between mb-2">
                         <div class="text-3xl font-bold text-slate-800 dark:text-white">
                             ${metrics.currentOccupancy}<span class="text-lg text-slate-400 font-normal"> / ${metrics.maxCapacity}</span>
-                            <button id="edit-capacity-btn" class="ml-2 inline-flex items-center justify-center p-1 text-slate-400 hover:text-blue-500 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors" title="Editar Capacidade">
+                            <button id="edit-capacity-btn" class="ml-2 inline-flex items-center justify-center p-1 text-slate-400 hover:text-blue-500 hover:theme-glass-panel  rounded-full transition-colors" title="Editar Capacidade">
                                 <i data-lucide="pencil" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </div>
                     
                     <!-- Progress Bar -->
-                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 mb-1">
+                    <div class="w-full bg-white/5  rounded-full h-2.5 mb-1">
                         <div class="${occupancyColor} h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 0%" id="occupancy-bar"></div>
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 text-right">Vagas Disponíveis: ${Math.max(0, metrics.maxCapacity - metrics.currentOccupancy)}</p>
@@ -124,12 +124,12 @@ export class DonoDashboard {
 
                  <!-- Card 4: Alertas de Permanência -->
                 <!-- Card 4: Alertas de Permanência -->
-                <div id="long-stay-card" class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 transition-all hover:shadow-md hover:bg-slate-50 dark:hover:bg-slate-700/50 relative overflow-hidden cursor-pointer group">
+                <div id="long-stay-card" class="theme-glass-panel p-6 rounded-xl transition-all hover:shadow-md hover:theme-glass-panel relative overflow-hidden cursor-pointer group">
                     <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 ${metrics.longStays > 0 ? 'bg-amber-100 dark:bg-amber-900/30' : 'bg-emerald-100 dark:bg-emerald-900/30'} rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
+                        <div class="w-12 h-12 ${metrics.longStays > 0 ? 'bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20' : 'bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20'} rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
                             <i data-lucide="${metrics.longStays > 0 ? 'alert-triangle' : 'check-circle'}" class="w-6 h-6 ${metrics.longStays > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}"></i>
                         </div>
-                        ${metrics.longStays > 0 ? `<span class="animate-pulse w-2 h-2 bg-amber-500 rounded-full absolute top-6 right-6"></span>` : ''}
+                        ${metrics.longStays > 0 ? `<span class="animate-pulse w-2 h-2 btn-premium-amber rounded-full absolute top-6 right-6"></span>` : ''}
                     </div>
                     <div class="text-3xl font-bold text-slate-800 dark:text-white mb-1">${metrics.longStays}</div>
                     <p class="text-sm text-slate-500 dark:text-slate-400">Permanência > 24h</p>
@@ -140,7 +140,7 @@ export class DonoDashboard {
             <!-- Charts Section -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                 <!-- Chart 1: Atividade Semanal -->
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+                <div class="theme-glass-panel p-6 rounded-xl">
                     <h3 class="text-lg font-semibold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
                         <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-500"></i>
                         Atividade Semanal (Entradas)
@@ -151,7 +151,7 @@ export class DonoDashboard {
                 </div>
 
                 <!-- Chart 2: Horários de Pico -->
-                 <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+                 <div class="theme-glass-panel p-6 rounded-xl">
                     <h3 class="text-lg font-semibold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
                         <i data-lucide="clock" class="w-5 h-5 text-purple-500"></i>
                         Horários de Pico (Geral)
@@ -184,7 +184,7 @@ export class DonoDashboard {
         } catch (error) {
             console.error('Erro ao renderizar dashboard:', error);
             container.innerHTML = `
-                <div class="p-4 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg">
+                <div class="p-4 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-600 dark:text-red-400 rounded-lg">
                     <p class="font-bold">Erro ao carregar dashboard</p>
                     <p class="text-sm">${error.message}</p>
                     <button onclick="window.location.reload()" class="mt-2 text-xs underline">Recarregar Página</button>
@@ -359,8 +359,8 @@ export class DonoDashboard {
                     <div class="absolute -top-8 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
                         ${item.value} entradas
                     </div>
-                    <div class="relative w-full bg-slate-100 dark:bg-slate-700/50 rounded-t-sm overflow-hidden flex-1 w-full">
-                        <div class="absolute bottom-0 w-full bg-blue-500 dark:bg-blue-600 rounded-t-sm transition-all duration-500 group-hover:bg-blue-600 dark:group-hover:bg-blue-500" style="height: ${height}%"></div>
+                    <div class="relative w-full theme-glass-panel rounded-t-sm overflow-hidden flex-1 w-full">
+                        <div class="absolute bottom-0 w-full btn-premium dark:btn-premium rounded-t-sm transition-all duration-500 group-hover:btn-premium dark:group-" style="height: ${height}%"></div>
                     </div>
                     <div class="flex flex-col items-center mt-2 leading-none">
                         <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">${item.day}</span>
@@ -378,14 +378,14 @@ export class DonoDashboard {
         return data.map((value, hour) => {
             const height = Math.max((value / maxValue) * 100, 2);
             // Destaca horários de pico (acima de 70% do máximo em roxo escuro)
-            const colorClass = (value / maxValue) > 0.7 ? 'bg-purple-500 dark:bg-purple-400' : 'bg-purple-300 dark:bg-purple-900/40';
+            const colorClass = (value / maxValue) > 0.7 ? 'btn-premium-purple ' : 'bg-purple-300';
 
             return `
                 <div class="flex flex-col items-center flex-1 group relative h-full justify-end" title="${hour}h: ${value} entradas">
                      <div class="absolute -top-8 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
                         ${hour}h: ${value}
                     </div>
-                    <div class="w-full ${colorClass} rounded-t-sm hover:bg-purple-600 dark:hover:bg-purple-300 transition-colors" style="height: ${height}%"></div>
+                    <div class="w-full ${colorClass} rounded-t-sm   transition-colors" style="height: ${height}%"></div>
                 </div>
             `;
         }).join('');

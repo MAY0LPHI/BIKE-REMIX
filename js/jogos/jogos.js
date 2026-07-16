@@ -275,7 +275,7 @@ export class JogosManager {
 
         // Renderizar Jogos por Categoria
         const renderGameCard = (game) => `
-            <div class="game-card bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 cursor-pointer hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all transform hover:-translate-y-1" data-game="${game.id}">
+            <div class="game-card theme-glass-panel p-6 rounded-xl cursor-pointer hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all transform hover:-translate-y-1" data-game="${game.id}">
                 <div class="flex items-center justify-between mb-4">
                     <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-primary, #3b82f6), var(--color-secondary, #9333ea));">
                         <i data-lucide="${game.icon}" class="w-6 h-6 text-white"></i>
@@ -325,7 +325,7 @@ export class JogosManager {
         return allAchievements.map(achievement => {
             const unlocked = this.achievements[achievement.id];
             return `
-                <div class="flex items-center gap-2 p-2 rounded-lg ${unlocked ? 'bg-yellow-100 dark:bg-yellow-900/30' : 'bg-slate-100 dark:bg-slate-700/50 opacity-50'}" title="${achievement.description}">
+                <div class="flex items-center gap-2 p-2 rounded-lg ${unlocked ? 'bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20' : 'theme-glass-panel opacity-50'}" title="${achievement.description}">
                     <i data-lucide="${achievement.icon}" class="w-4 h-4 ${unlocked ? 'text-yellow-600 dark:text-yellow-400' : 'text-slate-400'}"></i>
                     <span class="text-xs font-medium ${unlocked ? 'text-yellow-700 dark:text-yellow-300' : 'text-slate-500 dark:text-slate-400'}">${achievement.name}</span>
                 </div>
@@ -357,7 +357,7 @@ export class JogosManager {
             const medalColor = index === 0 ? 'text-yellow-500' : index === 1 ? 'text-slate-400' : index === 2 ? 'text-amber-600' : 'text-slate-500';
 
             return `
-                <div class="flex items-center justify-between p-3 rounded-lg ${isCurrentUser ? 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800' : 'bg-slate-50 dark:bg-slate-700/50'}">
+                <div class="flex items-center justify-between p-3 rounded-lg ${isCurrentUser ? 'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 border-blue-200 dark:border-blue-800' : 'theme-glass-panel'}">
                     <div class="flex items-center space-x-3">
                         <div class="w-8 h-8 flex items-center justify-center">
                             ${index < 3 ? `<i data-lucide="trophy" class="w-5 h-5 ${medalColor}"></i>` : `<span class="text-sm font-medium text-slate-500">${index + 1}</span>`}
@@ -512,9 +512,9 @@ class SnakeGame {
             selector.id = 'snake-difficulty';
             selector.className = 'flex gap-2 mb-4 justify-center flex-wrap';
             selector.innerHTML = `
-                <button data-diff="easy" class="diff-btn px-4 py-2 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors">Fácil</button>
-                <button data-diff="medium" class="diff-btn px-4 py-2 rounded-lg bg-blue-500 text-white">Médio</button>
-                <button data-diff="hard" class="diff-btn px-4 py-2 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors">Difícil</button>
+                <button data-diff="easy" class="diff-btn px-4 py-2 rounded-lg bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-700 dark:text-green-400  transition-colors">Fácil</button>
+                <button data-diff="medium" class="diff-btn px-4 py-2 rounded-lg btn-premium text-white">Médio</button>
+                <button data-diff="hard" class="diff-btn px-4 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-700 dark:text-red-400  transition-colors">Difícil</button>
             `;
             container.insertBefore(selector, this.canvas);
 
@@ -533,12 +533,12 @@ class SnakeGame {
         const btns = document.querySelectorAll('#snake-difficulty .diff-btn');
         btns.forEach(btn => {
             if (btn.dataset.diff === this.currentDifficulty) {
-                btn.className = 'diff-btn px-4 py-2 rounded-lg bg-blue-500 text-white';
+                btn.className = 'diff-btn px-4 py-2 rounded-lg btn-premium text-white';
             } else {
                 const colors = {
-                    easy: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 hover:bg-green-200',
-                    medium: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 hover:bg-yellow-200',
-                    hard: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 hover:bg-red-200'
+                    easy: 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-700 dark:text-green-400 ',
+                    medium: 'bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 text-yellow-700 dark:text-yellow-400 ',
+                    hard: 'bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-700 dark:text-red-400 '
                 };
                 btn.className = `diff-btn px-4 py-2 rounded-lg ${colors[btn.dataset.diff]} transition-colors`;
             }
@@ -2036,7 +2036,7 @@ class TypingGame {
                 }
             </style>
             
-            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 transition-colors">
+            <div class="theme-glass-panel  rounded-xl p-6 border border-slate-200 dark:border-slate-700 transition-colors">
                 <!-- Options Bar -->
                 <div class="options-bar" id="options-bar">
                     <!-- Toggles -->
@@ -2114,8 +2114,8 @@ class TypingGame {
                 </div>
                 
                 <!-- Words Container -->
-                <div class="words-container blur bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700" id="words-container">
-                    <div class="focus-warning bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                <div class="words-container blur theme-glass-panel  border-slate-200 dark:border-slate-700" id="words-container">
+                    <div class="focus-warning theme-glass-panel  text-slate-500 dark:text-slate-400">
                         <i data-lucide="mouse-pointer-click" class="w-5 h-5 mr-2"></i>
                         <span>Clique aqui ou pressione qualquer tecla para focar</span>
                     </div>
@@ -2133,7 +2133,7 @@ class TypingGame {
                 </div>
                 
                 <!-- Results Screen -->
-                <div id="typing-results" class="result-screen hidden bg-slate-50 dark:bg-slate-800 shadow-xl">
+                <div id="typing-results" class="result-screen hidden theme-glass-panel  shadow-xl">
                     <div class="result-label">wpm</div>
                     <div class="result-wpm" id="result-wpm">0</div>
                     <div class="result-stats">
@@ -2810,7 +2810,7 @@ class MemoryGame {
                 }
             </style>
 
-            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-xl transition-colors">
+            <div class="theme-glass-panel  rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-xl transition-colors">
                 <div id="memory-difficulty-selector" class="flex gap-2 mb-6 justify-center">
                     <button data-diff="easy" class="diff-btn px-4 py-2 rounded-lg font-medium">Fácil</button>
                     <button data-diff="medium" class="diff-btn px-4 py-2 rounded-lg font-medium active">Médio</button>

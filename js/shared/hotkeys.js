@@ -180,7 +180,7 @@ export class Hotkeys {
         if (nomeInput) {
             nomeInput.focus();
             // Rola a tela suavemente para garantir que o campo está visível
-            const card = nomeInput.closest('.bg-white, .dark\\:bg-slate-800');
+            const card = nomeInput.closest('.theme-glass-panel, .dark\\:bg-slate-800');
             if (card) {
                 card.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }

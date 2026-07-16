@@ -40,9 +40,9 @@ export const Config = {
      * - danger: Vermelho para alertas críticos (ex: capacidade máxima)
      */
     COLORS: {
-        success: { light: 'text-green-600', bg: 'bg-green-100', darkText: 'dark:text-green-400', darkBg: 'dark:bg-green-900/30' },
-        warning: { light: 'text-amber-600', bg: 'bg-amber-100', darkText: 'dark:text-amber-400', darkBg: 'dark:bg-amber-900/30' },
-        danger: { light: 'text-red-600', bg: 'bg-red-100', darkText: 'dark:text-red-400', darkBg: 'dark:bg-red-900/30' }
+        success: { light: 'text-green-600', bg: 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20', darkText: 'dark:text-green-400', darkBg: '/30' },
+        warning: { light: 'text-amber-600', bg: 'bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20', darkText: 'dark:text-amber-400', darkBg: '/30' },
+        danger: { light: 'text-red-600', bg: 'bg-red-500/10 hover:bg-red-500/20 border border-red-500/20', darkText: 'dark:text-red-400', darkBg: '/30' }
     },
 
     /**

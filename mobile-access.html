@@ -89,91 +89,84 @@
     <style>
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 40%, #f1f5f9 100%);
-            background-attachment: fixed;
+            background: #f8fafc;
             overscroll-behavior-y: none;
             -webkit-tap-highlight-color: transparent;
             transition: background 0.3s ease, color 0.3s ease;
         }
 
         html.dark body {
-            background: linear-gradient(135deg,
-                    var(--theme-secondary, #1e3a8a) 0%,
-                    var(--theme-primary, #1e40af) 50%,
-                    var(--theme-accent, #3b82f6) 100%);
+            background: #0f172a;
             color-scheme: dark;
         }
 
-        /* ===== MOBILE GLASS PANELS (Theme-Aware) ===== */
+        /* ===== MOBILE MINIMALIST PANELS ===== */
         .mobile-glass-panel {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
         html.dark .mobile-glass-panel {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            background: #1e293b;
+            border: 1px solid #334155;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.2);
         }
 
-        /* ===== MOBILE GLASS INPUTS (Theme-Aware) ===== */
+        /* ===== MOBILE MINIMALIST INPUTS ===== */
         .mobile-glass-input {
-            background: rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
             color: #1e293b;
         }
 
         .mobile-glass-input:focus {
-            background: rgba(0, 0, 0, 0.08);
+            background: #ffffff;
             border-color: var(--color-primary, #2563eb);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
         }
 
         .mobile-glass-input::placeholder {
-            color: rgba(71, 85, 105, 0.7);
+            color: #94a3b8;
         }
 
         html.dark .mobile-glass-input {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: #0f172a;
+            border: 1px solid #334155;
             color: white;
             font-weight: 500;
         }
 
         html.dark .mobile-glass-input:focus {
-            background: rgba(255, 255, 255, 0.25);
-            border-color: rgba(255, 255, 255, 0.7);
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+            background: #1e293b;
+            border-color: var(--color-primary, #2563eb);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
         }
 
         html.dark .mobile-glass-input::placeholder {
-            color: rgba(255, 255, 255, 0.85);
+            color: #475569;
         }
 
-        /* High contrast override to prevent blending into the theme-colored background */
         html.dark body .theme-action-btn {
-            background-color: #ffffff !important;
-            color: var(--theme-primary, #1e40af) !important;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+            background-color: var(--color-primary, #2563eb) !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
         }
 
         html.dark body .theme-action-btn:hover {
-            background-color: rgba(255, 255, 255, 0.85) !important;
+            background-color: var(--color-secondary, #1e40af) !important;
         }
 
         html.dark body .theme-outline-btn {
-            border-color: rgba(255, 255, 255, 0.8) !important;
-            background-color: rgba(255, 255, 255, 0.05) !important;
+            border-color: #334155 !important;
+            background-color: transparent !important;
             color: #ffffff !important;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+            box-shadow: none !important;
         }
 
         html.dark body .theme-outline-btn:hover {
-            background-color: rgba(255, 255, 255, 0.2) !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
         }
 
         /* Clean scrollbar */
@@ -201,7 +194,7 @@
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col items-center justify-between overflow-hidden select-none
+<body class="app-viewport flex flex-col items-center justify-between overflow-hidden select-none
     text-slate-800 dark:text-white transition-colors duration-300">
 
     <!-- Top Decoration -->
@@ -215,13 +208,12 @@
         <!-- Header Logo Area -->
         <header class="flex flex-col items-center justify-center mt-8 mb-8 animate-fade-in">
             <div
-                class="w-20 h-20 bg-blue-500/20 dark:bg-white/20 rounded-3xl backdrop-blur-md flex items-center justify-center shadow-lg border border-blue-300/30 dark:border-white/40 mb-4 animate-[bounce_3s_infinite]">
-                <i data-lucide="bike" class="w-10 h-10 text-blue-600 dark:text-white drop-shadow-lg opacity-100"></i>
+                class="w-16 h-16 btn-premium/10  rounded-2xl flex items-center justify-center border border-blue-200 dark:border-slate-700 mb-4">
+                <i data-lucide="bike" class="w-8 h-8 text-blue-600 dark:text-blue-400"></i>
             </div>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-800 dark:text-white drop-shadow-md">Bicicletário
-            </h1>
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Bicicletário</h1>
             <p
-                class="text-blue-600 dark:text-white text-xs font-bold tracking-widest uppercase mt-2 px-4 py-1.5 dark:bg-black/20 rounded-full backdrop-blur-sm border dark:border-white/10 shadow-sm">
+                class="text-blue-600 dark:text-blue-400 text-xs font-bold tracking-widest uppercase mt-2 px-4 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20  rounded-full border border-blue-200/50 dark:border-slate-700 shadow-sm">
                 Acesso Premium</p>
         </header>
 
@@ -241,7 +233,7 @@
                             autocomplete="off">
                     </div>
                     <p id="login-error"
-                        class="text-sm text-red-700 dark:text-red-200 bg-red-100 dark:bg-red-500/30 px-4 py-2 rounded-lg border border-red-300 dark:border-red-500/50 hidden animate-fade-in">
+                        class="text-sm text-red-700 dark:text-red-200 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 px-4 py-2 rounded-lg border border-red-300 dark:border-red-500/50 hidden animate-fade-in">
                     </p>
                 </div>
 
@@ -295,11 +287,11 @@
 
                     <div class="grid grid-cols-2 gap-4 mt-6">
                         <button type="button" id="btn-cancel-client-register"
-                            class="w-full py-4 px-4 bg-transparent border border-slate-300 dark:border-white/30 text-slate-700 dark:text-white font-semibold rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all">
+                            class="w-full py-4 px-4 bg-transparent border border-slate-300 dark:border-white/30 text-slate-700 dark:text-white font-semibold rounded-xl hover:theme-glass-panel dark:hover:theme-glass-panel/10 active:scale-95 transition-all">
                             Cancelar
                         </button>
                         <button type="submit"
-                            class="w-full py-4 px-4 bg-blue-600 dark:bg-white text-white dark:text-blue-600 font-bold rounded-xl shadow-lg active:scale-95 transition-all">
+                            class="w-full py-4 px-4 btn-premium dark:theme-glass-panel text-white dark:text-blue-600 font-bold rounded-xl shadow-lg active:scale-95 transition-all">
                             Continuar
                         </button>
                     </div>
@@ -340,7 +332,7 @@
                     <!-- Photo Upload Button -->
                     <div class="mt-4">
                         <label for="reg-bike-photo"
-                            class="relative group block w-full aspect-video rounded-2xl bg-slate-100 dark:bg-white/5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-200 dark:hover:bg-white/10 transition-colors overflow-hidden border-2 border-dashed border-slate-300 dark:border-white/30 hover:border-slate-400 dark:hover:border-white/50">
+                            class="relative group block w-full aspect-video rounded-2xl theme-glass-panel dark:theme-glass-panel/5 flex flex-col items-center justify-center cursor-pointer hover:bg-white/5 dark:hover:theme-glass-panel/10 transition-colors overflow-hidden border-2 border-dashed border-slate-300 dark:border-white/30 hover:border-slate-400 dark:hover:border-white/50">
                             <div class="flex flex-col items-center justify-center p-6 text-center"
                                 id="photo-preview-container">
                                 <i data-lucide="camera"
@@ -355,11 +347,11 @@
 
                     <div class="grid grid-cols-2 gap-4 mt-6">
                         <button type="button" id="btn-cancel-bike-register"
-                            class="w-full py-4 px-4 bg-transparent border border-slate-300 dark:border-white/30 text-slate-700 dark:text-white font-semibold rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all">
+                            class="w-full py-4 px-4 bg-transparent border border-slate-300 dark:border-white/30 text-slate-700 dark:text-white font-semibold rounded-xl hover:theme-glass-panel dark:hover:theme-glass-panel/10 active:scale-95 transition-all">
                             Voltar
                         </button>
                         <button type="submit"
-                            class="w-full py-4 px-4 bg-blue-600 dark:bg-white text-white dark:text-blue-600 font-bold rounded-xl shadow-lg active:scale-95 transition-all">
+                            class="w-full py-4 px-4 btn-premium dark:theme-glass-panel text-white dark:text-blue-600 font-bold rounded-xl shadow-lg active:scale-95 transition-all">
                             Salvar
                         </button>
                     </div>
@@ -377,7 +369,7 @@
                             id="client-name">Cliente</h2>
                     </div>
                     <div
-                        class="w-14 h-14 bg-blue-100 dark:bg-white/20 rounded-full flex items-center justify-center border border-blue-200 dark:border-white/30 shadow-inner">
+                        class="w-14 h-14 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 dark:theme-glass-panel/20 rounded-full flex items-center justify-center border border-blue-200 dark:border-white/30 shadow-inner">
                         <i data-lucide="user" class="w-7 h-7 text-blue-600 dark:text-white"></i>
                     </div>
                 </div>
@@ -413,9 +405,9 @@
                     <div id="action-buttons" class="grid grid-cols-1 gap-4">
                         <!-- Entrada -->
                         <button id="btn-entrada"
-                            class="group relative overflow-hidden w-full h-40 bg-gradient-to-br from-green-400 to-green-600 rounded-3xl shadow-xl flex flex-col items-center justify-center active:scale-95 transition-all duration-300 border border-green-300/30">
+                            class="group relative overflow-hidden w-full h-40 btn-premium rounded-3xl shadow-xl flex flex-col items-center justify-center active:scale-95 transition-all duration-300 border border-green-300/30">
                             <div
-                                class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                                class="w-16 h-16 theme-glass-panel/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-inner">
                                 <i data-lucide="log-in" class="w-8 h-8 text-white"></i>
                             </div>
                             <span class="text-2xl font-bold tracking-wide text-white">ENTRADA</span>
@@ -424,9 +416,9 @@
 
                         <!-- Saida -->
                         <button id="btn-saida"
-                            class="group relative overflow-hidden w-full h-40 bg-gradient-to-br from-amber-400 to-amber-600 rounded-3xl shadow-xl flex flex-col items-center justify-center active:scale-95 transition-all duration-300 border border-amber-300/30">
+                            class="group relative overflow-hidden w-full h-40 btn-premium-amber rounded-3xl shadow-xl flex flex-col items-center justify-center active:scale-95 transition-all duration-300 border border-amber-300/30">
                             <div
-                                class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                                class="w-16 h-16 theme-glass-panel/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-inner">
                                 <i data-lucide="log-out" class="w-8 h-8 text-white"></i>
                             </div>
                             <span class="text-2xl font-bold tracking-wide text-white">SAÍDA</span>
@@ -436,7 +428,7 @@
 
                     <!-- Add Bike Button -->
                     <button id="btn-add-another-bike"
-                        class="w-full py-4 px-4 bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-white rounded-xl text-sm font-semibold hover:bg-slate-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center gap-2">
+                        class="w-full py-4 px-4 theme-glass-panel dark:theme-glass-panel/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-white rounded-xl text-sm font-semibold hover:bg-white/5 dark:hover:theme-glass-panel/20 transition-colors flex items-center justify-center gap-2">
                         <i data-lucide="plus-circle" class="w-5 h-5"></i> Cadastrar outra bicicleta
                     </button>
                 </div>
@@ -445,19 +437,19 @@
                 <div id="no-bike-container"
                     class="hidden flex flex-col items-center justify-center py-12 mobile-glass-panel rounded-3xl">
                     <div
-                        class="w-20 h-20 bg-slate-200 dark:bg-white/10 rounded-full flex items-center justify-center mb-4">
+                        class="w-20 h-20 bg-white/5 dark:theme-glass-panel/10 rounded-full flex items-center justify-center mb-4">
                         <i data-lucide="bike" class="w-10 h-10 text-slate-400 dark:text-white/60"></i>
                     </div>
                     <p class="text-slate-700 dark:text-white font-medium mb-6">Nenhuma bicicleta cadastrada.</p>
                     <button id="btn-new-bike"
-                        class="py-3 px-8 bg-blue-600 dark:bg-white text-white dark:text-blue-600 font-bold rounded-xl shadow-lg active:scale-95 transition-all">
+                        class="py-3 px-8 btn-premium dark:theme-glass-panel text-white dark:text-blue-600 font-bold rounded-xl shadow-lg active:scale-95 transition-all">
                         Cadastrar Agora
                     </button>
                 </div>
 
                 <div class="mt-8">
                     <button id="btn-voltar"
-                        class="w-full py-4 bg-slate-200/60 dark:bg-black/20 text-slate-600 dark:text-white font-medium rounded-xl hover:bg-slate-300/60 dark:hover:bg-black/30 transition-colors flex items-center justify-center gap-2">
+                        class="w-full py-4 bg-white/5/60 dark:bg-black/20 text-slate-600 dark:text-white font-medium rounded-xl dark:hover:bg-black/30 transition-colors flex items-center justify-center gap-2">
                         <i data-lucide="log-out" class="w-5 h-5 text-slate-400 dark:text-white/70"></i>
                         Sair da Conta
                     </button>
@@ -468,7 +460,7 @@
             <div id="step-success"
                 class="hidden w-full h-full flex flex-col items-center justify-center animate-scale-in py-12">
                 <div
-                    class="w-28 h-28 bg-green-500 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.4)] mb-8 animate-[bounce_1s_infinite] border-4 border-white">
+                    class="w-28 h-28 btn-premium-green rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.4)] mb-8 animate-[bounce_1s_infinite] border-4 border-white">
                     <i data-lucide="check" class="w-14 h-14 text-white stroke-[3]"></i>
                 </div>
                 <h3 class="text-3xl font-bold text-slate-800 dark:text-white mb-3">Sucesso!</h3>
@@ -476,14 +468,14 @@
                     para a portaria.</p>
 
                 <button id="btn-reset"
-                    class="py-4 px-10 bg-green-600 dark:bg-white text-white dark:text-green-600 font-bold rounded-xl hover:bg-green-700 dark:hover:bg-green-50 transition-all shadow-lg active:scale-95">
+                    class="py-4 px-10 btn-premium-green dark:theme-glass-panel text-white dark:text-green-600 font-bold rounded-xl  dark:hover:bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 transition-all shadow-lg active:scale-95">
                     Voltar ao Início
                 </button>
             </div>
 
             <!-- Loading Overlay -->
             <div id="loading-overlay"
-                class="hidden absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/60 dark:bg-black/40 backdrop-blur-md rounded-3xl animate-fade-in">
+                class="hidden absolute inset-0 z-50 flex flex-col items-center justify-center theme-glass-panel/60 dark:bg-black/40 backdrop-blur-md rounded-3xl animate-fade-in">
                 <div
                     class="animate-spin rounded-full h-14 w-14 border-4 border-blue-200 dark:border-white/20 border-t-blue-600 dark:border-t-white mb-4">
                 </div>
@@ -494,11 +486,11 @@
             <div id="custom-notification-modal"
                 class="hidden absolute inset-0 z-[60] flex items-center justify-center bg-black/50 dark:bg-black/60 backdrop-blur-md animate-fade-in px-4">
                 <div
-                    class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all scale-100 flex flex-col">
+                    class="relative w-full max-w-sm theme-glass-panel rounded-2xl shadow-2xl overflow-hidden transform transition-all scale-100 flex flex-col">
 
                     <div class="p-6 flex flex-col items-center text-center">
                         <div id="notification-icon-container"
-                            class="mb-4 w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
+                            class="mb-4 w-16 h-16 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-full flex items-center justify-center">
                             <i id="notification-icon" data-lucide="alert-circle" class="w-8 h-8 text-red-600"></i>
                         </div>
                         <h3 id="notification-title" class="text-xl font-black text-slate-800 mb-2">Atenção</h3>
@@ -506,9 +498,9 @@
                             Mensagem aqui</p>
                     </div>
 
-                    <div class="p-4 bg-slate-50 border-t border-slate-100">
+                    <div class="p-4 theme-glass-panel border-t border-slate-100">
                         <button id="btn-close-notification"
-                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md">
+                            class="w-full btn-premium text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md">
                             Entendi
                         </button>
                     </div>

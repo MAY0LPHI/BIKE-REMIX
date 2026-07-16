@@ -150,12 +150,12 @@ export class Usuarios {
         }
 
         container.innerHTML = users.map(user => `
-            <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+            <div class="theme-glass-panel p-4 rounded-lg border border-slate-200 dark:border-slate-700">
                 <div class="flex items-center justify-between">
                     <div class="flex-1">
                         <div class="flex items-center space-x-3">
                             <div class="flex-shrink-0">
-                                <div class="w-10 h-10 rounded-full ${user.tipo === 'dono' ? 'bg-yellow-100 dark:bg-yellow-900' : 'bg-blue-100 dark:bg-blue-900'} flex items-center justify-center">
+                                <div class="w-10 h-10 rounded-full ${user.tipo === 'dono' ? 'bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 ' : 'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 '} flex items-center justify-center">
                                     <i data-lucide="${user.tipo === 'dono' ? 'crown' : user.tipo === 'admin' ? 'shield' : 'user'}" class="w-5 h-5 ${user.tipo === 'dono' ? 'text-yellow-600 dark:text-yellow-400' : 'text-blue-600 dark:text-blue-400'}"></i>
                                 </div>
                             </div>
@@ -167,16 +167,16 @@ export class Usuarios {
                     </div>
                     <div class="flex items-center space-x-2">
                         <span class="px-3 py-1 text-xs font-medium rounded-full ${user.tipo === 'dono'
-                ? 'bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300'
+                ? 'bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20  text-yellow-700 dark:text-yellow-300'
                 : user.tipo === 'admin'
-                    ? 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300'
-                    : 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300'
+                    ? 'bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20  text-purple-700 dark:text-purple-300'
+                    : 'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20  text-blue-700 dark:text-blue-300'
             }">
                             ${user.tipo === 'dono' ? 'Dono' : user.tipo === 'admin' ? 'Administrador' : 'Funcionário'}
                         </span>
                         <span class="px-3 py-1 text-xs font-medium rounded-full ${user.ativo
-                ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
-                : 'bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300'
+                ? 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20  text-green-700 dark:text-green-300'
+                : 'bg-red-500/10 hover:bg-red-500/20 border border-red-500/20  text-red-700 dark:text-red-300'
             }">
                             ${user.ativo ? 'Ativo' : 'Inativo'}
                         </span>
@@ -211,19 +211,19 @@ export class Usuarios {
                 </div>
 
                 <div class="mt-4 flex space-x-2">
-                    <button onclick="Usuarios.editUser('${user.id}')" class="flex-1 px-3 py-2 text-sm bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
+                    <button onclick="Usuarios.editUser('${user.id}')" class="flex-1 px-3 py-2 text-sm bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-600 dark:text-blue-400 rounded-lg  transition-colors">
                         <i data-lucide="edit" class="w-4 h-4 inline mr-1"></i>
                         Editar
                     </button>
                     <button onclick="Usuarios.toggleUserStatus('${user.id}')" class="flex-1 px-3 py-2 text-sm ${user.ativo
-                ? 'bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/50'
-                : 'bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900/50'
+                ? 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 text-orange-600 dark:text-orange-400 '
+                : 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-600 dark:text-green-400 '
             } rounded-lg transition-colors">
                         <i data-lucide="${user.ativo ? 'user-x' : 'user-check'}" class="w-4 h-4 inline mr-1"></i>
                         ${user.ativo ? 'Desativar' : 'Ativar'}
                     </button>
                     ${user.id !== currentSession?.userId ? `
-                        <button onclick="Usuarios.deleteUser('${user.id}')" class="px-3 py-2 text-sm bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors">
+                        <button onclick="Usuarios.deleteUser('${user.id}')" class="px-3 py-2 text-sm bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-600 dark:text-red-400 rounded-lg  transition-colors">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     ` : ''}
@@ -245,19 +245,19 @@ export class Usuarios {
             <form id="user-form" class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Nome Completo</label>
-                    <input type="text" id="user-nome" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <input type="text" id="user-nome" required class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Nome de Usuário</label>
-                    <input type="text" id="user-username" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <input type="text" id="user-username" required class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Senha</label>
-                    <input type="password" id="user-password" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <input type="password" id="user-password" required class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Tipo de Usuário</label>
-                    <select id="user-tipo" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <select id="user-tipo" class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                         <option value="funcionario">Funcionário</option>
                         <option value="admin">Administrador</option>
                         <option value="dono">Dono</option>
@@ -269,29 +269,29 @@ export class Usuarios {
                     
                     <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                         <!-- Clientes -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="users" class="w-4 h-4 mr-2"></i>
                                 Clientes
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-clientes-ver" checked class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-clientes-ver" checked class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-clientes-adicionar" checked class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-clientes-adicionar" checked class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                                     <span>Adicionar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-clientes-editar" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-clientes-editar" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="edit" class="w-4 h-4"></i>
                                     <span>Editar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-clientes-excluir" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-clientes-excluir" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     <span>Excluir</span>
                                 </label>
@@ -299,34 +299,34 @@ export class Usuarios {
                         </div>
                         
                         <!-- Registros Diários -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="calendar-clock" class="w-4 h-4 mr-2"></i>
                                 Registros Diários
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-registros-ver" checked class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-registros-ver" checked class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-registros-adicionar" checked class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-registros-adicionar" checked class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                                     <span>Adicionar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-registros-editar" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-registros-editar" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="edit" class="w-4 h-4"></i>
                                     <span>Editar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-registros-excluir" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-registros-excluir" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     <span>Excluir</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-registros-solicitacoes" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-registros-solicitacoes" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="bell" class="w-4 h-4"></i>
                                     <span>Solicitações</span>
                                 </label>
@@ -334,49 +334,49 @@ export class Usuarios {
                         </div>
                         
                         <!-- Dados -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="database" class="w-4 h-4 mr-2"></i>
                                 Dados
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-ver" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-ver" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-exportar" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-exportar" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="download" class="w-4 h-4"></i>
                                     <span>Exportar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-importar" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-importar" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="upload" class="w-4 h-4"></i>
                                     <span>Importar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-exportarDados" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-exportarDados" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                                     <span>Exportar Dados</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-importarDados" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-importarDados" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="file-up" class="w-4 h-4"></i>
                                     <span>Importar Dados</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-exportarSistema" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-exportarSistema" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
                                     <span>Exportar Sistema</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-importarSistema" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-importarSistema" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="hard-drive-upload" class="w-4 h-4"></i>
                                     <span>Importar Sistema</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-dados-limparDados" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-dados-limparDados" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="trash" class="w-4 h-4"></i>
                                     <span>Apagar Dados</span>
                                 </label>
@@ -384,54 +384,54 @@ export class Usuarios {
                         </div>
                         
                         <!-- Configuração -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="settings" class="w-4 h-4 mr-2"></i>
                                 Configuração
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-ver" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-ver" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-gerenciarUsuarios" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-gerenciarUsuarios" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="users-cog" class="w-4 h-4"></i>
                                     <span>Gerenciar Usuários</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-buscaAvancada" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-buscaAvancada" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="search" class="w-4 h-4"></i>
                                     <span>Busca Avançada</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-backupVer" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-backupVer" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="archive" class="w-4 h-4"></i>
                                     <span>Ver Backups</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-backupGerenciar" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-backupGerenciar" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="archive-restore" class="w-4 h-4"></i>
                                     <span>Gerenciar Backups</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-storageVer" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-storageVer" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="database" class="w-4 h-4"></i>
                                     <span>Ver Armazenamento</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-storageGerenciar" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-storageGerenciar" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="hard-drive" class="w-4 h-4"></i>
                                     <span>Gerenciar Armazenamento</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-adminMobile" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-adminMobile" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="smartphone" class="w-4 h-4"></i>
                                     <span>Admin Mobile</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-configuracao-acessoCelular" class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-configuracao-acessoCelular" class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="qr-code" class="w-4 h-4"></i>
                                     <span>Acesso Celular</span>
                                 </label>
@@ -439,14 +439,14 @@ export class Usuarios {
                         </div>
                         
                         <!-- Jogos -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="gamepad-2" class="w-4 h-4 mr-2"></i>
                                 Jogos
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="perm-jogos-ver" checked class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="perm-jogos-ver" checked class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
@@ -456,10 +456,10 @@ export class Usuarios {
                 </div>
 
                 <div class="flex space-x-3 pt-4">
-                    <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    <button type="submit" class="flex-1 px-4 py-2 btn-premium text-white rounded-lg ">
                         Adicionar Usuário
                     </button>
-                    <button type="button" onclick="Modals.close()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600">
+                    <button type="button" onclick="Modals.close()" class="px-4 py-2 bg-white/5  text-slate-700 dark:text-slate-300 rounded-lg  ">
                         Cancelar
                     </button>
                 </div>
@@ -552,19 +552,19 @@ export class Usuarios {
             <form id="edit-user-form" class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Nome Completo</label>
-                    <input type="text" id="edit-user-nome" value="${user.nome}" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <input type="text" id="edit-user-nome" value="${user.nome}" required class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Nome de Usuário</label>
-                    <input type="text" id="edit-user-username" value="${user.username}" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <input type="text" id="edit-user-username" value="${user.username}" required class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Nova Senha (deixe em branco para manter)</label>
-                    <input type="password" id="edit-user-password" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <input type="password" id="edit-user-password" class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Tipo de Usuário</label>
-                    <select id="edit-user-tipo" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm">
+                    <select id="edit-user-tipo" class="mt-1 block w-full px-3 py-2 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-md text-sm">
                         <option value="funcionario" ${user.tipo === 'funcionario' ? 'selected' : ''}>Funcionário</option>
                         <option value="admin" ${user.tipo === 'admin' ? 'selected' : ''}>Administrador</option>
                         <option value="dono" ${user.tipo === 'dono' ? 'selected' : ''}>Dono</option>
@@ -576,29 +576,29 @@ export class Usuarios {
                     
                     <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                         <!-- Clientes -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="users" class="w-4 h-4 mr-2"></i>
                                 Clientes
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-clientes-ver" ${user.permissoes.clientes.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-clientes-ver" ${user.permissoes.clientes.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-clientes-adicionar" ${user.permissoes.clientes.adicionar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-clientes-adicionar" ${user.permissoes.clientes.adicionar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                                     <span>Adicionar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-clientes-editar" ${user.permissoes.clientes.editar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-clientes-editar" ${user.permissoes.clientes.editar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="edit" class="w-4 h-4"></i>
                                     <span>Editar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-clientes-excluir" ${user.permissoes.clientes.excluir ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-clientes-excluir" ${user.permissoes.clientes.excluir ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     <span>Excluir</span>
                                 </label>
@@ -606,34 +606,34 @@ export class Usuarios {
                         </div>
                         
                         <!-- Registros Diários -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="calendar-clock" class="w-4 h-4 mr-2"></i>
                                 Registros Diários
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-registros-ver" ${user.permissoes.registros.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-registros-ver" ${user.permissoes.registros.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-registros-adicionar" ${user.permissoes.registros.adicionar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-registros-adicionar" ${user.permissoes.registros.adicionar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                                     <span>Adicionar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-registros-editar" ${user.permissoes.registros.editar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-registros-editar" ${user.permissoes.registros.editar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="edit" class="w-4 h-4"></i>
                                     <span>Editar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-registros-excluir" ${user.permissoes.registros.excluir ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-registros-excluir" ${user.permissoes.registros.excluir ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     <span>Excluir</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-registros-solicitacoes" ${user.permissoes.registros.solicitacoes ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-registros-solicitacoes" ${user.permissoes.registros.solicitacoes ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="bell" class="w-4 h-4"></i>
                                     <span>Solicitações</span>
                                 </label>
@@ -641,49 +641,49 @@ export class Usuarios {
                         </div>
                         
                         <!-- Dados -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="database" class="w-4 h-4 mr-2"></i>
                                 Dados
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-ver" ${user.permissoes.dados?.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-ver" ${user.permissoes.dados?.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-exportar" ${user.permissoes.dados?.exportar || user.permissoes.configuracao?.exportar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-exportar" ${user.permissoes.dados?.exportar || user.permissoes.configuracao?.exportar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="download" class="w-4 h-4"></i>
                                     <span>Exportar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-importar" ${user.permissoes.dados?.importar || user.permissoes.configuracao?.importar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-importar" ${user.permissoes.dados?.importar || user.permissoes.configuracao?.importar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="upload" class="w-4 h-4"></i>
                                     <span>Importar</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-exportarDados" ${user.permissoes.dados?.exportarDados || user.permissoes.configuracao?.exportarDados ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-exportarDados" ${user.permissoes.dados?.exportarDados || user.permissoes.configuracao?.exportarDados ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                                     <span>Exportar Dados</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-importarDados" ${user.permissoes.dados?.importarDados || user.permissoes.configuracao?.importarDados ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-importarDados" ${user.permissoes.dados?.importarDados || user.permissoes.configuracao?.importarDados ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="file-up" class="w-4 h-4"></i>
                                     <span>Importar Dados</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-exportarSistema" ${user.permissoes.dados?.exportarSistema || user.permissoes.configuracao?.exportarSistema ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-exportarSistema" ${user.permissoes.dados?.exportarSistema || user.permissoes.configuracao?.exportarSistema ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
                                     <span>Exportar Sistema</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-importarSistema" ${user.permissoes.dados?.importarSistema || user.permissoes.configuracao?.importarSistema ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-importarSistema" ${user.permissoes.dados?.importarSistema || user.permissoes.configuracao?.importarSistema ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="hard-drive-upload" class="w-4 h-4"></i>
                                     <span>Importar Sistema</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-dados-limparDados" ${user.permissoes.dados?.limparDados ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-dados-limparDados" ${user.permissoes.dados?.limparDados ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="trash" class="w-4 h-4"></i>
                                     <span>Apagar Dados</span>
                                 </label>
@@ -691,54 +691,54 @@ export class Usuarios {
                         </div>
                         
                         <!-- Configuração -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="settings" class="w-4 h-4 mr-2"></i>
                                 Configuração
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-ver" ${user.permissoes.configuracao.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-ver" ${user.permissoes.configuracao.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-gerenciarUsuarios" ${user.permissoes.configuracao.gerenciarUsuarios ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-gerenciarUsuarios" ${user.permissoes.configuracao.gerenciarUsuarios ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="users-cog" class="w-4 h-4"></i>
                                     <span>Gerenciar Usuários</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-buscaAvancada" ${user.permissoes.configuracao.buscaAvancada ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-buscaAvancada" ${user.permissoes.configuracao.buscaAvancada ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="search" class="w-4 h-4"></i>
                                     <span>Busca Avançada</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-backupVer" ${user.permissoes.configuracao?.backupVer ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-backupVer" ${user.permissoes.configuracao?.backupVer ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="archive" class="w-4 h-4"></i>
                                     <span>Ver Backups</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-backupGerenciar" ${user.permissoes.configuracao?.backupGerenciar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-backupGerenciar" ${user.permissoes.configuracao?.backupGerenciar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="archive-restore" class="w-4 h-4"></i>
                                     <span>Gerenciar Backups</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-storageVer" ${user.permissoes.configuracao?.storageVer ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-storageVer" ${user.permissoes.configuracao?.storageVer ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="database" class="w-4 h-4"></i>
                                     <span>Ver Armazenamento</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-storageGerenciar" ${user.permissoes.configuracao?.storageGerenciar ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-storageGerenciar" ${user.permissoes.configuracao?.storageGerenciar ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="hard-drive" class="w-4 h-4"></i>
                                     <span>Gerenciar Armazenamento</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-adminMobile" ${user.permissoes.configuracao?.adminMobile ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-adminMobile" ${user.permissoes.configuracao?.adminMobile ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="smartphone" class="w-4 h-4"></i>
                                     <span>Admin Mobile</span>
                                 </label>
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-configuracao-acessoCelular" ${user.permissoes.configuracao?.acessoCelular ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-configuracao-acessoCelular" ${user.permissoes.configuracao?.acessoCelular ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="qr-code" class="w-4 h-4"></i>
                                     <span>Acesso Celular</span>
                                 </label>
@@ -746,14 +746,14 @@ export class Usuarios {
                         </div>
                         
                         <!-- Jogos -->
-                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                        <div class="theme-glass-panel rounded-lg p-3">
                             <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center">
                                 <i data-lucide="gamepad-2" class="w-4 h-4 mr-2"></i>
                                 Jogos
                             </p>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer hover:text-slate-800 dark:hover:text-slate-100">
-                                    <input type="checkbox" id="edit-perm-jogos-ver" ${user.permissoes.jogos?.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 bg-white dark:bg-slate-600 border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
+                                    <input type="checkbox" id="edit-perm-jogos-ver" ${user.permissoes.jogos?.ver ? 'checked' : ''} class="w-4 h-4 text-blue-600 theme-glass-panel  border-slate-300 dark:border-slate-500 rounded focus:ring-blue-500 focus:ring-2">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                     <span>Ver</span>
                                 </label>
@@ -763,10 +763,10 @@ export class Usuarios {
                 </div>
 
                 <div class="flex space-x-3 pt-4">
-                    <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    <button type="submit" class="flex-1 px-4 py-2 btn-premium text-white rounded-lg ">
                         Salvar Alterações
                     </button>
-                    <button type="button" onclick="Modals.close()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600">
+                    <button type="button" onclick="Modals.close()" class="px-4 py-2 bg-white/5  text-slate-700 dark:text-slate-300 rounded-lg  ">
                         Cancelar
                     </button>
                 </div>
@@ -967,7 +967,7 @@ export class Usuarios {
 
         const tableHTML = `
             <table class="w-full text-sm">
-                <thead class="text-left bg-slate-50 dark:bg-slate-700/40 sticky top-0">
+                <thead class="text-left theme-glass-panel sticky top-0">
                     <tr class="border-b border-slate-200 dark:border-slate-700">
                         <th class="font-semibold text-slate-600 dark:text-slate-300 p-3">Data/Hora</th>
                         <th class="font-semibold text-slate-600 dark:text-slate-300 p-3">Usuário</th>
@@ -988,7 +988,7 @@ export class Usuarios {
             const details = AuditLogger.formatLogDetails(log);
 
             return `
-                            <tr class="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                            <tr class="border-b border-slate-100 dark:border-slate-700 hover:theme-glass-panel">
                                 <td class="p-3 align-top">
                                     <div class="text-slate-800 dark:text-slate-100">${dateStr}</div>
                                     <div class="text-xs text-slate-500 dark:text-slate-400">${timeStr}</div>
@@ -1040,16 +1040,16 @@ export class Usuarios {
 
     static getActionBadgeClass(action) {
         const classes = {
-            'create': 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300',
-            'edit': 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300',
-            'delete': 'bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300',
-            'register_entry': 'bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300',
-            'register_exit': 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300',
-            'login': 'bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300',
-            'logout': 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300',
-            'change_password': 'bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300'
+            'create': 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20  text-green-700 dark:text-green-300',
+            'edit': 'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20  text-blue-700 dark:text-blue-300',
+            'delete': 'bg-red-500/10 hover:bg-red-500/20 border border-red-500/20  text-red-700 dark:text-red-300',
+            'register_entry': 'bg-cyan-100  text-cyan-700 dark:text-cyan-300',
+            'register_exit': 'bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20  text-purple-700 dark:text-purple-300',
+            'login': 'bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20  text-emerald-700 dark:text-emerald-300',
+            'logout': 'theme-glass-panel  text-slate-700 dark:text-slate-300',
+            'change_password': 'bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20  text-yellow-700 dark:text-yellow-300'
         };
-        return classes[action] || 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300';
+        return classes[action] || 'theme-glass-panel  text-slate-700 dark:text-slate-300';
     }
 
     static exportAuditToExcel() {

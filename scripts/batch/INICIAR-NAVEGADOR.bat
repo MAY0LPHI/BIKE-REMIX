@@ -35,46 +35,30 @@ if exist "iniciar.py" (
 echo [OK] Python encontrado
 echo [OK] Pasta do projeto correta
 echo.
-echo Liberando portas 5000 e 5001...
-
-:: Encerra processos nas portas de forma mais rapida
+:: Encerra processos nas portas e tambem o lançador de bandeja anterior
+echo Limpando instancias anteriores...
+powershell -Command "Get-CimInstance Win32_Process | Where-Object { `$_.CommandLine -like '*tray_launcher.ps1*' -and `$_.CommandLine -notlike '*Get-CimInstance*' } | ForEach-Object { Stop-Process -Id `$_.ProcessId -Force -ErrorAction SilentlyContinue }"
 for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":5000 " ^| findstr "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
 for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":5001 " ^| findstr "LISTENING"') do taskkill /F /PID %%a >nul 2>&1
 
-echo Iniciando servidor...
+echo Iniciando servidor em segundo plano...
 echo.
 
-start /B %START_CMD%
-
-:: Aguarda servidor ficar pronto verificando a porta (mais rapido que espera fixa)
-set TENTATIVAS=0
-:AGUARDAR
-set /a TENTATIVAS+=1
-timeout /t 1 /nobreak >nul
-netstat -ano | findstr ":5000 " | findstr "LISTENING" >nul 2>&1
-if errorlevel 1 (
-    if %TENTATIVAS% lss 30 (
-        echo Aguardando servidor... [%TENTATIVAS%s]
-        goto AGUARDAR
-    ) else (
-        echo [AVISO] Servidor demorou para responder, abrindo mesmo assim...
-    )
+:: Chama o lançador silencioso (que ativa o ícone na bandeja e o servidor)
+if exist "scripts\INICIAR-SILENCIOSO.vbs" (
+    start wscript.exe "scripts\INICIAR-SILENCIOSO.vbs"
+) else (
+    echo [ERRO] Arquivo de inicializacao silenciosa nao encontrado!
+    pause
+    exit /b 1
 )
 
-echo [OK] Servidor pronto!
-echo.
-echo Abrindo navegador em http://localhost:5000
-echo.
-start http://localhost:5000
-
+echo [OK] Servidor iniciado na bandeja do sistema!
+echo [OK] O navegador abrira automaticamente em instantes.
 echo.
 echo ==================================================
-echo Sistema rodando!
-echo Servidor: http://localhost:5000
-echo.
-echo Dados salvos em: dados\navegador\
-echo.
-echo Para parar o servidor, feche esta janela
+echo  Voce ja pode fechar esta janela.
+echo  O sistema continuara rodando no icone perto do relogio.
 echo ==================================================
-echo.
-pause
+timeout /t 5
+exit

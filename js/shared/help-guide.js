@@ -141,36 +141,39 @@ export class HelpGuide {
                 .hg-section-title:first-of-type { margin-top: 0; }
                 .hg-keys { display:flex; align-items:center; gap:4px; flex-shrink:0; }
                 .hg-desc { flex:1; color:var(--hg-text-muted); }
-                #help-guide-box::-webkit-scrollbar { width:6px; }
+                #help-guide-box::-webkit-scrollbar { width:6px; margin-right: 4px; }
                 #help-guide-box::-webkit-scrollbar-track { background: var(--hg-scrolltrack); border-radius:8px; }
                 #help-guide-box::-webkit-scrollbar-thumb { background: var(--hg-scrollthumb); border-radius:8px; }
+                #help-guide-box::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
             </style>
 
             <div id="help-guide-box"
                 style="
-                    --hg-bg: ${isDark ? '#1e293b' : '#ffffff'};
-                    --hg-header: ${isDark ? '#0f172a' : '#f8fafc'};
-                    --hg-border: ${isDark ? '#334155' : '#e2e8f0'};
+                    --hg-bg: ${isDark ? 'rgba(15, 23, 42, 0.8)' : '#ffffff'};
+                    --hg-header: ${isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc'};
+                    --hg-border: ${isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0'};
                     --hg-text: ${isDark ? '#f1f5f9' : '#1e293b'};
                     --hg-text-muted: ${isDark ? '#94a3b8' : '#64748b'};
-                    --hg-accent: var(--color-primary, #2563eb);
-                    --hg-divider: ${isDark ? '#2d3f55' : '#f1f5f9'};
-                    --hg-key-bg: ${isDark ? '#334155' : '#f1f5f9'};
-                    --hg-key-border: ${isDark ? '#475569' : '#cbd5e1'};
-                    --hg-key-shadow: ${isDark ? '#64748b' : '#94a3b8'};
+                    --hg-accent: var(--color-primary, #3b82f6);
+                    --hg-divider: ${isDark ? 'rgba(255, 255, 255, 0.05)' : '#f1f5f9'};
+                    --hg-key-bg: ${isDark ? 'rgba(255, 255, 255, 0.1)' : '#f1f5f9'};
+                    --hg-key-border: ${isDark ? 'rgba(255, 255, 255, 0.15)' : '#cbd5e1'};
+                    --hg-key-shadow: ${isDark ? 'rgba(255, 255, 255, 0.02)' : '#94a3b8'};
                     --hg-key-text: ${isDark ? '#e2e8f0' : '#334155'};
-                    --hg-card: ${isDark ? 'rgba(30,58,138,0.2)' : '#eff6ff'};
-                    --hg-card-border: ${isDark ? '#1e3a8a' : '#bfdbfe'};
+                    --hg-card: ${isDark ? 'rgba(59, 130, 246, 0.1)' : '#eff6ff'};
+                    --hg-card-border: ${isDark ? 'rgba(59, 130, 246, 0.2)' : '#bfdbfe'};
                     --hg-card-text: ${isDark ? '#93c5fd' : '#1d4ed8'};
                     --hg-card-sub: ${isDark ? '#60a5fa' : '#3b82f6'};
-                    --hg-scrolltrack: ${isDark ? '#1e293b' : '#f1f5f9'};
-                    --hg-scrollthumb: ${isDark ? '#334155' : '#cbd5e1'};
+                    --hg-scrolltrack: transparent;
+                    --hg-scrollthumb: ${isDark ? 'rgba(255,255,255,0.1)' : '#cbd5e1'};
                     background: var(--hg-bg);
+                    backdrop-filter: blur(24px);
                     color: var(--hg-text);
                     border: 1px solid var(--hg-border);
-                    border-radius: 20px;
-                    width: min(680px, 96vw); max-height: 90vh; overflow-y: auto;
-                    box-shadow: 0 32px 80px rgba(0,0,0,${isDark ? '0.6' : '0.2'});
+                    border-radius: 24px;
+                    width: min(680px, 96vw); max-height: 85vh; overflow-y: auto;
+                    box-shadow: 0 32px 80px rgba(0,0,0,${isDark ? '0.8' : '0.2'});
+                    padding-bottom: 20px;
                 ">
 
                 <!-- Header -->
@@ -183,7 +186,9 @@ export class HelpGuide {
                         <p style="margin:2px 0 0;font-size:11px;color:var(--hg-text-muted);">Bicicletário — Shop Boulevard V.V.</p>
                     </div>
                     <button id="help-guide-close"
-                        style="width:30px;height:30px;border-radius:50%;border:1px solid var(--hg-border);background:var(--hg-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--hg-text-muted);flex-shrink:0;"
+                        style="width:30px;height:30px;border-radius:50%;border:1px solid var(--hg-border);background:rgba(255,255,255,0.05);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--hg-text-muted);flex-shrink:0;transition:background 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.05)'"
                         title="Fechar (Esc)">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     </button>

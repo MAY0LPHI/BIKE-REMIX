@@ -16,6 +16,7 @@ import gzip
 import io
 from datetime import datetime
 from urllib.parse import urlparse
+from typing import Optional
 
 logging.basicConfig(
     level=logging.INFO,
@@ -112,7 +113,7 @@ try:
     from db_manager import get_db_manager
     DB_MANAGER = get_db_manager()
     DB_AVAILABLE = True
-    logger.info("✅ DatabaseManager SQLite carregado com sucesso")
+    logger.info("DatabaseManager SQLite carregado com sucesso")
 except ImportError as e:
     logger.warning(f"DatabaseManager não disponível: {e}")
 except Exception as e:
@@ -126,7 +127,7 @@ try:
     from background_jobs import get_job_manager, get_import_worker
     JOB_MANAGER = get_job_manager()
     IMPORT_WORKER = get_import_worker(DB_MANAGER, STORAGE_DIR)
-    logger.info("✅ Sistema de jobs em segundo plano carregado")
+    logger.info("Sistema de jobs em segundo plano carregado")
 except ImportError as e:
     logger.warning(f"Sistema de jobs não disponível: {e}")
 except Exception as e:
@@ -135,11 +136,32 @@ except Exception as e:
 try:
     from auth_manager import get_auth_manager
     AUTH_MANAGER = get_auth_manager()
-    logger.info("✅ Gerenciador de Autenticação carregado")
+    logger.info("Gerenciador de Autenticacao carregado")
 except ImportError as e:
     logger.warning(f"Gerenciador de Autenticação não disponível: {e}")
 except Exception as e:
     logger.warning(f"Erro ao inicializar Gerenciador de Autenticação: {e}")
+
+class SimpleRateLimiter:
+    """Rate limiter na memória simples para prevenir força bruta e DoS"""
+    def __init__(self, limit=30, window=60):
+        self.limit = limit
+        self.window = window
+        self.requests = {}
+        self.lock = threading.Lock()
+
+    def is_allowed(self, ip: str) -> bool:
+        now = time.time()
+        with self.lock:
+            if ip not in self.requests:
+                self.requests[ip] = []
+            self.requests[ip] = [t for t in self.requests[ip] if now - t < self.window]
+            if len(self.requests[ip]) >= self.limit:
+                return False
+            self.requests[ip].append(now)
+            return True
+LOGIN_RATE_LIMITER = SimpleRateLimiter(limit=10, window=60)
+GLOBAL_RATE_LIMITER = SimpleRateLimiter(limit=120, window=60)
 
 def _patch_job_manager_for_sse(jm):
     """Intercepta métodos do JOB_MANAGER para emitir eventos SSE em tempo real."""
@@ -325,9 +347,40 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Content-type', content_type)
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
         self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
         self.end_headers()
+
+    def _is_request_authorized(self) -> bool:
+        """Verifica se a requisição contém um token de autorização válido"""
+        auth_header = self.headers.get('Authorization')
+        if not auth_header or not auth_header.startswith('Bearer '):
+            return False
+        token = auth_header.split(' ')[1]
+        if AUTH_MANAGER:
+            username = AUTH_MANAGER.validate_token(token)
+            return username is not None
+        return False
+
+    def _get_request_username(self) -> Optional[str]:
+        """Retorna o nome do usuário associado ao token da requisição"""
+        auth_header = self.headers.get('Authorization')
+        if not auth_header or not auth_header.startswith('Bearer '):
+            return None
+        token = auth_header.split(' ')[1]
+        if AUTH_MANAGER:
+            return AUTH_MANAGER.validate_token(token)
+        return None
+
+    def _get_request_user_type(self) -> Optional[str]:
+        """Retorna o tipo/cargo (dono, admin, funcionario) do usuário associado à requisição"""
+        username = self._get_request_username()
+        if not username or not AUTH_MANAGER:
+            return None
+        users = AUTH_MANAGER._load_users()
+        if username in users:
+            return users[username].get('tipo')
+        return None
     
     def end_headers(self):
         """Adiciona headers de segurança e controle de cache adequados por tipo de recurso"""
@@ -344,18 +397,20 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
             elif '?v=' in path:
                 self.send_header('Cache-Control', 'public, max-age=31536000, immutable')
             else:
-                self.send_header('Cache-Control', 'public, max-age=3600')
+                self.send_header('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400')
 
         self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
         self.send_header('X-XSS-Protection', '1; mode=block')
         self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
 
         csp = (
             "default-src 'self'; "
             "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; "
-            "style-src 'self' 'unsafe-inline'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "img-src 'self' data: https:; "
-            "font-src 'self' data:; "
+            "font-src 'self' data: https://fonts.gstatic.com; "
             "frame-ancestors *; "
             "connect-src 'self' https://*.replit.dev https://*.repl.co"
         )
@@ -371,24 +426,65 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
         parsed_path = urlparse(self.path)
         
         if parsed_path.path.startswith('/api/'):
+            client_ip = self.client_address[0]
+            if not GLOBAL_RATE_LIMITER.is_allowed(client_ip):
+                self._set_api_headers(429)
+                self.wfile.write(json.dumps({"error": "Too many requests"}).encode())
+                return
+            
+            if parsed_path.path not in ('/api/health',):
+                if not self._is_request_authorized():
+                    self._set_api_headers(401)
+                    self.wfile.write(json.dumps({"error": "Unauthorized"}).encode())
+                    return
             self._handle_api_get(parsed_path)
         else:
             super().do_GET()
     
     def do_POST(self):
         if self.path.startswith('/api/'):
+            client_ip = self.client_address[0]
+            limiter = LOGIN_RATE_LIMITER if self.path == '/api/auth/login' else GLOBAL_RATE_LIMITER
+            if not limiter.is_allowed(client_ip):
+                self._set_api_headers(429)
+                self.wfile.write(json.dumps({"error": "Too many requests"}).encode())
+                return
+            
+            if self.path not in ('/api/auth/login', '/api/auth/register'):
+                if not self._is_request_authorized():
+                    self._set_api_headers(401)
+                    self.wfile.write(json.dumps({"error": "Unauthorized"}).encode())
+                    return
             self._handle_api_post()
         else:
             self.send_error(404, "Not Found")
     
     def do_DELETE(self):
         if self.path.startswith('/api/'):
+            client_ip = self.client_address[0]
+            if not GLOBAL_RATE_LIMITER.is_allowed(client_ip):
+                self._set_api_headers(429)
+                self.wfile.write(json.dumps({"error": "Too many requests"}).encode())
+                return
+            
+            if not self._is_request_authorized():
+                self._set_api_headers(401)
+                self.wfile.write(json.dumps({"error": "Unauthorized"}).encode())
+                return
             self._handle_api_delete()
         else:
             self.send_error(404, "Not Found")
     
     def _handle_api_get(self, parsed_path):
         path = parsed_path.path
+
+        # Controle de privilégios Server-Side (Least Privilege)
+        if path in ('/api/audit', '/api/users', '/api/backup/settings', '/api/backups') or path.startswith('/api/backup/download/'):
+            user_type = self._get_request_user_type()
+            if user_type not in ('admin', 'dono'):
+                self._set_api_headers(403)
+                self.wfile.write(json.dumps({"error": "Forbidden: Admin access required"}).encode())
+                return
 
         if path == '/api/events':
             self.send_response(200)
@@ -462,14 +558,22 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     self._set_api_headers(404)
                     self.wfile.write(json.dumps({"error": "Client not found"}).encode())
             else:
-                self._get_client_file(cpf)
+                self._get_client_file(param)
             return
 
-        # Servir imagens enviadas
+        # Servir imagens enviadas (com sanitização contra Path Traversal)
         if path.startswith('/imagens/'):
-            image_filename = path.split('/')[-1]
-            image_path = os.path.join(IMAGES_DIR, image_filename)
-            if os.path.exists(image_path):
+            image_filename = os.path.basename(parsed_path.path)
+            if not image_filename or '..' in image_filename or '/' in image_filename or '\\' in image_filename:
+                self.send_error(400, "Bad Request")
+                return
+            image_path = os.path.normpath(os.path.join(IMAGES_DIR, image_filename))
+            abs_images_dir = os.path.abspath(IMAGES_DIR)
+            abs_image_path = os.path.abspath(image_path)
+            if not abs_image_path.startswith(abs_images_dir):
+                self.send_error(403, "Forbidden")
+                return
+            if os.path.exists(image_path) and os.path.isfile(image_path):
                 self.send_response(200)
                 self.send_header('Content-Type', 'image/jpeg') # Assumindo JPEG por simplicidade
                 self.send_header('Access-Control-Allow-Origin', '*')
@@ -665,6 +769,20 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
         content_length = int(self.headers.get('Content-Length', 0))
         post_data = self.rfile.read(content_length)
         
+        # Controle de privilégios Server-Side (Least Privilege)
+        admin_routes = (
+            '/api/storage-mode', '/api/migrate', '/api/import/clients', '/api/import/registros',
+            '/api/import/backup', '/api/clear/clients', '/api/clear/registros', '/api/clear/categorias',
+            '/api/backup', '/api/backup/restore', '/api/backup/upload', '/api/users', '/api/backup/settings',
+            '/api/system-config'
+        )
+        if self.path in admin_routes or self.path.startswith('/api/clear/'):
+            user_type = self._get_request_user_type()
+            if user_type not in ('admin', 'dono'):
+                self._set_api_headers(403)
+                self.wfile.write(json.dumps({"error": "Forbidden: Admin access required"}).encode())
+                return
+
         if self.path == '/api/auth/login':
             try:
                 data = json.loads(post_data.decode('utf-8'))
@@ -696,6 +814,39 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
             except json.JSONDecodeError:
                 self._set_api_headers(status=400)
                 self.wfile.write(json.dumps({"error": "Dados inválidos"}).encode())
+            return
+
+        if self.path == '/api/auth/register':
+            try:
+                data = json.loads(post_data.decode('utf-8'))
+                nome = data.get('nome', '').strip()
+                email = data.get('email', '').strip()
+                cpf = data.get('cpf', '').replace('.', '').replace('-', '').strip()
+                telefone = data.get('telefone', '').strip()
+                senha = data.get('senha', '')
+                
+                if not nome or not email or not cpf or not senha:
+                    self._set_api_headers(400)
+                    self.wfile.write(json.dumps({"error": "Campos obrigatórios faltando"}).encode())
+                    return
+                
+                if AUTH_MANAGER:
+                    success = AUTH_MANAGER.register_user_request(cpf, senha, nome, email, telefone)
+                    if success:
+                        self._set_api_headers(201)
+                        self.wfile.write(json.dumps({
+                            "success": True,
+                            "message": "Solicitação de cadastro enviada com sucesso! Aguarde aprovação do administrador."
+                        }).encode())
+                    else:
+                        self._set_api_headers(400)
+                        self.wfile.write(json.dumps({"error": "Usuário com este CPF já cadastrado ou em processo de aprovação"}).encode())
+                else:
+                    self._set_api_headers(503)
+                    self.wfile.write(json.dumps({"error": "Serviço de autenticação indisponível"}).encode())
+            except Exception as e:
+                self._set_api_headers(500)
+                self.wfile.write(json.dumps({"error": str(e)}).encode())
             return
 
         if self.path == '/api/client':
@@ -1503,6 +1654,13 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(json.dumps({"error": "Not found"}).encode())
     
     def _handle_api_delete(self):
+        # Controle de privilégios Server-Side (Least Privilege)
+        user_type = self._get_request_user_type()
+        if user_type not in ('admin', 'dono'):
+            self._set_api_headers(403)
+            self.wfile.write(json.dumps({"error": "Forbidden: Admin access required"}).encode())
+            return
+
         if self.path.startswith('/api/users/'):
             username = self.path.split('/')[-1]
             if AUTH_MANAGER:
@@ -1535,7 +1693,7 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     self._set_api_headers(404)
                     self.wfile.write(json.dumps({"error": "Client not found"}).encode())
             else:
-                self._delete_client_file(cpf)
+                self._delete_client_file(param)
             return
         
         if self.path.startswith('/api/registro/'):
@@ -1601,19 +1759,38 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self._set_api_headers(500)
             self.wfile.write(json.dumps({"error": "Internal server error"}).encode())
     
-    def _get_client_file(self, cpf):
-        """Retorna um cliente específico por CPF"""
-        cpf_clean = cpf.replace('.', '').replace('-', '')
+    def _get_client_file(self, param):
+        """Retorna um cliente específico por CPF ou ID"""
+        cpf_clean = param.replace('.', '').replace('-', '')
         filepath = os.path.join(CLIENTS_DIR, f"{cpf_clean}.json")
         
         if os.path.exists(filepath):
-            with open(filepath, 'r', encoding='utf-8') as f:
-                client = json.load(f)
-            self._set_api_headers()
-            self.wfile.write(json.dumps(client, ensure_ascii=False).encode('utf-8'))
-        else:
-            self._set_api_headers(404)
-            self.wfile.write(json.dumps({"error": "Client not found"}).encode())
+            try:
+                with open(filepath, 'r', encoding='utf-8') as f:
+                    client = json.load(f)
+                self._set_api_headers()
+                self.wfile.write(json.dumps(client, ensure_ascii=False).encode('utf-8'))
+                return
+            except Exception as e:
+                logger.error(f"Erro ao ler arquivo direto do cliente: {e}")
+
+        # Fallback de busca linear por ID (UUID) se o arquivo pelo CPF não existir
+        if os.path.exists(CLIENTS_DIR):
+            for filename in os.listdir(CLIENTS_DIR):
+                if filename.endswith('.json'):
+                    filepath = os.path.join(CLIENTS_DIR, filename)
+                    try:
+                        with open(filepath, 'r', encoding='utf-8') as f:
+                            client = json.load(f)
+                        if client.get('id') == param or client.get('cpf') == param:
+                            self._set_api_headers()
+                            self.wfile.write(json.dumps(client, ensure_ascii=False).encode('utf-8'))
+                            return
+                    except Exception as e:
+                        logger.error(f"Erro ao ler {filename} em busca de ID: {e}")
+        
+        self._set_api_headers(404)
+        self.wfile.write(json.dumps({"error": "Client not found"}).encode())
     
     def _save_client_file(self, client):
         """Salva cliente em arquivo JSON"""
@@ -1626,18 +1803,38 @@ class CombinedHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self._set_api_headers()
         self.wfile.write(json.dumps({"success": True, "cpf": cpf_clean}).encode())
     
-    def _delete_client_file(self, cpf):
-        """Deleta um cliente por arquivo"""
-        cpf_clean = cpf.replace('.', '').replace('-', '')
+    def _delete_client_file(self, param):
+        """Deleta um cliente por arquivo (CPF ou ID)"""
+        cpf_clean = param.replace('.', '').replace('-', '')
         filepath = os.path.join(CLIENTS_DIR, f"{cpf_clean}.json")
         
         if os.path.exists(filepath):
-            os.remove(filepath)
-            self._set_api_headers()
-            self.wfile.write(json.dumps({"success": True}).encode())
-        else:
-            self._set_api_headers(404)
-            self.wfile.write(json.dumps({"error": "Client not found"}).encode())
+            try:
+                os.remove(filepath)
+                self._set_api_headers()
+                self.wfile.write(json.dumps({"success": True}).encode())
+                return
+            except Exception as e:
+                logger.error(f"Erro ao remover arquivo direto do cliente: {e}")
+        
+        # Fallback de busca linear por ID (UUID)
+        if os.path.exists(CLIENTS_DIR):
+            for filename in os.listdir(CLIENTS_DIR):
+                if filename.endswith('.json'):
+                    filepath = os.path.join(CLIENTS_DIR, filename)
+                    try:
+                        with open(filepath, 'r', encoding='utf-8') as f:
+                            client = json.load(f)
+                        if client.get('id') == param or client.get('cpf') == param:
+                            os.remove(filepath)
+                            self._set_api_headers()
+                            self.wfile.write(json.dumps({"success": True}).encode())
+                            return
+                    except Exception as e:
+                        logger.error(f"Erro ao deletar {filename} por ID: {e}")
+        
+        self._set_api_headers(404)
+        self.wfile.write(json.dumps({"error": "Client not found"}).encode())
     
     def _get_all_registros_files(self):
         """Retorna todos os registros de arquivos"""
@@ -1715,13 +1912,13 @@ def check_automatic_backup():
             auth_users = AUTH_MANAGER.get_all_users_for_backup() if AUTH_MANAGER else None
             result = DB_MANAGER.check_automatic_backup(auth_users=auth_users)
             if result and result.get('success'):
-                logger.info(f"✅ Backup automático realizado: {result.get('filename')}")
+                logger.info(f"Backup automatico realizado: {result.get('filename')}")
         except Exception as e:
             logger.error(f"Erro ao verificar backup automático: {e}")
 
 def run_scheduler():
     """Executa verificações periódicas em segundo plano"""
-    logger.info("⏰ Agendador de tarefas iniciado (Verificação a cada 10 min)")
+    logger.info("Agendador de tarefas iniciado (Verificacao a cada 10 min)")
     while True:
         time.sleep(600)  # 10 minutos
         try:
@@ -1748,17 +1945,22 @@ class ThreadingHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 
 if __name__ == "__main__":
+    # Por segurança, o servidor vincula-se apenas ao localhost por padrão.
+    # Para expor em rede local ou produção, defina HOST=0.0.0.0 no ambiente.
+    HOST = os.environ.get("HOST", "127.0.0.1")
     try:
-        with ThreadingHTTPServer(("0.0.0.0", PORT), CombinedHTTPHandler) as httpd:
-            logger.info(f"🚀 Servidor BICICLETÁRIO (v2.0 Config) rodando em http://0.0.0.0:{PORT}/")
-            logger.info(f"API integrada em http://0.0.0.0:{PORT}/api/")
+        with ThreadingHTTPServer((HOST, PORT), CombinedHTTPHandler) as httpd:
+            logger.info(f"Servidor BICICLETARIO (v2.0 Config) rodando em http://{HOST}:{PORT}/")
+            logger.info(f"API integrada em http://{HOST}:{PORT}/api/")
             logger.info(f"Diretório servido: {os.path.abspath(DIRECTORY)}")
             logger.info(f"Dados serão salvos em: {os.path.abspath('dados')}/")
+            if HOST == "0.0.0.0":
+                logger.warning("⚠️  Servidor exposto em rede (HOST=0.0.0.0). Certifique-se de que o firewall está configurado.")
             if DB_AVAILABLE:
-                logger.info("✅ Usando banco de dados SQLite para armazenamento")
+                logger.info("Usando banco de dados SQLite para armazenamento")
                 # Verificar backup automático ao iniciar
                 check_automatic_backup()
-                
+
                 # Iniciar agendador de tarefas em segundo plano
                 scheduler_thread = threading.Thread(target=run_scheduler, daemon=True)
                 scheduler_thread.start()

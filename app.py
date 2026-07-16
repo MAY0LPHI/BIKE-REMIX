@@ -5,6 +5,8 @@ Wrapper do servidor HTTP existente para compatibilidade com Gunicorn/WSGI
 """
 import os
 import sys
+import time
+import threading
 from pathlib import Path
 
 # Carrega variáveis de ambiente
@@ -61,13 +63,104 @@ else:
         logger.warning(f"⚠️ Sistema de jobs não disponível: {e}")
         JOB_MANAGER = None
         IMPORT_WORKER = None
+
+    AUTH_MANAGER = None
+    try:
+        from auth_manager import get_auth_manager
+        AUTH_MANAGER = get_auth_manager()
+        logger.info("✅ AuthManager carregado")
+    except Exception as e:
+        logger.warning(f"⚠️ AuthManager não disponível: {e}")
+
+    class _RateLimiter:
+        """Rate limiter simples em memória"""
+        def __init__(self, limit, window):
+            self.limit = limit
+            self.window = window
+            self.requests = {}
+            self.lock = threading.Lock()
+        def is_allowed(self, ip):
+            now = time.time()
+            with self.lock:
+                bucket = self.requests.setdefault(ip, [])
+                self.requests[ip] = [t for t in bucket if now - t < self.window]
+                if len(self.requests[ip]) >= self.limit:
+                    return False
+                self.requests[ip].append(now)
+                return True
+
+    _login_limiter  = _RateLimiter(limit=10, window=60)
+    _global_limiter = _RateLimiter(limit=120, window=60)
     
     # Cria aplicação Flask
     app = Flask(__name__, static_folder='.')
-    CORS(app)
-    
+    CORS(app, resources={r"/api/*": {"origins": "*", "allow_headers": ["Content-Type", "Authorization"]}})
+
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
     app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max upload
+
+    # ==================== SEGURANÇA: BEFORE / AFTER REQUEST ====================
+
+    PUBLIC_ROUTES = {'/api/health', '/api/auth/login', '/api/auth/register'}
+    ADMIN_ROUTES  = {
+        '/api/audit', '/api/users', '/api/backup/settings', '/api/backups',
+        '/api/storage-mode', '/api/migrate', '/api/import/clients',
+        '/api/import/registros', '/api/import/backup',
+        '/api/clear/clients', '/api/clear/registros', '/api/clear/categorias',
+        '/api/backup', '/api/backup/restore', '/api/backup/upload', '/api/system-config'
+    }
+
+    def _get_token():
+        ah = request.headers.get('Authorization', '')
+        return ah.split(' ')[1] if ah.startswith('Bearer ') else None
+
+    @app.before_request
+    def enforce_security():
+        """Rate limiting + autenticação Bearer + controle de privilégios"""
+        if not request.path.startswith('/api/'):
+            return  # arquivos estáticos passam livremente
+
+        client_ip = request.remote_addr
+        limiter = _login_limiter if request.path == '/api/auth/login' else _global_limiter
+        if not limiter.is_allowed(client_ip):
+            return jsonify({"error": "Too many requests"}), 429
+
+        if request.path in PUBLIC_ROUTES or request.method == 'OPTIONS':
+            return  # rotas públicas e preflight passam
+
+        token = _get_token()
+        if not token or not AUTH_MANAGER:
+            return jsonify({"error": "Unauthorized"}), 401
+
+        username = AUTH_MANAGER.validate_token(token)
+        if not username:
+            return jsonify({"error": "Unauthorized"}), 401
+
+        # Verificar privilégios para rotas administrativas
+        if request.path in ADMIN_ROUTES or request.path.startswith(('/api/clear/', '/api/backup/download/')):
+            users = AUTH_MANAGER._load_users()
+            user_type = users.get(username, {}).get('tipo')
+            if user_type not in ('admin', 'dono'):
+                return jsonify({"error": "Forbidden: Admin access required"}), 403
+
+    @app.after_request
+    def add_security_headers(response):
+        """Injeta headers de segurança em todas as respostas"""
+        response.headers['X-Content-Type-Options']        = 'nosniff'
+        response.headers['X-Frame-Options']               = 'DENY'
+        response.headers['X-XSS-Protection']              = '1; mode=block'
+        response.headers['Referrer-Policy']               = 'strict-origin-when-cross-origin'
+        response.headers['Strict-Transport-Security']     = 'max-age=31536000; includeSubDomains'
+        response.headers['Content-Security-Policy'] = (
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "img-src 'self' data: https:; "
+            "font-src 'self' data: https://fonts.gstatic.com; "
+            "frame-ancestors 'none'; "
+            "connect-src 'self'"
+        )
+        return response
     
     # ==================== ROTAS ESTÁTICAS ====================
     

@@ -68,8 +68,8 @@ export const Modals = {
 
         const modalHtml = `
             <div id="dynamic-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 transition-opacity duration-300" style="z-index:9000;">
-                <div class="modal-content bg-white dark:bg-slate-800 rounded-xl shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
-                    <div class="sticky top-0 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex items-center justify-between rounded-t-xl">
+                <div class="modal-content theme-glass-panel rounded-xl shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+                    <div class="sticky top-0 theme-glass-panel border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex items-center justify-between rounded-t-xl">
                         <h2 class="text-xl font-semibold text-slate-800 dark:text-slate-200 flex items-center">${iconHtml}${title}</h2>
                         <button onclick="Modals.close()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                             <i data-lucide="x" class="w-6 h-6"></i>
@@ -370,7 +370,7 @@ export const Modals = {
 
             const inputHtml = `
                 <p class="text-slate-600 dark:text-slate-400 mb-4">${message}</p>
-                <input type="text" id="modal-input-field" class="w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Digite aqui..." />
+                <input type="text" id="modal-input-field" class="w-full px-4 py-3 theme-glass-panel  border border-slate-300 dark:border-slate-600 rounded-lg text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Digite aqui..." />
             `;
             messageEl.innerHTML = inputHtml;
 
@@ -465,7 +465,7 @@ export const Modals = {
                         <button id="zoom-in-btn" class="text-white/80 hover:text-white hover:scale-110 transition-all p-1" title="Aumentar Zoom">
                             <i data-lucide="plus" class="w-6 h-6"></i>
                         </button>
-                        <div class="w-px h-6 bg-white/20 mx-1"></div>
+                        <div class="w-px h-6 theme-glass-panel/20 mx-1"></div>
                         <button id="reset-zoom-btn" class="text-white/80 hover:text-white hover:scale-110 transition-all p-1" title="Resetar">
                             <i data-lucide="maximize" class="w-5 h-5"></i>
                         </button>

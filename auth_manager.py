@@ -303,6 +303,26 @@ class OfflineAuthManager:
         self._save_users(users)
         logger.info(f"✅ Novo usuário criado: {username}")
         return True
+
+    def register_user_request(self, username: str, password: str, nome: str, email: str, telefone: str) -> bool:
+        """Registra uma solicitação de usuário inativo para posterior aprovação do administrador"""
+        users = self._load_users()
+        if username in users:
+            logger.warning(f"Tentativa de solicitar cadastro para usuário existente: {username}")
+            return False
+        users[username] = {
+            'username': username,
+            'password': self._hash_password(password),
+            'nome': nome,
+            'email': email,
+            'telefone': telefone,
+            'tipo': 'funcionario',
+            'ativo': False, # Inativo até aprovação do admin
+            'criado_em': datetime.now().isoformat()
+        }
+        self._save_users(users)
+        logger.info(f"✅ Nova solicitação de cadastro criada: {username}")
+        return True
     
     def change_password(self, username: str, old_password: str, new_password: str) -> bool:
         """Altera a senha de um usuário"""

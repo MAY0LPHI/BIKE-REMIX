@@ -79,8 +79,12 @@ export class DadosManager {
             deleteCategoriasCount: document.getElementById('delete-categorias-count'),
             deleteDataBtn: document.getElementById('delete-data-btn'),
             deleteStatus: document.getElementById('delete-status'),
-            btnMarcarSemTelefone: document.getElementById('btn-marcar-sem-telefone'),
-            manutencaoTelefoneStatus: document.getElementById('manutencao-telefone-status'),
+            btnMarcarDadosAusentes: document.getElementById('btn-marcar-dados-ausentes'),
+            manutencaoDadosStatus: document.getElementById('manutencao-dados-status'),
+            checkSemTelefone: document.getElementById('check-sem-telefone'),
+            checkSemBike: document.getElementById('check-sem-bike'),
+            checkSemCpf: document.getElementById('check-sem-cpf'),
+            checkTodasOpcoes: document.getElementById('check-todas-opcoes'),
         };
         this.init();
     }
@@ -142,9 +146,30 @@ export class DadosManager {
         if (this.elements.deleteDataBtn) {
             this.elements.deleteDataBtn.addEventListener('click', () => this.handleDeleteData());
         }
-        if (this.elements.btnMarcarSemTelefone) {
-            this.elements.btnMarcarSemTelefone.addEventListener('click', () => this.handleMarcarSemTelefone());
+        if (this.elements.btnMarcarDadosAusentes) {
+            this.elements.btnMarcarDadosAusentes.addEventListener('click', () => this.handleMarcarDadosAusentes());
         }
+        
+        if (this.elements.checkTodasOpcoes) {
+            this.elements.checkTodasOpcoes.addEventListener('change', (e) => {
+                const isChecked = e.target.checked;
+                if (this.elements.checkSemTelefone) this.elements.checkSemTelefone.checked = isChecked;
+                if (this.elements.checkSemBike) this.elements.checkSemBike.checked = isChecked;
+                if (this.elements.checkSemCpf) this.elements.checkSemCpf.checked = isChecked;
+            });
+        }
+        
+        const individualChecks = [this.elements.checkSemTelefone, this.elements.checkSemBike, this.elements.checkSemCpf];
+        individualChecks.forEach(check => {
+            if (check) {
+                check.addEventListener('change', () => {
+                    if (this.elements.checkTodasOpcoes) {
+                        const allChecked = individualChecks.every(c => c && c.checked);
+                        this.elements.checkTodasOpcoes.checked = allChecked;
+                    }
+                });
+            }
+        });
 
         this.updateDeleteCounts();
     }
@@ -414,8 +439,8 @@ export class DadosManager {
                 type === 'warning' ? 'text-yellow-600 dark:text-yellow-400' :
                     'text-blue-600 dark:text-blue-400';
 
-        const progressColorClass = type === 'success' ? 'bg-green-500' :
-            type === 'error' ? 'bg-red-500' : 'bg-orange-500';
+        const progressColorClass = type === 'success' ? 'btn-premium-green' :
+            type === 'error' ? 'btn-premium-red' : 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20';
 
         if (progress !== null && progress >= 0 && progress <= 100) {
             const countDisplay = (current !== null && total !== null)
@@ -431,7 +456,7 @@ export class DadosManager {
                         <p class="${colorClass} font-medium">${message}</p>
                         <p class="text-sm font-medium">${progressDisplay}</p>
                     </div>
-                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+                    <div class="w-full bg-white/5  rounded-full h-3 overflow-hidden">
                         <div class="${progressColorClass} h-3 rounded-full transition-all duration-300 ease-out" style="width: ${progress}%"></div>
                     </div>
                 </div>
@@ -1611,8 +1636,8 @@ export class DadosManager {
             type === 'error' ? 'text-red-600 dark:text-red-400' :
                 'text-blue-600 dark:text-blue-400';
 
-        const progressColorClass = type === 'success' ? 'bg-green-500' :
-            type === 'error' ? 'bg-red-500' : 'bg-orange-500';
+        const progressColorClass = type === 'success' ? 'btn-premium-green' :
+            type === 'error' ? 'btn-premium-red' : 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20';
 
         if (progress !== null && progress >= 0 && progress <= 100) {
             const countDisplay = (current !== null && total !== null)
@@ -1628,7 +1653,7 @@ export class DadosManager {
                         <p class="${colorClass} font-medium">${message}</p>
                         <p class="text-sm font-medium">${progressDisplay}</p>
                     </div>
-                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+                    <div class="w-full bg-white/5  rounded-full h-3 overflow-hidden">
                         <div class="${progressColorClass} h-3 rounded-full transition-all duration-300 ease-out" style="width: ${progress}%"></div>
                     </div>
                 </div>
@@ -1674,35 +1699,56 @@ export class DadosManager {
         }
     }
 
-    async handleMarcarSemTelefone() {
-        const statusEl = this.elements.manutencaoTelefoneStatus;
+    async handleMarcarDadosAusentes() {
+        const statusEl = this.elements.manutencaoDadosStatus;
         if (!statusEl) return;
 
-        const clientes = this.app.data.clients || [];
-        const semTelefone = clientes.filter(c => !c.telefone || !c.telefone.replace(/\D/g, ''));
+        const checkTodas = this.elements.checkTodasOpcoes?.checked;
+        const checkTelefone = checkTodas || this.elements.checkSemTelefone?.checked;
+        const checkBike = checkTodas || this.elements.checkSemBike?.checked;
+        const checkCpf = checkTodas || this.elements.checkSemCpf?.checked;
 
-        if (semTelefone.length === 0) {
-            statusEl.innerHTML = '<p class="text-green-600 dark:text-green-400">Todos os clientes já possuem número de telefone cadastrado.</p>';
-            statusEl.classList.remove('hidden');
-            setTimeout(() => statusEl.classList.add('hidden'), 5000);
+        if (!checkTelefone && !checkBike && !checkCpf) {
+            Modals.alert('Selecione pelo menos uma opção de dados ausentes.', 'Atenção');
             return;
         }
 
-        const COMENTARIO = 'Atualizar número de telefone — sem registro na planilha principal';
+        const clientes = this.app.data.clients || [];
+        const clientesFiltrados = clientes.filter(c => {
+            let matches = false;
+            if (checkTelefone && (!c.telefone || !c.telefone.replace(/\D/g, ''))) matches = true;
+            if (checkBike && (!c.bicicletas || c.bicicletas.length === 0)) matches = true;
+            if (checkCpf && (!c.cpf || !c.cpf.replace(/\D/g, ''))) matches = true;
+            return matches;
+        });
+
+        if (clientesFiltrados.length === 0) {
+            Modals.alert('Nenhum cliente atende aos critérios selecionados. Todos os dados solicitados parecem estar preenchidos!', 'Sucesso');
+            return;
+        }
+
         const currentSession = Auth.getCurrentSession();
         const usuario = currentSession?.username || 'Sistema';
         const dataAgora = new Date().toISOString();
 
         let marcados = 0;
-        for (const client of semTelefone) {
+        for (const client of clientesFiltrados) {
+            let comentarioTexto = 'Atualizar cadastro: ';
+            let ausentes = [];
+            if (checkTelefone && (!client.telefone || !client.telefone.replace(/\D/g, ''))) ausentes.push('Sem Telefone');
+            if (checkBike && (!client.bicicletas || client.bicicletas.length === 0)) ausentes.push('Sem Bike');
+            if (checkCpf && (!client.cpf || !client.cpf.replace(/\D/g, ''))) ausentes.push('Sem CPF');
+            
+            comentarioTexto += ausentes.join(', ');
+
             if (!client.comentarios) client.comentarios = [];
-            const jatem = client.comentarios.some(c => c.texto === COMENTARIO);
+            const jatem = client.comentarios.some(c => c.texto === comentarioTexto);
             if (!jatem) {
                 client.comentarios.push({
                     id: Utils.generateUUID(),
                     usuario,
                     data: dataAgora,
-                    texto: COMENTARIO
+                    texto: comentarioTexto
                 });
                 await Storage.saveClient(client);
                 marcados++;
@@ -1710,18 +1756,16 @@ export class DadosManager {
         }
 
         logAction('manutencao', 'clientes', null, {
-            acao: 'marcar_sem_telefone',
-            total: semTelefone.length,
+            acao: 'marcar_dados_ausentes',
+            filtros: { telefone: checkTelefone, bike: checkBike, cpf: checkCpf },
+            totalEncontrados: clientesFiltrados.length,
             marcados
         });
 
         const msg = marcados > 0
-            ? `${marcados} cliente(s) marcado(s) com comentário de atualização de telefone.`
-            : `Todos os ${semTelefone.length} cliente(s) sem telefone já tinham o comentário.`;
+            ? `${marcados} cliente(s) marcado(s) solicitando atualização.\n\nTotal filtrado que atende à condição: ${clientesFiltrados.length} cliente(s).`
+            : `Nenhum novo cliente foi marcado.\n\nTodos os ${clientesFiltrados.length} cliente(s) com os dados ausentes já tinham recebido esse comentário anteriormente.`;
 
-        statusEl.innerHTML = `<p class="text-amber-600 dark:text-amber-400 font-medium">${msg}</p>
-            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">Total sem telefone: ${semTelefone.length} cliente(s)</p>`;
-        statusEl.classList.remove('hidden');
-        setTimeout(() => statusEl.classList.add('hidden'), 8000);
+        Modals.alert(msg, 'Manutenção de Dados Concluída');
     }
 }

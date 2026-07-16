@@ -263,16 +263,16 @@ export class JobMonitor {
         };
 
         const progressColors = {
-            'pending': 'bg-yellow-500',
-            'running': 'bg-orange-500',
-            'completed': 'bg-green-500',
-            'failed': 'bg-red-500'
+            'pending': 'btn-premium-amber',
+            'running': 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20',
+            'completed': 'btn-premium-green',
+            'failed': 'btn-premium-red'
         };
 
         const icon = typeIcons[job.type] || 'loader';
         const label = typeLabels[job.type] || 'Processando';
         const statusColor = statusColors[job.status] || 'text-slate-400';
-        const progressColor = progressColors[job.status] || 'bg-blue-500';
+        const progressColor = progressColors[job.status] || 'btn-premium';
 
         card.innerHTML = `
             <div class="flex items-center justify-between mb-2">

@@ -318,7 +318,7 @@ export class ConfiguracaoManager {
             const iconName = this.getIconForEmoji(emoji);
             const escapedNome = this.escapeHtmlAttr(nome);
             return `
-            <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30">
+            <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 theme-glass-panel/30">
                 <div class="flex items-center gap-2">
                     <i data-lucide="${iconName}" class="w-5 h-5 text-slate-700 dark:text-slate-300"></i>
                     <span class="text-sm font-medium text-slate-800 dark:text-slate-200">${nome}</span>
@@ -409,7 +409,7 @@ export class ConfiguracaoManager {
                     const percentual = totalClientes > 0 ? ((count / totalClientes) * 100).toFixed(1) : '0.0';
                     const escapedNome = this.escapeHtmlAttr(nome);
                     return `
-                        <div class="categoria-stats-row flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors" data-categoria="${escapedNome}">
+                        <div class="categoria-stats-row flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:theme-glass-panel transition-colors" data-categoria="${escapedNome}">
                             <div class="flex items-center gap-2">
                                 <i data-lucide="${iconName}" class="w-4 h-4 text-slate-700 dark:text-slate-300"></i>
                                 <span class="text-sm font-medium text-slate-700 dark:text-slate-300">${nome}</span>
@@ -425,7 +425,7 @@ export class ConfiguracaoManager {
 
             const semCategoriaPercentual = totalClientes > 0 ? ((semCategoria / totalClientes) * 100).toFixed(1) : '0.0';
             semCategoriaHTML = `
-                <div class="categoria-stats-row flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors pt-2 mt-2 border-t border-slate-300 dark:border-slate-600" data-categoria="">
+                <div class="categoria-stats-row flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:theme-glass-panel transition-colors pt-2 mt-2 border-t border-slate-300 dark:border-slate-600" data-categoria="">
                     <div class="flex items-center gap-2">
                         <i data-lucide="settings" class="w-4 h-4 text-slate-700 dark:text-slate-300"></i>
                         <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Sem categoria</span>
@@ -438,7 +438,7 @@ export class ConfiguracaoManager {
             `;
         } else {
             semCategoriaHTML = `
-                <div class="categoria-stats-row flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors" data-categoria="">
+                <div class="categoria-stats-row flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:theme-glass-panel transition-colors" data-categoria="">
                     <div class="flex items-center gap-2">
                         <i data-lucide="settings" class="w-4 h-4 text-slate-700 dark:text-slate-300"></i>
                         <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Sem categoria</span>
@@ -500,12 +500,12 @@ export class ConfiguracaoManager {
             listaHTML = `
                 <div class="space-y-2 max-h-[400px] overflow-y-auto">
                     ${clientesFiltrados.map(cliente => `
-                        <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30">
+                        <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 theme-glass-panel/30">
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">${cliente.nome}</p>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">${Utils.formatCPF(cliente.cpf)} • ${Utils.formatTelefone(cliente.telefone)}</p>
                             </div>
-                            <button class="edit-client-categoria-btn p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors" data-client-id="${cliente.id}" title="Editar cliente">
+                            <button class="edit-client-categoria-btn p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-lg transition-colors" data-client-id="${cliente.id}" title="Editar cliente">
                                 <i data-lucide="pencil" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -517,7 +517,7 @@ export class ConfiguracaoManager {
         const content = `
             <div class="space-y-4">
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center justify-center w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+                    <div class="flex items-center justify-center w-10 h-10 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-full">
                         <i data-lucide="${iconName}" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
                     </div>
                     <div>
@@ -527,7 +527,7 @@ export class ConfiguracaoManager {
                 </div>
                 ${listaHTML}
                 <div class="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-700">
-                    <button type="button" id="close-clients-categoria-btn" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-lg transition-colors">Fechar</button>
+                    <button type="button" id="close-clients-categoria-btn" class="px-4 py-2 bg-white/5    text-slate-700 dark:text-slate-300 rounded-lg transition-colors">Fechar</button>
                 </div>
             </div>
         `;
@@ -622,14 +622,14 @@ export class ConfiguracaoManager {
             <div class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nome da Categoria</label>
-                    <input type="text" id="edit-cat-nome" value="${categoria}" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" maxlength="30">
+                    <input type="text" id="edit-cat-nome" value="${categoria}" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg theme-glass-panel  text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" maxlength="30">
                 </div>
                 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Selecione um Ícone</label>
                     <div class="grid grid-cols-5 gap-2">
                         ${iconOptions.map(option => `
-                            <button type="button" class="icon-option p-3 rounded-lg border-2 transition-all ${option.emoji === emojiAtual ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30'} hover:border-blue-500 flex items-center justify-center" data-emoji="${option.emoji}" data-icon="${option.icon}">
+                            <button type="button" class="icon-option p-3 rounded-lg border-2 transition-all ${option.emoji === emojiAtual ? 'border-blue-500 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20' : 'border-slate-200 dark:border-slate-700 theme-glass-panel/30'} hover:border-blue-500 flex items-center justify-center" data-emoji="${option.emoji}" data-icon="${option.icon}">
                                 <i data-lucide="${option.icon}" class="w-6 h-6 text-slate-700 dark:text-slate-300"></i>
                             </button>
                         `).join('')}
@@ -637,8 +637,8 @@ export class ConfiguracaoManager {
                 </div>
                 
                 <div class="flex gap-2 justify-end pt-4">
-                    <button type="button" id="cancel-edit-cat" class="px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">Cancelar</button>
-                    <button type="button" id="save-edit-cat" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">Salvar</button>
+                    <button type="button" id="cancel-edit-cat" class="px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-700 dark:text-slate-300 hover:theme-glass-panel  transition-colors">Cancelar</button>
+                    <button type="button" id="save-edit-cat" class="px-4 py-2 btn-premium text-white rounded-lg transition-colors">Salvar</button>
                 </div>
             </div>
         `;
@@ -653,8 +653,8 @@ export class ConfiguracaoManager {
 
         document.querySelectorAll('.icon-option').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.icon-option').forEach(b => b.classList.remove('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/30'));
-                btn.classList.add('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/30');
+                document.querySelectorAll('.icon-option').forEach(b => b.classList.remove('border-blue-500', 'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20', '/30'));
+                btn.classList.add('border-blue-500', 'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20', '/30');
                 emojiSelecionado = btn.dataset.emoji;
             });
         });
@@ -744,10 +744,10 @@ export class ConfiguracaoManager {
         document.querySelectorAll('input[name="theme"]').forEach(radio => {
             const label = radio.closest('label');
             if (radio.value === selectedTheme) {
-                label.classList.add('bg-blue-50', 'dark:bg-blue-900/30', 'border-blue-500', 'dark:border-blue-400');
+                label.classList.add('bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20', '/30', 'border-blue-500', 'dark:border-blue-400');
                 label.classList.remove('border-slate-200', 'dark:border-slate-600');
             } else {
-                label.classList.remove('bg-blue-50', 'dark:bg-blue-900/30', 'border-blue-500', 'dark:border-blue-400');
+                label.classList.remove('bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20', '/30', 'border-blue-500', 'dark:border-blue-400');
                 label.classList.add('border-slate-200', 'dark:border-slate-600');
             }
         });
@@ -828,7 +828,7 @@ export class ConfiguracaoManager {
                     <p class="text-sm font-medium text-slate-100 mb-4">Temas Pré-prontos</p>
                     <div class="space-y-2">
                         ${themes.map(t => `
-                            <button type="button" class="preset-theme-btn w-full flex items-center gap-4 p-3 rounded-lg border border-slate-600 hover:border-slate-500 hover:bg-slate-700/50 dark:hover:bg-slate-700/50 transition-all text-left" data-primary="${t.primary}" data-secondary="${t.secondary}" data-accent="${t.accent}">
+                            <button type="button" class="preset-theme-btn w-full flex items-center gap-4 p-3 rounded-lg border border-slate-600 hover:border-slate-500 transition-all text-left" data-primary="${t.primary}" data-secondary="${t.secondary}" data-accent="${t.accent}">
                                 <div class="flex gap-2">
                                     <div class="w-6 h-6 rounded" style="background-color: ${t.primary}"></div>
                                     <div class="w-6 h-6 rounded" style="background-color: ${t.secondary}"></div>
@@ -868,8 +868,8 @@ export class ConfiguracaoManager {
                 </div>
 
                 <div class="flex gap-3 pt-4">
-                    <button type="button" id="cancel-theme-btn" class="flex-1 py-2.5 px-4 bg-slate-700 hover:bg-slate-600 text-slate-100 rounded font-medium transition-all">Cancelar</button>
-                    <button type="button" id="save-theme-btn" class="flex-1 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded font-medium shadow-lg shadow-blue-500/20 transition-all">Salvar Tema</button>
+                    <button type="button" id="cancel-theme-btn" class="flex-1 py-2.5 px-4 bg-slate-700  text-slate-100 rounded font-medium transition-all">Cancelar</button>
+                    <button type="button" id="save-theme-btn" class="flex-1 py-2.5 px-4 btn-premium text-white rounded font-medium shadow-lg shadow-blue-500/20 transition-all">Salvar Tema</button>
                 </div>
             </div>
         `;
@@ -957,18 +957,18 @@ export class ConfiguracaoManager {
         const resultCountMsg = `<p class="text-xs text-blue-600 dark:text-blue-400 font-medium mb-3">${results.length} cliente(s) encontrado(s)</p>`;
 
         resultsContainer.innerHTML = resultCountMsg + results.map(client => `
-            <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+            <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:theme-glass-panel transition-colors">
                 <div class="cursor-pointer" data-client-id="${client.id}">
                     <p class="font-semibold text-slate-800 dark:text-slate-100">${client.nome}</p>
                     <p class="text-sm text-slate-500 dark:text-slate-400">${Utils.formatCPF(client.cpf)}</p>
                     <p class="text-sm text-slate-500 dark:text-slate-400">${Utils.formatTelefone(client.telefone)}</p>
                 </div>
                 <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-600 flex gap-2">
-                    <button class="export-client-pdf-btn flex-1 px-3 py-1.5 text-xs bg-red-600 text-white rounded hover:bg-red-700 transition-colors flex items-center justify-center gap-1" data-client-id="${client.id}">
+                    <button class="export-client-pdf-btn flex-1 px-3 py-1.5 text-xs btn-premium-red text-white rounded  transition-colors flex items-center justify-center gap-1" data-client-id="${client.id}">
                         <i data-lucide="file-text" class="w-3 h-3"></i>
                         Exportar PDF
                     </button>
-                    <button class="export-client-excel-btn flex-1 px-3 py-1.5 text-xs bg-green-600 text-white rounded hover:bg-green-700 transition-colors flex items-center justify-center gap-1" data-client-id="${client.id}">
+                    <button class="export-client-excel-btn flex-1 px-3 py-1.5 text-xs btn-premium-green text-white rounded  transition-colors flex items-center justify-center gap-1" data-client-id="${client.id}">
                         <i data-lucide="file-spreadsheet" class="w-3 h-3"></i>
                         Exportar Excel
                     </button>
@@ -1019,8 +1019,8 @@ export class ConfiguracaoManager {
                 type === 'warning' ? 'text-yellow-600 dark:text-yellow-400' :
                     'text-blue-600 dark:text-blue-400';
 
-        const progressColorClass = type === 'success' ? 'bg-green-500' :
-            type === 'error' ? 'bg-red-500' : 'bg-orange-500';
+        const progressColorClass = type === 'success' ? 'btn-premium-green' :
+            type === 'error' ? 'btn-premium-red' : 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20';
 
         if (progress !== null && progress >= 0 && progress <= 100) {
             const countDisplay = (current !== null && total !== null)
@@ -1036,7 +1036,7 @@ export class ConfiguracaoManager {
                         <p class="${colorClass} font-medium">${message}</p>
                         <p class="text-sm font-medium">${progressDisplay}</p>
                     </div>
-                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+                    <div class="w-full bg-white/5  rounded-full h-3 overflow-hidden">
                         <div class="${progressColorClass} h-3 rounded-full transition-all duration-300 ease-out" style="width: ${progress}%"></div>
                     </div>
                 </div>
@@ -1310,9 +1310,6 @@ export class ConfiguracaoManager {
                 const marcaRaw = get('marca');
                 const corRaw = get('cor');
                 const aroFromCol = get('aro');
-
-                const bikesJsonRaw = get('bikes_json');
-                const comentariosRaw = get('comentarios');
 
                 const bikesJsonRaw = get('bikes_json');
                 const comentariosRaw = get('comentarios');
@@ -1748,7 +1745,7 @@ export class ConfiguracaoManager {
 
             return `
                 <div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
-                    <div class="folder-header flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" data-year="${year}">
+                    <div class="folder-header flex items-center justify-between p-3 theme-glass-panel cursor-pointer hover:theme-glass-panel  transition-colors" data-year="${year}">
                         <div class="flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-600 dark:text-yellow-400 transition-transform ${isExpanded ? 'rotate-90' : ''}">
                                 <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
@@ -1757,10 +1754,10 @@ export class ConfiguracaoManager {
                             <span class="text-xs text-slate-500 dark:text-slate-400">(${yearData.totalMeses} ${yearData.totalMeses === 1 ? 'mês' : 'meses'})</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs px-2 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full font-medium">
+                            <span class="text-xs px-2 py-1 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-700 dark:text-blue-300 rounded-full font-medium">
                                 ${Object.values(yearData.meses).reduce((sum, m) => sum + m.totalRegistros, 0)} registros
                             </span>
-                            <button class="report-btn p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-800/50 transition-colors" data-type="year" data-year="${year}" title="Gerar Relatório do Ano">
+                            <button class="report-btn p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400  transition-colors" data-type="year" data-year="${year}" title="Gerar Relatório do Ano">
                                 <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -1785,7 +1782,7 @@ export class ConfiguracaoManager {
 
             return `
                 <div class="border border-slate-200 dark:border-slate-600 rounded-lg overflow-hidden">
-                    <div class="month-header flex items-center justify-between p-2 bg-white dark:bg-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors" data-year="${year}" data-month="${month}">
+                    <div class="month-header flex items-center justify-between p-2 theme-glass-panel cursor-pointer hover:theme-glass-panel transition-colors" data-year="${year}" data-month="${month}">
                         <div class="flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600 dark:text-blue-400 transition-transform ${isExpanded ? 'rotate-90' : ''}">
                                 <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
@@ -1794,10 +1791,10 @@ export class ConfiguracaoManager {
                             <span class="text-xs text-slate-500 dark:text-slate-400">(${monthInfo.totalDias} ${monthInfo.totalDias === 1 ? 'dia' : 'dias'})</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs px-2 py-0.5 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 rounded-full">
+                            <span class="text-xs px-2 py-0.5 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-700 dark:text-green-300 rounded-full">
                                 ${monthInfo.totalRegistros}
                             </span>
-                            <button class="report-btn p-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-800/50 transition-colors" data-type="month" data-year="${year}" data-month="${month}" title="Gerar Relatório do Mês">
+                            <button class="report-btn p-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400  transition-colors" data-type="month" data-year="${year}" data-month="${month}" title="Gerar Relatório do Mês">
                                 <i data-lucide="file-bar-chart" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
@@ -1854,12 +1851,12 @@ export class ConfiguracaoManager {
                 .sort((a, b) => b[1] - a[1])
                 .map(([nome, count]) => {
                     const emoji = categorias[nome];
-                    return `<span class="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded flex items-center gap-1" title="Registros ${nome}">${emoji} ${count}</span>`;
+                    return `<span class="text-xs px-2 py-0.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-700 dark:text-blue-300 rounded flex items-center gap-1" title="Registros ${nome}">${emoji} ${count}</span>`;
                 })
                 .join('');
 
             const semCategoriaRegistrosBadge = semCategoriaRegistros > 0
-                ? `<span class="text-xs px-2 py-0.5 bg-slate-300 dark:bg-slate-600 text-slate-700 dark:text-slate-200 rounded flex items-center gap-1" title="Sem categoria">⚙️ ${semCategoriaRegistros}</span>`
+                ? `<span class="text-xs px-2 py-0.5 bg-slate-300  text-slate-700 dark:text-slate-200 rounded flex items-center gap-1" title="Sem categoria">⚙️ ${semCategoriaRegistros}</span>`
                 : '';
 
             const categoriaPernoitesBadges = Object.entries(categoriaPernoites)
@@ -1867,19 +1864,19 @@ export class ConfiguracaoManager {
                 .sort((a, b) => b[1] - a[1])
                 .map(([nome, count]) => {
                     const emoji = categorias[nome];
-                    return `<span class="text-xs px-2 py-0.5 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded flex items-center gap-1" title="Pernoites ${nome}"><i data-lucide="moon" class="w-3 h-3"></i> ${emoji} ${count}</span>`;
+                    return `<span class="text-xs px-2 py-0.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-700 dark:text-purple-300 rounded flex items-center gap-1" title="Pernoites ${nome}"><i data-lucide="moon" class="w-3 h-3"></i> ${emoji} ${count}</span>`;
                 })
                 .join('');
 
             const semCategoriaPernoitesBadge = semCategoriaPernoites > 0
-                ? `<span class="text-xs px-2 py-0.5 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded flex items-center gap-1" title="Pernoites sem categoria"><i data-lucide="moon" class="w-3 h-3"></i> ⚙️ ${semCategoriaPernoites}</span>`
+                ? `<span class="text-xs px-2 py-0.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-700 dark:text-purple-300 rounded flex items-center gap-1" title="Pernoites sem categoria"><i data-lucide="moon" class="w-3 h-3"></i> ⚙️ ${semCategoriaPernoites}</span>`
                 : '';
 
             const totalPernoites = Object.values(categoriaPernoites).reduce((sum, c) => sum + c, 0) + semCategoriaPernoites;
             const totalRegistrosNormais = Object.values(categoriaRegistros).reduce((sum, c) => sum + c, 0) + semCategoriaRegistros;
 
             return `
-                <div class="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-900/30 rounded hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors">
+                <div class="flex items-center justify-between p-2 theme-glass-panel/30 rounded hover:theme-glass-panel transition-colors">
                     <div class="flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 dark:text-slate-400">
                             <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
@@ -1891,13 +1888,13 @@ export class ConfiguracaoManager {
                         <span class="text-xs text-slate-500 dark:text-slate-400 capitalize">(${dayName})</span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                        ${totalRegistrosNormais > 0 ? `<span class="text-xs px-2 py-0.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded font-medium" title="Total de registros normais">${totalRegistrosNormais} ${totalRegistrosNormais === 1 ? 'registro' : 'registros'}</span>` : ''}
+                        ${totalRegistrosNormais > 0 ? `<span class="text-xs px-2 py-0.5 bg-white/5  text-slate-700 dark:text-slate-300 rounded font-medium" title="Total de registros normais">${totalRegistrosNormais} ${totalRegistrosNormais === 1 ? 'registro' : 'registros'}</span>` : ''}
                         ${categoriaRegistrosBadges}
                         ${semCategoriaRegistrosBadge}
-                        ${totalPernoites > 0 ? `<span class="text-xs px-2 py-0.5 bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200 rounded font-medium flex items-center gap-1" title="Total de pernoites"><i data-lucide="moon" class="w-3 h-3"></i> ${totalPernoites}</span>` : ''}
+                        ${totalPernoites > 0 ? `<span class="text-xs px-2 py-0.5 bg-purple-200  text-purple-800 dark:text-purple-200 rounded font-medium flex items-center gap-1" title="Total de pernoites"><i data-lucide="moon" class="w-3 h-3"></i> ${totalPernoites}</span>` : ''}
                         ${categoriaPernoitesBadges}
                         ${semCategoriaPernoitesBadge}
-                        <button class="report-btn p-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-800/50 transition-colors" data-type="day" data-year="${year}" data-month="${month}" data-day="${day}" title="Gerar Relatório do Dia">
+                        <button class="report-btn p-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400  transition-colors" data-type="day" data-year="${year}" data-month="${month}" data-day="${day}" title="Gerar Relatório do Dia">
                             <i data-lucide="file-bar-chart" class="w-3 h-3"></i>
                         </button>
                     </div>
@@ -1978,7 +1975,7 @@ export class ConfiguracaoManager {
             const lastDay = new Date(parseInt(year), parseInt(month), 0).getDate();
             const monthPadded = month.toString().padStart(2, '0');
             periodSelectorHtml = `
-                <div class="mb-4 p-3 bg-slate-100 dark:bg-slate-700/50 rounded-lg">
+                <div class="mb-4 p-3 theme-glass-panel rounded-lg">
                     <label class="flex items-center gap-2 mb-2">
                         <input type="checkbox" id="use-custom-period" class="w-4 h-4 rounded text-emerald-600">
                         <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Selecionar período personalizado</span>
@@ -1986,11 +1983,11 @@ export class ConfiguracaoManager {
                     <div id="custom-period-fields" class="hidden space-y-2">
                         <div class="flex items-center gap-2">
                             <label class="text-xs text-slate-500 dark:text-slate-400 w-10">De:</label>
-                            <input type="date" id="report-date-start" value="${year}-${monthPadded}-01" min="${year}-${monthPadded}-01" max="${year}-${monthPadded}-${lastDay.toString().padStart(2, '0')}" class="flex-1 px-2 py-1.5 text-sm border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                            <input type="date" id="report-date-start" value="${year}-${monthPadded}-01" min="${year}-${monthPadded}-01" max="${year}-${monthPadded}-${lastDay.toString().padStart(2, '0')}" class="flex-1 px-2 py-1.5 text-sm border border-slate-300 dark:border-slate-600 rounded theme-glass-panel text-slate-800 dark:text-slate-200">
                         </div>
                         <div class="flex items-center gap-2">
                             <label class="text-xs text-slate-500 dark:text-slate-400 w-10">Até:</label>
-                            <input type="date" id="report-date-end" value="${year}-${monthPadded}-${lastDay.toString().padStart(2, '0')}" min="${year}-${monthPadded}-01" max="${year}-${monthPadded}-${lastDay.toString().padStart(2, '0')}" class="flex-1 px-2 py-1.5 text-sm border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                            <input type="date" id="report-date-end" value="${year}-${monthPadded}-${lastDay.toString().padStart(2, '0')}" min="${year}-${monthPadded}-01" max="${year}-${monthPadded}-${lastDay.toString().padStart(2, '0')}" class="flex-1 px-2 py-1.5 text-sm border border-slate-300 dark:border-slate-600 rounded theme-glass-panel text-slate-800 dark:text-slate-200">
                         </div>
                     </div>
                 </div>
@@ -2001,9 +1998,9 @@ export class ConfiguracaoManager {
 
         const modalHtml = `
             <div id="report-export-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-2xl p-6 max-w-md w-full mx-4">
+                <div class="theme-glass-panel rounded-xl shadow-2xl p-6 max-w-md w-full mx-4">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="p-2 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg">
+                        <div class="p-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 rounded-lg">
                             <i data-lucide="file-bar-chart" class="w-6 h-6 text-emerald-600 dark:text-emerald-400"></i>
                         </div>
                         <div>
@@ -2016,15 +2013,15 @@ export class ConfiguracaoManager {
                     </p>
                     ${periodSelectorHtml}
                     <div class="flex flex-col gap-3">
-                        <button id="export-report-xlsx" class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors">
+                        <button id="export-report-xlsx" class="flex items-center justify-center gap-2 w-full py-3 px-4 btn-premium text-white rounded-lg font-medium transition-colors">
                             <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
                             Exportar como Excel (.xlsx)
                         </button>
-                        <button id="export-report-pdf" class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors">
+                        <button id="export-report-pdf" class="flex items-center justify-center gap-2 w-full py-3 px-4 btn-premium-red  text-white rounded-lg font-medium transition-colors">
                             <i data-lucide="file-text" class="w-5 h-5"></i>
                             Exportar como PDF
                         </button>
-                        <button id="cancel-report-modal" class="w-full py-2 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                        <button id="cancel-report-modal" class="w-full py-2 px-4 text-slate-600 dark:text-slate-300 hover:theme-glass-panel  rounded-lg transition-colors">
                             Cancelar
                         </button>
                     </div>
@@ -3172,8 +3169,8 @@ export class ConfiguracaoManager {
             type === 'error' ? 'text-red-600 dark:text-red-400' :
                 'text-blue-600 dark:text-blue-400';
 
-        const progressColorClass = type === 'success' ? 'bg-green-500' :
-            type === 'error' ? 'bg-red-500' : 'bg-orange-500';
+        const progressColorClass = type === 'success' ? 'btn-premium-green' :
+            type === 'error' ? 'btn-premium-red' : 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20';
 
         if (progress !== null && progress >= 0 && progress <= 100) {
             const countDisplay = (current !== null && total !== null)
@@ -3189,7 +3186,7 @@ export class ConfiguracaoManager {
                         <p class="${colorClass} font-medium">${message}</p>
                         <p class="text-sm font-medium">${progressDisplay}</p>
                     </div>
-                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+                    <div class="w-full bg-white/5  rounded-full h-3 overflow-hidden">
                         <div class="${progressColorClass} h-3 rounded-full transition-all duration-300 ease-out" style="width: ${progress}%"></div>
                     </div>
                 </div>
@@ -3215,7 +3212,7 @@ export class ConfiguracaoManager {
         }
 
         if (this.elements.globalSearch) {
-            const searchContainer = this.elements.globalSearch.closest('.bg-white, .dark\\:bg-slate-800');
+            const searchContainer = this.elements.globalSearch.closest('.theme-glass-panel, .dark\\:bg-slate-800');
             if (searchContainer && searchContainer.id === 'section-busca-avancada') {
                 searchContainer.style.display = canBuscaAvancada ? '' : 'none';
             }
@@ -3383,9 +3380,9 @@ export class ConfiguracaoManager {
         }
 
         const performanceHTML = `
-            <div id="performance-optimization-section" class="bg-white dark:bg-slate-800 rounded-lg p-6 shadow-sm border border-slate-200 dark:border-slate-700 mt-6">
+            <div id="performance-optimization-section" class="theme-glass-panel rounded-lg p-6 mt-6">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
+                    <div class="p-2 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 rounded-lg">
                         <i data-lucide="zap" class="w-6 h-6 text-orange-600 dark:text-orange-400"></i>
                     </div>
                     <div>
@@ -3400,7 +3397,7 @@ export class ConfiguracaoManager {
                         <div class="flex items-center gap-3">
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" id="debounce-enabled" class="sr-only peer">
-                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                <div class="w-11 h-6 bg-white/5 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer  peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:theme-glass-panel after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:btn-premium"></div>
                             </label>
                             <div>
                                 <label for="debounce-enabled" class="text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
@@ -3414,7 +3411,7 @@ export class ConfiguracaoManager {
                     </div>
                     
                     <!-- Configurações de Debounce -->
-                    <div id="debounce-settings" class="hidden mt-3 ml-14 p-4 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
+                    <div id="debounce-settings" class="hidden mt-3 ml-14 p-4 theme-glass-panel rounded-lg border border-slate-200 dark:border-slate-600">
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                             Tempo de Atraso (ms)
                         </label>
@@ -3423,7 +3420,7 @@ export class ConfiguracaoManager {
                                min="100" 
                                max="1000" 
                                step="50" 
-                               class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-slate-100"
+                               class="w-full px-3 py-2 theme-glass-panel border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-slate-100"
                                placeholder="300">
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                             Recomendado: 300ms. Maior = menos processamento, mas busca mais lenta
@@ -3437,7 +3434,7 @@ export class ConfiguracaoManager {
                         <div class="flex items-center gap-3">
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" id="limit-list-enabled" class="sr-only peer">
-                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                <div class="w-11 h-6 bg-white/5 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer  peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:theme-glass-panel after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:btn-premium"></div>
                             </label>
                             <div>
                                 <label for="limit-list-enabled" class="text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
@@ -3451,7 +3448,7 @@ export class ConfiguracaoManager {
                     </div>
                     
                     <!-- Configurações de Limite -->
-                    <div id="limit-list-settings" class="hidden mt-3 ml-14 p-4 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
+                    <div id="limit-list-settings" class="hidden mt-3 ml-14 p-4 theme-glass-panel rounded-lg border border-slate-200 dark:border-slate-600">
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                             Quantidade Inicial de Clientes
                         </label>
@@ -3460,7 +3457,7 @@ export class ConfiguracaoManager {
                                min="10" 
                                max="500" 
                                step="10" 
-                               class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-slate-100"
+                               class="w-full px-3 py-2 theme-glass-panel border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-slate-100"
                                placeholder="100">
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                             Recomendado: 100. Menor = carregamento mais rápido
@@ -3471,14 +3468,14 @@ export class ConfiguracaoManager {
                 <!-- Botão Salvar -->
                 <div class="flex items-center gap-2 pt-4 border-t border-slate-200 dark:border-slate-600">
                     <button id="save-performance-settings" 
-                            class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium flex items-center justify-center gap-2">
+                            class="flex-1 px-4 py-2 btn-premium text-white rounded-lg transition-colors font-medium flex items-center justify-center gap-2">
                         <i data-lucide="save" class="w-4 h-4"></i>
                         Salvar Configurações
                     </button>
                 </div>
 
                 <!-- Informação -->
-                <div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                <div class="mt-4 p-3 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-lg border border-blue-200 dark:border-blue-800">
                     <div class="flex gap-2">
                         <i data-lucide="info" class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5"></i>
                         <p class="text-xs text-blue-700 dark:text-blue-300">
@@ -3492,7 +3489,7 @@ export class ConfiguracaoManager {
 
         // Insere de maneira segura para não quebrar no Load (dependendo da âncora encontrada)
         if (notificationSection.id === 'save-notification-settings') {
-            const parentContainer = notificationSection.closest('.bg-white, .dark\\:bg-slate-800, .theme-glass-panel');
+            const parentContainer = notificationSection.closest('.theme-glass-panel, .dark\\:bg-slate-800, .theme-glass-panel');
             if (parentContainer && parentContainer.parentElement) {
                 parentContainer.parentElement.insertAdjacentHTML('beforeend', performanceHTML);
             } else {
@@ -3599,7 +3596,7 @@ export class ConfiguracaoManager {
         if (isDesktop) {
             // Modo desktop - armazenamento é baseado em arquivos apenas
             container.innerHTML = `
-                <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 p-4 rounded-lg">
+                <div class="bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 border-blue-200 dark:border-blue-700 p-4 rounded-lg">
                     <div class="flex items-center gap-2 text-blue-800 dark:text-blue-200">
                         <i data-lucide="info" class="w-5 h-5"></i>
                         <span class="font-medium">Modo Desktop</span>
@@ -3626,7 +3623,7 @@ export class ConfiguracaoManager {
         } catch (error) {
             console.warn('Storage mode API not available:', error);
             container.innerHTML = `
-                <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 p-4 rounded-lg">
+                <div class="bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 border border-yellow-200 dark:border-yellow-700 p-4 rounded-lg">
                     <div class="flex items-center gap-2 text-yellow-800 dark:text-yellow-200">
                         <i data-lucide="alert-triangle" class="w-5 h-5"></i>
                         <span class="font-medium">Configuração de armazenamento indisponível</span>
@@ -3648,13 +3645,13 @@ export class ConfiguracaoManager {
 
         container.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div class="border-2 rounded-lg p-4 cursor-pointer transition-all ${sqliteActive ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20' : 'border-slate-200 dark:border-slate-600 hover:border-purple-300'}" data-mode="sqlite">
+                <div class="border-2 rounded-lg p-4 cursor-pointer transition-all ${sqliteActive ? 'border-purple-500 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20' : 'border-slate-200 dark:border-slate-600 hover:border-purple-300'}" data-mode="sqlite">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-2">
                             <i data-lucide="database" class="w-5 h-5 ${sqliteActive ? 'text-purple-600' : 'text-slate-400'}"></i>
                             <span class="font-semibold ${sqliteActive ? 'text-purple-700 dark:text-purple-300' : 'text-slate-700 dark:text-slate-300'}">SQLite</span>
                         </div>
-                        ${sqliteActive ? '<span class="text-xs bg-purple-600 text-white px-2 py-0.5 rounded-full">Ativo</span>' : ''}
+                        ${sqliteActive ? '<span class="text-xs btn-premium-purple text-white px-2 py-0.5 rounded-full">Ativo</span>' : ''}
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Banco de dados único, mais rápido e confiável. Recomendado.</p>
                     <div class="space-y-1 text-xs">
@@ -3673,13 +3670,13 @@ export class ConfiguracaoManager {
                     </div>
                 </div>
                 
-                <div class="border-2 rounded-lg p-4 cursor-pointer transition-all ${!sqliteActive ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-slate-200 dark:border-slate-600 hover:border-blue-300'}" data-mode="json">
+                <div class="border-2 rounded-lg p-4 cursor-pointer transition-all ${!sqliteActive ? 'border-blue-500 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20' : 'border-slate-200 dark:border-slate-600 hover:border-blue-300'}" data-mode="json">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-2">
                             <i data-lucide="file-json" class="w-5 h-5 ${!sqliteActive ? 'text-blue-600' : 'text-slate-400'}"></i>
                             <span class="font-semibold ${!sqliteActive ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'}">Arquivos JSON</span>
                         </div>
-                        ${!sqliteActive ? '<span class="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full">Ativo</span>' : ''}
+                        ${!sqliteActive ? '<span class="text-xs btn-premium text-white px-2 py-0.5 rounded-full">Ativo</span>' : ''}
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Arquivos separados por pasta. Compatível com versões antigas.</p>
                     <div class="space-y-1 text-xs">
@@ -3699,7 +3696,7 @@ export class ConfiguracaoManager {
                 </div>
             </div>
             
-            <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-900/50 p-3 rounded-lg">
+            <div class="flex items-center justify-between theme-glass-panel p-3 rounded-lg">
                 <div class="text-xs text-slate-600 dark:text-slate-400">
                     <span>Última migração: </span>
                     <span class="font-medium">${lastMigration}</span>
@@ -3707,11 +3704,11 @@ export class ConfiguracaoManager {
                 </div>
                 ${canStorageGerenciar ? `
                 <div class="flex gap-2">
-                    <button id="migrate-to-sqlite-btn" class="text-xs px-3 py-1.5 rounded-md transition-colors ${sqliteActive ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-purple-600 text-white hover:bg-purple-700'}" ${sqliteActive ? 'disabled' : ''}>
+                    <button id="migrate-to-sqlite-btn" class="text-xs px-3 py-1.5 rounded-md transition-colors ${sqliteActive ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'btn-premium-purple text-white '}" ${sqliteActive ? 'disabled' : ''}>
                         <i data-lucide="arrow-right" class="w-3 h-3 inline mr-1"></i>
                         Migrar para SQLite
                     </button>
-                    <button id="migrate-to-json-btn" class="text-xs px-3 py-1.5 rounded-md transition-colors ${!sqliteActive ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700'}" ${!sqliteActive ? 'disabled' : ''}>
+                    <button id="migrate-to-json-btn" class="text-xs px-3 py-1.5 rounded-md transition-colors ${!sqliteActive ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'btn-premium text-white '}" ${!sqliteActive ? 'disabled' : ''}>
                         <i data-lucide="arrow-right" class="w-3 h-3 inline mr-1"></i>
                         Migrar para JSON
                     </button>
@@ -3892,7 +3889,7 @@ export class ConfiguracaoManager {
         } catch (error) {
             console.error('Erro ao carregar backups:', error);
             container.innerHTML = `
-                <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 p-4 rounded-lg">
+                <div class="bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 border border-yellow-200 dark:border-yellow-700 p-4 rounded-lg">
                     <div class="flex items-center gap-2 text-yellow-800 dark:text-yellow-200">
                         <i data-lucide="alert-triangle" class="w-5 h-5"></i>
                         <span class="font-medium">Gerenciamento de backup indisponível</span>
@@ -3922,7 +3919,7 @@ export class ConfiguracaoManager {
             const date = new Date(backup.created_at);
             const formattedDate = date.toLocaleDateString('pt-BR') + ' ' + date.toLocaleTimeString('pt-BR');
             return `
-                <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 theme-glass-panel/30 hover:theme-glass-panel transition-colors">
                     <div class="flex items-center gap-3 flex-1 min-w-0">
                         <i data-lucide="file-archive" class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0"></i>
                         <div class="min-w-0">
@@ -3932,15 +3929,15 @@ export class ConfiguracaoManager {
                     </div>
                     <div class="flex items-center gap-1 flex-shrink-0">
                         ${canBackupGerenciar ? `
-                        <button class="backup-restore-btn p-2 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 rounded-lg transition-colors" data-filename="${backup.filename}" title="Restaurar">
+                        <button class="backup-restore-btn p-2 text-green-600 dark:text-green-400 hover:bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 rounded-lg transition-colors" data-filename="${backup.filename}" title="Restaurar">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         </button>
                         ` : ''}
-                        <button class="backup-download-btn p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors" data-filename="${backup.filename}" title="Download">
+                        <button class="backup-download-btn p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-lg transition-colors" data-filename="${backup.filename}" title="Download">
                             <i data-lucide="download" class="w-4 h-4"></i>
                         </button>
                         ${canBackupGerenciar ? `
-                        <button class="backup-delete-btn p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors" data-filename="${backup.filename}" title="Excluir">
+                        <button class="backup-delete-btn p-2 text-red-600 dark:text-red-400 hover:bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-lg transition-colors" data-filename="${backup.filename}" title="Excluir">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                         ` : ''}
@@ -3959,11 +3956,11 @@ export class ConfiguracaoManager {
                 <!-- Ações de Backup -->
                 ${canBackupGerenciar ? `
                 <div class="flex flex-wrap gap-3">
-                    <button id="create-backup-btn" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
+                    <button id="create-backup-btn" class="flex items-center gap-2 px-4 py-2 btn-premium text-white rounded-lg transition-colors">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         Criar Backup Agora
                     </button>
-                    <label class="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer transition-colors">
+                    <label class="flex items-center gap-2 px-4 py-2 bg-white/5    text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer transition-colors">
                         <i data-lucide="upload" class="w-4 h-4"></i>
                         Importar Backup
                         <input type="file" id="backup-upload-input" accept=".json" class="hidden">
@@ -3998,7 +3995,7 @@ export class ConfiguracaoManager {
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Intervalo</label>
-                                <select id="backup-interval" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                                <select id="backup-interval" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 theme-glass-panel text-slate-800 dark:text-slate-200">
                                     <option value="daily" ${settings.interval === 'daily' ? 'selected' : ''}>Diário</option>
                                     <option value="weekly" ${settings.interval === 'weekly' ? 'selected' : ''}>Semanal</option>
                                     <option value="monthly" ${settings.interval === 'monthly' ? 'selected' : ''}>Mensal</option>
@@ -4006,11 +4003,11 @@ export class ConfiguracaoManager {
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Máximo de backups a manter</label>
-                                <input type="number" id="backup-max-count" value="${settings.max_backups || 10}" min="1" max="50" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                                <input type="number" id="backup-max-count" value="${settings.max_backups || 10}" min="1" max="50" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 theme-glass-panel text-slate-800 dark:text-slate-200">
                             </div>
                         </div>
                         
-                        <button id="save-backup-settings-btn" class="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors">
+                        <button id="save-backup-settings-btn" class="flex items-center gap-2 px-4 py-2 btn-premium text-white rounded-lg transition-colors">
                             <i data-lucide="save" class="w-4 h-4"></i>
                             Salvar Configurações
                         </button>
@@ -4298,7 +4295,7 @@ export class ConfiguracaoManager {
             }
 
             return `
-                <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors">
+                <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 theme-glass-panel/30 hover:theme-glass-panel transition-colors">
                     <div class="flex items-center gap-3 flex-1 min-w-0">
                         <i data-lucide="file-archive" class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0"></i>
                         <div class="min-w-0">
@@ -4308,15 +4305,15 @@ export class ConfiguracaoManager {
                     </div>
                     <div class="flex items-center gap-1 flex-shrink-0">
                         ${canBackupGerenciar ? `
-                        <button class="desktop-backup-restore-btn p-2 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 rounded-lg transition-colors" data-filename="${backup.filename || backup.name}" title="Restaurar">
+                        <button class="desktop-backup-restore-btn p-2 text-green-600 dark:text-green-400 hover:bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 rounded-lg transition-colors" data-filename="${backup.filename || backup.name}" title="Restaurar">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         </button>
                         ` : ''}
-                        <button class="desktop-backup-download-btn p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors" data-filename="${backup.filename || backup.name}" title="Download">
+                        <button class="desktop-backup-download-btn p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-lg transition-colors" data-filename="${backup.filename || backup.name}" title="Download">
                             <i data-lucide="download" class="w-4 h-4"></i>
                         </button>
                         ${canBackupGerenciar ? `
-                        <button class="desktop-backup-delete-btn p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors" data-filename="${backup.filename || backup.name}" title="Excluir">
+                        <button class="desktop-backup-delete-btn p-2 text-red-600 dark:text-red-400 hover:bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-lg transition-colors" data-filename="${backup.filename || backup.name}" title="Excluir">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                         ` : ''}
@@ -4335,11 +4332,11 @@ export class ConfiguracaoManager {
                 <!-- Ações de Backup -->
                 ${canBackupGerenciar ? `
                 <div class="flex flex-wrap gap-3">
-                    <button id="desktop-create-backup-btn" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
+                    <button id="desktop-create-backup-btn" class="flex items-center gap-2 px-4 py-2 btn-premium text-white rounded-lg transition-colors">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         Criar Backup Agora
                     </button>
-                    <label class="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer transition-colors">
+                    <label class="flex items-center gap-2 px-4 py-2 bg-white/5    text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer transition-colors">
                         <i data-lucide="upload" class="w-4 h-4"></i>
                         Importar Backup
                         <input type="file" id="desktop-backup-upload-input" accept=".json" class="hidden">
@@ -4374,7 +4371,7 @@ export class ConfiguracaoManager {
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Intervalo</label>
-                                <select id="desktop-backup-interval" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                                <select id="desktop-backup-interval" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 theme-glass-panel text-slate-800 dark:text-slate-200">
                                     <option value="daily">Diário</option>
                                     <option value="weekly">Semanal</option>
                                     <option value="monthly">Mensal</option>
@@ -4382,11 +4379,11 @@ export class ConfiguracaoManager {
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Máximo de backups a manter</label>
-                                <input type="number" id="desktop-backup-max-count" min="1" max="50" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                                <input type="number" id="desktop-backup-max-count" min="1" max="50" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 theme-glass-panel text-slate-800 dark:text-slate-200">
                             </div>
                         </div>
                         
-                        <button id="desktop-save-backup-settings-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm">
+                        <button id="desktop-save-backup-settings-btn" class="px-4 py-2 btn-premium text-white rounded-lg transition-colors text-sm">
                             Salvar Configurações
                         </button>
                     </div>
@@ -4406,7 +4403,7 @@ export class ConfiguracaoManager {
 
     renderDesktopBackupError(container) {
         container.innerHTML = `
-            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 p-4 rounded-lg">
+            <div class="bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 border border-yellow-200 dark:border-yellow-700 p-4 rounded-lg">
                 <div class="flex items-center gap-2 text-yellow-800 dark:text-yellow-200">
                     <i data-lucide="alert-triangle" class="w-5 h-5"></i>
                     <span class="font-medium">Erro ao carregar backups</span>

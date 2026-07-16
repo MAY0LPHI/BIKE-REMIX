@@ -3,9 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport-fit=cover habilita safe-area-inset-* para notches e gestos do sistema -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Painel Rápido - BICICLET</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
     <script src="libs/tailwind.min.js"></script>
     <script src="libs/lucide.js"></script>
@@ -30,10 +34,10 @@
 </head>
 
 <body
-    class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 min-h-screen transition-colors duration-200">
+    class="theme-glass-panel text-slate-800 dark:text-slate-200 app-viewport transition-colors duration-200">
 
     <!-- Navbar (Theme Aligned) -->
-    <nav class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 shadow-sm">
+    <nav class="theme-glass-panel backdrop-blur-md border-b border-white/10 sticky top-0 z-30 shadow-sm flex-shrink-0">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center gap-3">
@@ -51,9 +55,9 @@
                         <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Sistema Completo</span>
                     </a>
-                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+                    <div class="h-6 w-px bg-white/5 "></div>
                     <button id="btnLogout"
-                        class="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        class="p-2 text-red-500 hover:bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-lg transition-colors"
                         title="Sair">
                         <i data-lucide="log-out" class="w-5 h-5"></i>
                     </button>
@@ -63,12 +67,12 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <main class="stagger-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 app-scrollable-content">
 
         <!-- Status Banner -->
         <div
-            class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden relative">
-            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 dark:bg-brand-500/5 rounded-bl-full -z-0">
+            class="theme-glass-panel backdrop-blur-md rounded-2xl shadow-sm  overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 /5 rounded-bl-full -z-0">
             </div>
             <div class="p-6 relative z-10 flex items-center justify-between">
                 <div>
@@ -81,7 +85,7 @@
                     </div>
                 </div>
                 <div
-                    class="p-4 bg-slate-50 dark:bg-slate-700/50 rounded-2xl border border-slate-100 dark:border-slate-600">
+                    class="p-4 theme-glass-panel rounded-2xl border border-slate-100 dark:border-slate-600">
                     <i data-lucide="bike" class="w-10 h-10 text-brand-500 opacity-80"></i>
                 </div>
             </div>
@@ -90,14 +94,14 @@
         <!-- Action Buttons (Massive Targets) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <button id="btnCheckin"
-                class="group relative bg-gradient-to-br from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white rounded-3xl p-8 shadow-lg shadow-green-500/30 transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/40 border border-green-400/20 overflow-hidden text-left">
+                class="group relative btn-premium-green hover:from-emerald-400 hover:to-green-500 text-white rounded-3xl p-8 shadow-lg shadow-green-500/30 transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/40 border border-green-400/20 overflow-hidden text-left">
                 <div
                     class="absolute top-0 right-0 p-6 opacity-20 transform group-hover:scale-110 transition-transform duration-500">
                     <i data-lucide="log-in" class="w-32 h-32"></i>
                 </div>
                 <div class="relative z-10">
                     <div
-                        class="bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm">
+                        class="theme-glass-panel/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm">
                         <i data-lucide="arrow-down-to-line" class="w-7 h-7"></i>
                     </div>
                     <h2 class="text-3xl font-bold mb-2">Dar Entrada</h2>
@@ -106,14 +110,14 @@
             </button>
 
             <button id="btnCheckout"
-                class="group relative bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-3xl p-8 shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40 border border-blue-400/20 overflow-hidden text-left">
+                class="group relative btn-premium hover:from-blue-500 hover:to-indigo-500 text-white rounded-3xl p-8 shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40 border border-blue-400/20 overflow-hidden text-left">
                 <div
                     class="absolute top-0 right-0 p-6 opacity-20 transform group-hover:scale-110 transition-transform duration-500">
                     <i data-lucide="log-out" class="w-32 h-32"></i>
                 </div>
                 <div class="relative z-10">
                     <div
-                        class="bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm">
+                        class="theme-glass-panel/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm">
                         <i data-lucide="arrow-up-from-line" class="w-7 h-7"></i>
                     </div>
                     <h2 class="text-3xl font-bold mb-2">Finalizar Uso</h2>
@@ -124,15 +128,15 @@
 
         <!-- Recent Activity Feed -->
         <div
-            class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+            class="theme-glass-panel backdrop-blur-md rounded-2xl shadow-sm  overflow-hidden">
             <div
-                class="px-6 py-5 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center">
+                class="px-6 py-5 border-b border-white/10 theme-glass-panel/50 flex justify-between items-center">
                 <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
                     <i data-lucide="history" class="w-5 h-5 text-slate-400"></i>
                     Últimas Movimentações
                 </h3>
                 <button onclick="window.location.reload()"
-                    class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-500 transition-colors"
+                    class="p-2 hover:bg-white/5  rounded-lg text-slate-500 transition-colors"
                     title="Atualizar dados">
                     <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 </button>
@@ -142,10 +146,10 @@
                 <!-- Loading Skeleton -->
                 <div class="p-6 space-y-4 animate-pulse">
                     <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+                        <div class="w-10 h-10 bg-white/5  rounded-full"></div>
                         <div class="flex-1 space-y-2">
-                            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-1/4"></div>
-                            <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div>
+                            <div class="h-4 bg-white/5  rounded w-1/4"></div>
+                            <div class="h-3 bg-white/5  rounded w-1/2"></div>
                         </div>
                     </div>
                 </div>
@@ -153,15 +157,46 @@
         </div>
     </main>
 
+    <!-- ============================================================
+         MOBILE BOTTOM NAVIGATION BAR
+         Exibida apenas em telas < 768px. Substitui a nav horizontal.
+         Usa safe-area-inset-bottom para suportar iPhones com Home Indicator.
+         Cada item tem min 52×48px de área de toque (excede os 44×44 do WCAG).
+    ============================================================ -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navegação mobile">
+        <div class="mobile-bottom-nav-inner">
+            <!-- Dashboard Expresso (página atual) -->
+            <a href="dashboard.html" class="mobile-nav-item active" aria-current="page">
+                <i data-lucide="zap" style="width:20px;height:20px"></i>
+                <span>Expresso</span>
+            </a>
+            <!-- Sistema Completo -->
+            <a href="index.html" class="mobile-nav-item">
+                <i data-lucide="layout-dashboard" style="width:20px;height:20px"></i>
+                <span>Sistema</span>
+            </a>
+            <!-- Dar Entrada (atalho rápido) -->
+            <button onclick="document.getElementById('btnCheckin')?.click()" class="mobile-nav-item" aria-label="Dar entrada">
+                <i data-lucide="arrow-down-to-line" style="width:20px;height:20px"></i>
+                <span>Entrada</span>
+            </button>
+            <!-- Finalizar Uso (atalho rápido) -->
+            <button onclick="document.getElementById('btnCheckout')?.click()" class="mobile-nav-item" aria-label="Finalizar uso">
+                <i data-lucide="arrow-up-from-line" style="width:20px;height:20px"></i>
+                <span>Saída</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Modal: Dar Entrada -->
     <div id="modalCheckin"
         class="fixed inset-0 bg-slate-900/60 dark:bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
         <div class="min-h-screen px-4 text-center flex items-center justify-center">
-            <div class="inline-block w-full max-w-md bg-white dark:bg-slate-800 rounded-2xl text-left shadow-2xl transform transition-all scale-95 opacity-0"
+            <div class="inline-block w-full max-w-md modal-content rounded-2xl text-left shadow-2xl transform transition-all scale-95 opacity-0"
                 id="modalCheckinContent">
 
                 <div
-                    class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex justify-between items-center">
+                    class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 theme-glass-panel flex justify-between items-center">
                     <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <i data-lucide="arrow-down-to-line" class="text-green-500 w-5 h-5"></i>
                         Registrar Entrada
@@ -180,20 +215,20 @@
                             <div class="relative">
                                 <!-- Search input style -->
                                 <input type="text" id="searchClientInput" placeholder="Buscar por nome ou CPF..."
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow mb-2"
+                                    class="w-full pl-10 pr-4 py-3 theme-glass-panel border border-slate-300 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow mb-2"
                                     autocomplete="off">
                                 <i data-lucide="search" class="absolute left-3 top-3.5 w-5 h-5 text-slate-400"></i>
 
                                 <!-- Clients List Container for selection -->
                                 <div id="clientsSelectList"
-                                    class="max-h-60 overflow-y-auto w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hidden absolute z-10 w-full">
+                                    class="max-h-60 overflow-y-auto w-full theme-glass-panel backdrop-blur-md  rounded-xl shadow-sm hidden absolute z-10 w-full">
                                     <div class="p-4 text-center text-sm text-slate-500">Buscando...</div>
                                 </div>
                             </div>
 
                             <!-- Selected Bike Display (Hidden initially) -->
                             <div id="selectedClientDisplay"
-                                class="hidden mt-3 p-3 bg-brand-50 dark:bg-slate-900/50 border border-brand-200 dark:border-slate-700 rounded-xl flex justify-between items-center">
+                                class="hidden mt-3 p-3 bg-brand-50 border border-brand-200 dark:border-slate-700 rounded-xl flex justify-between items-center">
                                 <div>
                                     <p class="text-sm font-bold text-slate-800 dark:text-white" id="selectedClientName">
                                         -</p>
@@ -218,11 +253,11 @@
 
                         <div class="pt-4 flex gap-3">
                             <button type="button"
-                                class="modal-close flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-medium rounded-xl transition-colors">
+                                class="modal-close flex-1 px-4 py-3 theme-glass-panel hover:bg-white/5   text-slate-700 dark:text-slate-200 font-medium rounded-xl transition-colors">
                                 Cancelar
                             </button>
                             <button type="submit" id="btnConfirmCheckin" disabled
-                                class="flex-1 px-4 py-3 bg-green-500 hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-colors shadow-sm shadow-green-500/20">
+                                class="flex-1 px-4 py-3 btn-premium-green  disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-colors shadow-sm shadow-green-500/20">
                                 Confirmar Entrada
                             </button>
                         </div>
@@ -236,11 +271,11 @@
     <div id="modalCheckout"
         class="fixed inset-0 bg-slate-900/60 dark:bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
         <div class="min-h-screen px-4 text-center flex items-center justify-center">
-            <div class="inline-block w-full max-w-md bg-white dark:bg-slate-800 rounded-2xl text-left shadow-2xl transform transition-all scale-95 opacity-0"
+            <div class="inline-block w-full max-w-md modal-content rounded-2xl text-left shadow-2xl transform transition-all scale-95 opacity-0"
                 id="modalCheckoutContent">
 
                 <div
-                    class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex justify-between items-center">
+                    class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 theme-glass-panel flex justify-between items-center">
                     <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <i data-lucide="arrow-up-from-line" class="text-blue-500 w-5 h-5"></i>
                         Finalizar Uso
@@ -262,12 +297,12 @@
                             <div class="relative">
                                 <!-- Search input style for parked bikes -->
                                 <input type="text" id="searchParkedInput" placeholder="Buscar bicicleta no pátio..."
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow mb-2"
+                                    class="w-full pl-10 pr-4 py-3 theme-glass-panel border border-slate-300 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow mb-2"
                                     autocomplete="off">
                                 <i data-lucide="search" class="absolute left-3 top-3.5 w-5 h-5 text-slate-400"></i>
 
                                 <div id="parkedSelectList"
-                                    class="max-h-60 overflow-y-auto w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm block">
+                                    class="max-h-60 overflow-y-auto w-full theme-glass-panel backdrop-blur-md  rounded-xl shadow-sm block">
                                     <div class="p-4 text-center text-sm text-slate-500">Carregando pátio...</div>
                                 </div>
                             </div>
@@ -278,11 +313,11 @@
 
                         <div class="pt-4 flex gap-3">
                             <button type="button"
-                                class="modal-close flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-medium rounded-xl transition-colors">
+                                class="modal-close flex-1 px-4 py-3 theme-glass-panel hover:bg-white/5   text-slate-700 dark:text-slate-200 font-medium rounded-xl transition-colors">
                                 Cancelar
                             </button>
                             <button type="submit" id="btnConfirmCheckout" disabled
-                                class="flex-1 px-4 py-3 bg-blue-500 hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-colors shadow-sm shadow-blue-500/20">
+                                class="flex-1 px-4 py-3 btn-premium disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-colors shadow-sm shadow-blue-500/20">
                                 Confirmar Saída
                             </button>
                         </div>
@@ -403,13 +438,13 @@
 
                 feedContainer.innerHTML = activities.map(act => {
                     const isEntry = act.type === 'entrada';
-                    const iconColor = isEntry ? 'text-green-500 bg-green-50 dark:bg-green-500/10' : 'text-blue-500 bg-blue-50 dark:bg-blue-500/10';
+                    const iconColor = isEntry ? 'text-green-500 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20' : 'text-blue-500 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20';
                     const iconName = isEntry ? 'arrow-down-to-line' : 'arrow-up-from-line';
                     const timeStr = act.time.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
                     const bikeDesc = act.record.bikeSnapshot ? `${act.record.bikeSnapshot.modelo} (${act.record.bikeSnapshot.marca})` : 'Bicicleta não detalhada';
 
                     return `
-                        <div class="px-6 py-4 flex items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <div class="px-6 py-4 flex items-center gap-4 hover:theme-glass-panel transition-colors">
                             <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${iconColor}">
                                 <i data-lucide="${iconName}" class="w-5 h-5"></i>
                             </div>
@@ -483,6 +518,9 @@
 
                 modalContent.classList.add('scale-100', 'opacity-100');
                 modalContent.classList.remove('scale-95', 'opacity-0');
+
+                // Body-scroll lock: previne scroll do fundo em mobile (iOS Safari fix)
+                document.body.classList.add('modal-open');
             }
 
             closeModal(modalBg, modalContent) {
@@ -491,6 +529,9 @@
 
                 modalContent.classList.add('scale-95', 'opacity-0');
                 modalContent.classList.remove('scale-100', 'opacity-100');
+
+                // Remove o lock de scroll ao fechar
+                document.body.classList.remove('modal-open');
 
                 setTimeout(() => {
                     modalBg.classList.add('hidden');
@@ -573,7 +614,7 @@
 
                 listContainer.innerHTML = filtered.map(item => {
                     return `
-                        <div class="px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer border-b border-slate-100 dark:border-slate-700/50 flex justify-between items-center transition-colors" 
+                        <div class="px-4 py-3 hover:theme-glass-panel cursor-pointer border-b border-slate-100 dark:border-slate-700/50 flex justify-between items-center transition-colors" 
                              onclick="window.app.selectCheckinItem('${item.client.id}', '${item.bike.id}')">
                             <div>
                                 <p class="text-sm font-bold text-slate-800 dark:text-white">${item.client.nome}</p>
@@ -703,8 +744,8 @@
                     const bikeDesc = r.bikeSnapshot ? `${r.bikeSnapshot.modelo} (${r.bikeSnapshot.cor})` : 'Bike';
 
                     return `
-                        <label class="px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer border-b border-slate-100 dark:border-slate-700/50 flex items-center gap-3 transition-colors">
-                            <input type="radio" name="checkoutRecord" value="${r.id}" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700" onchange="window.app.activateCheckoutBtn()">
+                        <label class="px-4 py-3 hover:theme-glass-panel cursor-pointer border-b border-slate-100 dark:border-slate-700/50 flex items-center gap-3 transition-colors">
+                            <input type="radio" name="checkoutRecord" value="${r.id}" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500 dark:border-slate-600 " onchange="window.app.activateCheckoutBtn()">
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-bold text-slate-800 dark:text-white truncate">${client.nome}</p>
                                 <div class="flex justify-between items-center mt-0.5">

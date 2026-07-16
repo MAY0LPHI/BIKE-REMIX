@@ -293,7 +293,7 @@ export class NotificationManager {
     showPatrolRoundPopup() {
         const content = `
             <div class="space-y-4">
-                <div class="flex items-center gap-3 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                <div class="flex items-center gap-3 p-4 bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
                     <i data-lucide="alert-triangle" class="w-8 h-8 text-yellow-600 dark:text-yellow-400 flex-shrink-0"></i>
                     <div>
                         <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">Hora de Realizar uma Ronda!</p>
@@ -304,11 +304,11 @@ export class NotificationManager {
                 </div>
                 
                 <div class="flex gap-3">
-                    <button id="snooze-patrol-btn" class="flex-1 py-2.5 px-4 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                    <button id="snooze-patrol-btn" class="flex-1 py-2.5 px-4 bg-white/5    text-slate-800 dark:text-slate-200 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
                         <i data-lucide="clock" class="w-4 h-4"></i>
                         Adiar 5 minutos
                     </button>
-                    <button id="complete-patrol-btn" class="flex-1 py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                    <button id="complete-patrol-btn" class="flex-1 py-2.5 px-4 btn-premium text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
                         <i data-lucide="check-circle" class="w-4 h-4"></i>
                         Tarefa Realizada
                     </button>

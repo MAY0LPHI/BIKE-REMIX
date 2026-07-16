@@ -50,8 +50,16 @@ export class FileStorage {
     }
 
     // ─────────────────────────────────────────────────────────
-    // Clientes
+    // Clientes (com Cache SWR e Controle de Concorrência)
     // ─────────────────────────────────────────────────────────
+    static _clientsCache = null;
+    static _clientsCacheTime = 0;
+    static _activeAbortController = null;
+
+    static _invalidateCache() {
+        this._clientsCache = null;
+        this._clientsCacheTime = 0;
+    }
 
     /**
      * Salva ou atualiza um único cliente no servidor.
@@ -61,6 +69,7 @@ export class FileStorage {
      * @returns {Promise<Object>} Resposta do servidor em JSON
      */
     static async saveClient(client) {
+        this._invalidateCache();
         const response = await fetch(`${API_URL}/client`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -78,6 +87,7 @@ export class FileStorage {
      * @returns {Promise<Object>} Resposta do servidor em JSON
      */
     static async saveAllClients(clients) {
+        this._invalidateCache();
         const response = await fetch(`${API_URL}/clients`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -107,8 +117,54 @@ export class FileStorage {
      * @returns {Promise<Array>} Array com todos os clientes
      */
     static async loadAllClients() {
-        const response = await fetch(`${API_URL}/clients`);
-        return await response.json();
+        const now = Date.now();
+        // Cache efêmero de 5 segundos para evitar chamadas duplicadas ao trocar de abas
+        if (this._clientsCache && (now - this._clientsCacheTime < 5000)) {
+            console.log('📦 Retornando clientes do cache local (SWR)');
+            this._revalidateClientsCache();
+            return this._clientsCache;
+        }
+        return this._fetchAndCacheClients();
+    }
+
+    static async _fetchAndCacheClients() {
+        if (this._activeAbortController) {
+            this._activeAbortController.abort();
+        }
+        this._activeAbortController = new AbortController();
+        const signal = this._activeAbortController.signal;
+        try {
+            const response = await fetch(`${API_URL}/clients`, { signal });
+            const data = await response.json();
+            this._clientsCache = data;
+            this._clientsCacheTime = Date.now();
+            return data;
+        } catch (error) {
+            if (error.name === 'AbortError') {
+                console.log('🔄 Requisição anterior de clientes abortada devido a uma chamada mais recente');
+                if (this._clientsCache) return this._clientsCache;
+            }
+            throw error;
+        } finally {
+            if (this._activeAbortController?.signal === signal) {
+                this._activeAbortController = null;
+            }
+        }
+    }
+
+    static async _revalidateClientsCache() {
+        try {
+            const controller = new AbortController();
+            const response = await fetch(`${API_URL}/clients`, { signal: controller.signal });
+            if (response.ok) {
+                const data = await response.json();
+                this._clientsCache = data;
+                this._clientsCacheTime = Date.now();
+                window.dispatchEvent(new CustomEvent('clients-revalidated', { detail: data }));
+            }
+        } catch (e) {
+            console.warn('Erro ao revalidar cache de clientes em segundo plano:', e);
+        }
     }
 
     /**
@@ -118,6 +174,7 @@ export class FileStorage {
      * @returns {Promise<Object>} Resposta do servidor confirmando a exclusão
      */
     static async deleteClient(cpf) {
+        this._invalidateCache();
         const cpfClean = cpf.replace(/\D/g, '');
         const response = await fetch(`${API_URL}/client/${cpfClean}`, {
             method: 'DELETE'

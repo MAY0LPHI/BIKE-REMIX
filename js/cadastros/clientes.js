@@ -133,11 +133,11 @@ export class ClientesManager {
             }
             const clientItem = e.target.closest('.client-item');
             if (clientItem) {
-                const prevSelected = this.elements.clientList.querySelector('.client-item.bg-blue-100, .client-item.dark\\:bg-blue-900\\/50');
+                const prevSelected = this.elements.clientList.querySelector('.client-item.bg-blue-500\\/10');
                 if (prevSelected) {
-                    prevSelected.classList.remove('bg-blue-100', 'border-blue-400', 'dark:bg-blue-900/50', 'dark:border-blue-500');
+                    prevSelected.classList.remove('bg-blue-500/10', 'hover:bg-blue-500/20', 'border-blue-500/20', 'border-blue-400', 'dark:border-blue-500');
                 }
-                clientItem.classList.add('bg-blue-100', 'border-blue-400', 'dark:bg-blue-900/50', 'dark:border-blue-500');
+                clientItem.classList.add('bg-blue-500/10', 'hover:bg-blue-500/20', 'border-blue-500/20', 'border-blue-400', 'dark:border-blue-500');
                 this.app.data.selectedClientId = clientItem.dataset.id;
                 this.app.bicicletasManager.renderClientDetails();
             }
@@ -220,7 +220,7 @@ export class ClientesManager {
         const nomeInput = document.getElementById('nome');
         if (nomeInput) {
             nomeInput.focus();
-            const card = nomeInput.closest('.bg-white, .dark\\\\:bg-slate-800');
+            const card = nomeInput.closest('.theme-glass-panel, .dark\\\\:bg-slate-800');
             if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
@@ -330,18 +330,18 @@ export class ClientesManager {
             if (!Array.isArray(comentarios)) { comentarios = []; }
             const hasComments = comentarios.length > 0;
             const commentCount = comentarios.length;
-            const categoryBadge = client.categoria ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">${client.categoria}</span>` : '';
+            const categoryBadge = client.categoria ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-800 dark:text-blue-300">${client.categoria}</span>` : '';
 
             // Botão de Entrada Rápida
             const canAddRegistros = Auth.hasPermission('registros', 'adicionar');
             const quickAddBtn = (canAddRegistros && client.bicicletas && client.bicicletas.length > 0) ? `
-                <button class="quick-entry-btn flex items-center justify-center w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full cursor-pointer hover:bg-green-200 dark:hover:bg-green-800/50 transition-colors ml-2" data-client-id="${client.id}" title="Entrada Rápida">
+                <button class="quick-entry-btn flex items-center justify-center w-8 h-8 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 rounded-full cursor-pointer  transition-colors ml-2" data-client-id="${client.id}" title="Entrada Rápida">
                     <i data-lucide="play" class="w-4 h-4 text-green-600 dark:text-green-400 ml-0.5"></i>
                 </button>
             ` : '';
 
             return `
-            <div class="client-item p-3 rounded-lg border border-slate-200 hover:bg-slate-50 hover:border-blue-400 cursor-pointer transition-colors dark:border-slate-700 dark:hover:bg-slate-700/50 dark:hover:border-blue-500 ${this.app.data.selectedClientId === client.id ? 'bg-blue-100 border-blue-400 dark:bg-blue-900/50 dark:border-blue-500' : ''}" data-id="${client.id}">
+            <div class="client-item p-3 rounded-lg border border-slate-200 hover:theme-glass-panel hover:border-blue-400 cursor-pointer transition-colors dark:border-slate-700 dark:hover:border-blue-500 ${this.app.data.selectedClientId === client.id ? 'bg-blue-500/10 hover:bg-blue-500/20 border-blue-500/20 border-blue-400 dark:border-blue-500' : ''}" data-id="${client.id}">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <p class="font-semibold text-slate-800 dark:text-slate-100">${client.nome.replace(/^"|"$/g, '')}</p>
@@ -350,9 +350,9 @@ export class ClientesManager {
                     </div>
                     ${hasComments ? `
                     <div class="relative group">
-                        <div class="flex items-center justify-center w-8 h-8 bg-amber-100 dark:bg-amber-900/30 rounded-full cursor-help">
+                        <div class="flex items-center justify-center w-8 h-8 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-full cursor-help">
                             <i data-lucide="message-circle" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-                            <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-amber-500 rounded-full">${commentCount}</span>
+                            <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white btn-premium-amber rounded-full">${commentCount}</span>
                         </div>
                     </div>
                     ` : ''}
@@ -367,7 +367,7 @@ export class ClientesManager {
             const remaining = filteredClients.length - currentLimit;
             this.elements.clientList.innerHTML += `
                 <div class="text-center py-4">
-                    <button id="load-more-clients" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors">
+                    <button id="load-more-clients" class="px-4 py-2 btn-premium text-white rounded-lg transition-colors">
                         Carregar mais (${remaining} restantes)
                     </button>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Mostrando ${currentLimit} de ${filteredClients.length} clientes</p>
@@ -491,15 +491,15 @@ export class ClientesManager {
         const badgeContainer = item.querySelector('.relative.group');
         if (count > 0) {
             if (badgeContainer) {
-                const counter = badgeContainer.querySelector('.bg-amber-500');
+                const counter = badgeContainer.querySelector('.btn-premium-amber');
                 if (counter) counter.textContent = count;
             } else {
                 const newBadge = document.createElement('div');
                 newBadge.className = 'relative group';
                 newBadge.innerHTML = `
-                    <div class="flex items-center justify-center w-8 h-8 bg-amber-100 dark:bg-amber-900/30 rounded-full cursor-help">
+                    <div class="flex items-center justify-center w-8 h-8 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-full cursor-help">
                         <i data-lucide="message-circle" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-                        <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-amber-500 rounded-full">${count}</span>
+                        <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white btn-premium-amber rounded-full">${count}</span>
                     </div>
                 `;
                 const quickBtn = wrapper.querySelector('.quick-entry-btn');
@@ -559,7 +559,7 @@ export class ClientesManager {
 
         const addClientForm = this.elements.addClientForm;
         if (addClientForm) {
-            const addClientSection = addClientForm.closest('.bg-white, .dark\\:bg-slate-800');
+            const addClientSection = addClientForm.closest('.theme-glass-panel, .dark\\:bg-slate-800');
             if (addClientSection) {
                 addClientSection.style.display = canAdd ? '' : 'none';
             }

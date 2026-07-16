@@ -51,9 +51,9 @@ export class SystemLoader {
         this.currentStepIndex = 0;
 
         this.config = {
-            stepDelay: 250,
-            errorDelay: 300,
-            completionDelay: 300
+            stepDelay: 0,        // sem pausa entre etapas — execução imediata
+            errorDelay: 100,     // pausa mínima em caso de erro
+            completionDelay: 0   // remove a tela imediatamente após concluir
         };
     }
 
@@ -63,14 +63,16 @@ export class SystemLoader {
     createLoadingScreen() {
         const loadingScreen = document.createElement('div');
         loadingScreen.id = 'system-loading-screen';
-        loadingScreen.className = 'fixed inset-0 z-[10005] bg-gradient-to-br from-indigo-900/50 via-indigo-500/5 to-slate-900/40 backdrop-blur-md flex items-center justify-center';
+        // Overlay bem transparente — quase invisível, só existe para bloquear interação
+        loadingScreen.className = 'fixed inset-0 z-[10005] flex items-center justify-center pointer-events-none';
+        loadingScreen.style.opacity = '0.35'; // muito sutil, não distrai o usuário
 
         loadingScreen.innerHTML = `
             <div class="max-w-md w-full mx-4">
-                <div class="bg-white/15 dark:bg-slate-800/40 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/10 ring-1 ring-white/15">
+                <div class="theme-glass-panel/15 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/10 ring-1 ring-white/15">
                     <!-- Logo/Ícone -->
                     <div class="text-center mb-6">
-                        <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500/60 rounded-full mb-4 ring-4 ring-blue-400/30">
+                        <div class="inline-flex items-center justify-center w-16 h-16 btn-premium/60 rounded-full mb-4 ring-4 ring-blue-400/30">
                             <i data-lucide="bike" class="w-8 h-8 text-white"></i>
                         </div>
                         <h2 class="text-2xl font-bold text-white/95 mb-2">Sistema de Bicicletário</h2>
@@ -79,7 +81,7 @@ export class SystemLoader {
 
                     <!-- Progress Bar -->
                     <div class="mb-6">
-                        <div class="h-2 bg-white/10 rounded-full overflow-hidden ring-1 ring-white/15">
+                        <div class="h-2 theme-glass-panel/10 rounded-full overflow-hidden ring-1 ring-white/15">
                             <div id="system-progress-bar" class="h-full bg-gradient-to-r from-blue-400/80 to-blue-500/90 transition-all duration-500 ease-out" style="width: 0%"></div>
                         </div>
                         <div class="mt-2 text-center">
@@ -90,8 +92,8 @@ export class SystemLoader {
                     <!-- Steps List -->
                     <div id="system-steps-list" class="space-y-3">
                         ${this.steps.map(step => `
-                            <div id="step-${step.id}" class="flex items-center space-x-3 p-3 bg-white/10 rounded-lg ring-1 ring-white/10 transition-all duration-300">
-                                <div class="step-icon flex-shrink-0 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                            <div id="step-${step.id}" class="flex items-center space-x-3 p-3 theme-glass-panel/10 rounded-lg ring-1 ring-white/10 transition-all duration-300">
+                                <div class="step-icon flex-shrink-0 w-8 h-8 rounded-full theme-glass-panel/20 flex items-center justify-center">
                                     <i data-lucide="${step.icon}" class="w-4 h-4 text-white/60"></i>
                                 </div>
                                 <div class="flex-1">
@@ -135,12 +137,12 @@ export class SystemLoader {
         statusIcons.forEach(icon => icon.classList.add('hidden'));
 
         if (status === 'loading') {
-            stepElement.classList.add('ring-blue-400/30', 'bg-white/15');
+            stepElement.classList.add('ring-blue-400/30', 'theme-glass-panel/15');
             statusIcons[0]?.classList.remove('hidden'); // loader
 
             // Destaca o ícone da etapa enquanto está sendo processada
             const iconDiv = stepElement.querySelector('.step-icon');
-            iconDiv.classList.add('bg-blue-500/40', 'ring-2', 'ring-blue-400/30');
+            iconDiv.classList.add('btn-premium/40', 'ring-2', 'ring-blue-400/30');
             const stepIcon = iconDiv.querySelector('i');
             if (stepIcon) {
                 stepIcon.classList.remove('text-white/60');
@@ -148,12 +150,12 @@ export class SystemLoader {
             }
         } else if (status === 'success') {
             stepElement.classList.remove('ring-blue-400/30');
-            stepElement.classList.add('ring-emerald-500/25', 'bg-white/10');
+            stepElement.classList.add('ring-emerald-500/25', 'theme-glass-panel/10');
             statusIcons[1]?.classList.remove('hidden'); // check
 
             const iconDiv = stepElement.querySelector('.step-icon');
-            iconDiv.classList.remove('bg-white/20', 'bg-blue-500/40', 'ring-2', 'ring-blue-400/30');
-            iconDiv.classList.add('bg-emerald-500/60', 'completed');
+            iconDiv.classList.remove('theme-glass-panel/20', 'btn-premium/40', 'ring-2', 'ring-blue-400/30');
+            iconDiv.classList.add('btn-premium-green/60', 'completed');
             // Mantém o ícone original visível, mas com cor de sucesso (verde)
             const stepIcon = iconDiv.querySelector('i');
             if (stepIcon) {
@@ -162,12 +164,12 @@ export class SystemLoader {
             }
         } else if (status === 'error') {
             stepElement.classList.remove('ring-blue-400/30');
-            stepElement.classList.add('ring-red-500/25', 'bg-red-500/20');
+            stepElement.classList.add('ring-red-500/25', 'btn-premium-red/20');
             statusIcons[2]?.classList.remove('hidden'); // alert-circle
 
             const iconDiv = stepElement.querySelector('.step-icon');
-            iconDiv.classList.remove('bg-white/20', 'bg-blue-500/40', 'ring-2', 'ring-blue-400/30');
-            iconDiv.classList.add('bg-red-500/60');
+            iconDiv.classList.remove('theme-glass-panel/20', 'btn-premium/40', 'ring-2', 'ring-blue-400/30');
+            iconDiv.classList.add('btn-premium-red/60');
             const stepIcon = iconDiv.querySelector('i');
             if (stepIcon) {
                 stepIcon.classList.remove('text-white/60');
@@ -362,12 +364,10 @@ export class SystemLoader {
     removeLoadingScreen() {
         const loadingScreen = document.getElementById('system-loading-screen');
         if (loadingScreen) {
+            // Fade-out rápido: 150ms é suficiente para não parecer brusco mas sumir logo
+            loadingScreen.style.transition = 'opacity 0.15s ease-out';
             loadingScreen.style.opacity = '0';
-            loadingScreen.style.transition = 'opacity 0.3s ease-out';
-
-            setTimeout(() => {
-                loadingScreen.remove();
-            }, 300);
+            setTimeout(() => loadingScreen.remove(), 150);
         }
     }
 

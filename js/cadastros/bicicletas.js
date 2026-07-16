@@ -252,7 +252,7 @@ export class BicicletasManager {
         const canEditClients = Auth.hasPermission('clientes', 'editar');
 
         const bikesHTML = client.bicicletas.length > 0 ? client.bicicletas.map(bike => `
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 dark:bg-slate-700/40 dark:border-slate-700">
+            <div class="theme-glass-panel p-4 rounded-lg border border-slate-200 dark:border-slate-700">
                <div class="flex justify-between items-start">
                     <div class="flex items-start gap-3 flex-1">
                         ${bike.foto ? `
@@ -261,7 +261,7 @@ export class BicicletasManager {
                             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-md"></div>
                         </div>
                         ` : `
-                        <div class="w-16 h-16 flex-shrink-0 bg-slate-200 dark:bg-slate-600 rounded-md flex items-center justify-center text-slate-400 dark:text-slate-300">
+                        <div class="w-16 h-16 flex-shrink-0 bg-white/5  rounded-md flex items-center justify-center text-slate-400 dark:text-slate-300">
                             <i data-lucide="bike" class="w-8 h-8"></i>
                         </div>
                         `}
@@ -279,7 +279,7 @@ export class BicicletasManager {
                         ` : ''}
                     </div>
                     ${canAddRegistros ? `
-                    <button class="add-registro-btn flex items-center text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-md shadow-sm transition-colors dark:bg-blue-500 dark:hover:bg-blue-600" data-bike-id="${bike.id}">
+                    <button class="add-registro-btn flex items-center text-sm font-medium text-white btn-premium px-3 py-1 rounded-md shadow-sm transition-colors  dark:hover:btn-premium" data-bike-id="${bike.id}">
                         <i data-lucide="log-in" class="h-4 w-4 mr-1"></i>
                         Registrar Entrada
                     </button>
@@ -305,16 +305,16 @@ export class BicicletasManager {
         }
         const currentSession = Auth.getCurrentSession();
         const currentUsername = currentSession?.username || '';
-        const categoryBadge = client.categoria ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 ml-3">${client.categoria}</span>` : '';
+        const categoryBadge = client.categoria ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-800 dark:text-blue-300 ml-3">${client.categoria}</span>` : '';
 
         const commentsHTML = comentarios.length > 0 ? comentarios.map(comment => {
             const commentDate = new Date(comment.data);
             const isOwner = currentUsername && comment.usuario === currentUsername;
             const canDeleteComment = isOwner || canEditClients;
             return `
-                <div class="flex gap-3 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
+                <div class="flex gap-3 p-3 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 border border-amber-200 dark:border-amber-800">
                     <div class="flex-shrink-0">
-                        <div class="flex items-center justify-center w-8 h-8 bg-amber-100 dark:bg-amber-900/30 rounded-full">
+                        <div class="flex items-center justify-center w-8 h-8 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-full">
                             <i data-lucide="user" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
                         </div>
                     </div>
@@ -352,13 +352,13 @@ export class BicicletasManager {
                         <button id="open-comments-btn" class="relative text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" title="Comentários do cliente">
                             <i data-lucide="message-circle" class="h-5 w-5"></i>
                             ${comentarios.length > 0 ? `
-                            <span class="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-amber-500 rounded-full">${comentarios.length}</span>
+                            <span class="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 text-xs font-bold text-white btn-premium-amber rounded-full">${comentarios.length}</span>
                             ` : ''}
                         </button>
                     </div>
                 </div>
                 ${Auth.hasPermission('clientes', 'editar') ? `
-                <button id="add-bike-to-client-btn" class="flex items-center text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md shadow-sm transition-colors dark:bg-blue-500 dark:hover:bg-blue-600">
+                <button id="add-bike-to-client-btn" class="flex items-center text-sm font-medium text-white btn-premium px-4 py-2 rounded-md shadow-sm transition-colors  dark:hover:btn-premium">
                     <i data-lucide="plus" class="h-4 w-4 mr-1"></i>
                     Adicionar Bicicleta
                 </button>

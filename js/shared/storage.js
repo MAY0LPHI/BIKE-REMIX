@@ -100,6 +100,51 @@ function normalizeClients(clients) {
 export const Storage = {
     _saveTimeout: null,
 
+    _checkAndResolveAusentes(client) {
+        if (!client.comentarios || !Array.isArray(client.comentarios) || client.comentarios.length === 0) return;
+
+        const temTelefone = !!(client.telefone && client.telefone.replace(/\D/g, ''));
+        const temBike = !!(client.bicicletas && client.bicicletas.length > 0);
+        const temCpf = !!(client.cpf && client.cpf.replace(/\D/g, ''));
+
+        client.comentarios = client.comentarios.filter(c => {
+            if (c.texto === 'Atualizar número de telefone — sem registro na planilha principal') {
+                return !temTelefone; 
+            }
+            
+            if (c.texto.startsWith('Atualizar cadastro:')) {
+                const textPart = c.texto.replace('Atualizar cadastro:', '').trim();
+                const parts = textPart.split(',').map(p => p.trim());
+                
+                let stillMissing = [];
+                let shouldKeep = false;
+                
+                if (parts.includes('Sem Telefone') && !temTelefone) {
+                    stillMissing.push('Sem Telefone');
+                    shouldKeep = true;
+                }
+                if (parts.includes('Sem Bike') && !temBike) {
+                    stillMissing.push('Sem Bike');
+                    shouldKeep = true;
+                }
+                if (parts.includes('Sem CPF') && !temCpf) {
+                    stillMissing.push('Sem CPF');
+                    shouldKeep = true;
+                }
+                
+                if (!shouldKeep) {
+                    return false; 
+                } else if (stillMissing.length !== parts.length) {
+                    c.texto = 'Atualizar cadastro: ' + stillMissing.join(', ');
+                    return true;
+                }
+                
+                return true;
+            }
+            return true;
+        });
+    },
+
     async _performSave(clients, syncToDatabase, onProgress) {
         if (isElectron) {
             await window.electron.saveClients(clients);
@@ -174,6 +219,8 @@ export const Storage = {
     },
 
     async saveClient(client) {
+        this._checkAndResolveAusentes(client);
+
         if (isElectron) {
             const clients = await this.loadClients();
             const index = clients.findIndex(c => c.id === client.id);

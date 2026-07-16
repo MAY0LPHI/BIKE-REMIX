@@ -296,9 +296,9 @@ export class RegistrosManager {
         // HTML do botão de filtro (fica na toolbar)
         const filterBtnHTML = `
             <div class="relative">
-                <button id="filter-btn-registros" class="relative p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors" title="Filtrar registros">
+                <button id="filter-btn-registros" class="relative p-2 text-slate-600 dark:text-slate-300 hover:theme-glass-panel  rounded-lg transition-colors" title="Filtrar registros">
                     <i data-lucide="filter" class="w-5 h-5"></i>
-                    <span id="filter-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center font-bold">0</span>
+                    <span id="filter-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 btn-premium text-white text-xs rounded-full flex items-center justify-center font-bold">0</span>
                 </button>
             </div>
         `;
@@ -306,7 +306,7 @@ export class RegistrosManager {
         // HTML do modal de filtros (vai direto no body para garantir centralização perfeita)
         const filterModalHTML = `
             <div id="filter-dropdown-registros" class="hidden fixed inset-0 bg-black/50 z-[9999] flex items-center justify-center p-4" style="backdrop-filter: blur(2px);">
-                <div class="bg-white dark:bg-slate-800 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-md max-h-[90vh] flex flex-col">
+                <div class="theme-glass-panel rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-md max-h-[90vh] flex flex-col">
                     <!-- Cabeçalho -->
                     <div class="p-4 border-b border-slate-200 dark:border-slate-700">
                         <div class="flex items-center justify-between">
@@ -314,7 +314,7 @@ export class RegistrosManager {
                                 <i data-lucide="sliders" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
                                 Filtros de Registros
                             </h3>
-                            <button id="close-filter-modal-btn" class="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors">
+                            <button id="close-filter-modal-btn" class="p-1 hover:theme-glass-panel  rounded transition-colors">
                                 <i data-lucide="x" class="w-5 h-5 text-slate-500"></i>
                             </button>
                         </div>
@@ -329,28 +329,28 @@ export class RegistrosManager {
                                 Status
                             </label>
                             <div class="space-y-2">
-                                <label class="flex items-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 p-2 rounded transition-colors">
+                                <label class="flex items-center cursor-pointer hover:theme-glass-panel p-2 rounded transition-colors">
                                     <input type="checkbox" class="filter-status rounded text-blue-600" value="em-aberto" />
                                     <span class="ml-2 text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
                                         <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
                                         Em Aberto
                                     </span>
                                 </label>
-                                <label class="flex items-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 p-2 rounded transition-colors">
+                                <label class="flex items-center cursor-pointer hover:theme-glass-panel p-2 rounded transition-colors">
                                     <input type="checkbox" class="filter-status rounded text-blue-600" value="saida" />
                                     <span class="ml-2 text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
                                         <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
                                         Saída Registrada
                                     </span>
                                 </label>
-                                <label class="flex items-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 p-2 rounded transition-colors">
+                                <label class="flex items-center cursor-pointer hover:theme-glass-panel p-2 rounded transition-colors">
                                     <input type="checkbox" class="filter-status rounded text-blue-600" value="pernoite" />
                                     <span class="ml-2 text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
                                         <i data-lucide="moon" class="w-4 h-4 text-purple-500"></i>
                                         Pernoite (24h+)
                                     </span>
                                 </label>
-                                <label class="flex items-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 p-2 rounded transition-colors">
+                                <label class="flex items-center cursor-pointer hover:theme-glass-panel p-2 rounded transition-colors">
                                     <input type="checkbox" class="filter-status rounded text-blue-600" value="acesso-removido" />
                                     <span class="ml-2 text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
                                         <i data-lucide="x-circle" class="w-4 h-4 text-red-500"></i>
@@ -372,10 +372,10 @@ export class RegistrosManager {
 
                     <!-- Rodapé -->
                     <div class="p-4 border-t border-slate-200 dark:border-slate-700 flex gap-2">
-                        <button id="clear-filters-btn" class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-lg transition-colors font-medium">
+                        <button id="clear-filters-btn" class="flex-1 px-4 py-2 theme-glass-panel hover:bg-white/5   text-slate-700 dark:text-slate-200 rounded-lg transition-colors font-medium">
                             Limpar
                         </button>
-                        <button id="apply-filters-btn" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium">
+                        <button id="apply-filters-btn" class="flex-1 px-4 py-2 btn-premium text-white rounded-lg transition-colors font-medium">
                             Aplicar Filtros
                         </button>
                     </div>
@@ -515,10 +515,10 @@ export class RegistrosManager {
             const time = new Date(req.timestamp).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
             return `
-                <div class="bg-white dark:bg-slate-700/50 p-4 rounded-lg border border-slate-200 dark:border-slate-600 shadow-sm">
+                <div class="theme-glass-panel p-4 rounded-lg border border-slate-200 dark:border-slate-600 shadow-sm">
                     <div class="flex justify-between items-start mb-2">
                         <div>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${req.tipo === 'entrada' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'}">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${req.tipo === 'entrada' ? 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-800 dark:text-green-300' : 'bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-800 dark:text-red-300'}">
                                 ${req.tipo === 'entrada' ? 'Entrada' : 'Saída'}
                             </span>
                             <span class="ml-2 text-xs text-slate-500 dark:text-slate-400">${time}</span>
@@ -534,11 +534,11 @@ export class RegistrosManager {
                     </div>
 
                     <div class="flex gap-2">
-                        <button class="flex-1 bg-green-600 hover:bg-green-700 text-white text-xs font-medium py-2 px-3 rounded-md transition-colors request-action-btn"
+                        <button class="flex-1 btn-premium text-white text-xs font-medium py-2 px-3 rounded-md transition-colors request-action-btn"
                                 data-index="${requisicaoIndex}" data-action="approve">
                             Aprovar
                         </button>
-                        <button class="flex-1 bg-red-600 hover:bg-red-700 text-white text-xs font-medium py-2 px-3 rounded-md transition-colors request-action-btn"
+                        <button class="flex-1 btn-premium-red  text-white text-xs font-medium py-2 px-3 rounded-md transition-colors request-action-btn"
                                 data-index="${requisicaoIndex}" data-action="reject">
                             Rejeitar
                         </button>
@@ -803,7 +803,7 @@ export class RegistrosManager {
             }
 
             return `
-                <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg mb-2">
+                <div class="flex items-center justify-between p-3 theme-glass-panel rounded-lg mb-2">
                     <div class="flex-1 min-w-0 pr-3">
                         <div class="flex justify-between items-start gap-2">
                              <div class="min-w-0">
@@ -817,7 +817,7 @@ export class RegistrosManager {
                             ${bike.modelo} - ${bike.marca}
                         </p>
                     </div>
-                    <button class="edit-categoria-registro-btn flex-shrink-0 p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded transition-colors" data-registro-id="${registro.id}" title="Editar registro">
+                    <button class="edit-categoria-registro-btn flex-shrink-0 p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded transition-colors" data-registro-id="${registro.id}" title="Editar registro">
                         <i data-lucide="pencil" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -875,7 +875,7 @@ export class RegistrosManager {
             }
 
             return `
-                <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg mb-2">
+                <div class="flex items-center justify-between p-3 theme-glass-panel rounded-lg mb-2">
                     <div class="flex-1 min-w-0 pr-3">
                         <div class="flex justify-between items-start gap-2">
                              <div class="min-w-0">
@@ -889,7 +889,7 @@ export class RegistrosManager {
                             ${bike.modelo} - ${bike.marca}
                         </p>
                     </div>
-                    <button class="edit-categoria-registro-btn flex-shrink-0 p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded transition-colors" data-registro-id="${registro.id}" title="Editar registro">
+                    <button class="edit-categoria-registro-btn flex-shrink-0 p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded transition-colors" data-registro-id="${registro.id}" title="Editar registro">
                         <i data-lucide="pencil" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -2031,7 +2031,7 @@ export class RegistrosManager {
                             <tr class="border-b border-slate-100 dark:border-slate-700/50">
                                 <td class="py-2 pr-2 text-slate-600 dark:text-slate-300">${new Date(reg.dataHoraEntrada).toLocaleString('pt-BR')}</td>
                                 <td class="py-2 px-2 text-slate-600 dark:text-slate-300">
-                                    ${reg.dataHoraSaida ? new Date(reg.dataHoraSaida).toLocaleString('pt-BR') : '<span class="text-xs font-medium text-amber-600 bg-amber-100 dark:text-amber-400 dark:bg-amber-900/50 px-2 py-1 rounded-full">Em aberto</span>'}
+                                    ${reg.dataHoraSaida ? new Date(reg.dataHoraSaida).toLocaleString('pt-BR') : '<span class="text-xs font-medium text-amber-600 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 dark:text-amber-400 px-2 py-1 rounded-full">Em aberto</span>'}
                                 </td>
                             </tr>
                         `).join('')}
@@ -2122,7 +2122,7 @@ export class RegistrosManager {
                         <span>Registro</span>
                     </h3>
                     <table class="w-full text-xs">
-                        <thead class="text-left bg-slate-50 dark:bg-slate-700/40">
+                        <thead class="text-left theme-glass-panel">
                             <tr class="border-b border-slate-200 dark:border-slate-700">
                                 <th class="font-semibold text-slate-600 dark:text-slate-300 p-2">Cliente</th>
                                 <th class="font-semibold text-slate-600 dark:text-slate-300 p-2">Categoria</th>
@@ -2185,15 +2185,15 @@ export class RegistrosManager {
                     if (!Array.isArray(c)) { c = []; }
                     return c.length > 0 ? `
                         <div class="relative inline-block ml-1">
-                            <button class="view-comments-btn flex items-center justify-center w-8 h-8 bg-amber-100 dark:bg-amber-900/30 rounded-full cursor-pointer" 
+                            <button class="view-comments-btn flex items-center justify-center w-8 h-8 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-full cursor-pointer" 
                                     data-client-id="${lClient.id}"
                                     title="Ver comentários">
                                 <i data-lucide="message-circle" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
                             </button>
-                            <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-amber-500 rounded-full">${c.length}</span>
+                            <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white btn-premium-amber rounded-full">${c.length}</span>
                         </div>
                     ` : `
-                        <button class="view-comments-btn text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 transition-colors p-1 rounded hover:bg-amber-50 dark:hover:bg-amber-900/20 ml-1" 
+                        <button class="view-comments-btn text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 transition-colors p-1 rounded hover:bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 ml-1" 
                                 data-client-id="${lClient.id}"
                                 title="Ver comentários">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -2202,7 +2202,7 @@ export class RegistrosManager {
                 })();
 
                 const editBtn = canEditRegistros ? `
-                    <button class="edit-registro-btn text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 ml-1" 
+                    <button class="edit-registro-btn text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors p-1 rounded hover:theme-glass-panel  ml-1" 
                             data-registro-id="${lRegistro.id}"
                             title="Editar registro">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2214,7 +2214,7 @@ export class RegistrosManager {
 
                 // Chevron do histórico
                 const chevronBtn = `
-                     <button class="flex items-center p-1 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors mr-2"
+                     <button class="flex items-center p-1 rounded-full hover:bg-white/5  text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors mr-2"
                             title="Ver histórico (${group.items.length - 1} anteriores)"
                             onclick="window.app.registrosManager.toggleGroup('${lClient.id}', '${lBike.id}')">
                          <span class="text-[10px] font-bold mr-1 hidden sm:inline whitespace-nowrap">Histórico</span>
@@ -2259,8 +2259,8 @@ export class RegistrosManager {
                         // PERNOITE ATIVO
                         statusAndRevertHtml = `
                              <div class="flex items-center gap-2">
-                                <span class="text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full">PERNOITE Ativo</span>
-                                ${canEditRegistros ? `<button class="reverter-pernoite-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                <span class="text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full">PERNOITE Ativo</span>
+                                ${canEditRegistros ? `<button class="reverter-pernoite-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20" 
                                         data-registro-id="${lRegistro.id}"
                                         title="Reverter pernoite">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2303,8 +2303,8 @@ export class RegistrosManager {
                         // CONCLUÍDO / REMOVIDO
                         statusAndRevertHtml = `
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-medium ${lRegistro.acessoRemovido ? 'text-red-600 bg-red-100 dark:text-red-400 dark:bg-red-900/50' : 'text-green-600 bg-green-100 dark:text-green-400 dark:bg-green-900/50'} px-2 py-1 rounded-full">${lRegistro.acessoRemovido ? 'Acesso Removido' : 'Concluído'}</span>
-                                ${canEditRegistros ? `<button class="reverter-acao-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                <span class="text-xs font-medium ${lRegistro.acessoRemovido ? 'text-red-600 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 dark:text-red-400' : 'text-green-600 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 dark:text-green-400'} px-2 py-1 rounded-full">${lRegistro.acessoRemovido ? 'Acesso Removido' : 'Concluído'}</span>
+                                ${canEditRegistros ? `<button class="reverter-acao-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20" 
                                         data-registro-id="${lRegistro.id}"
                                         title="Reverter ação">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2344,7 +2344,7 @@ export class RegistrosManager {
                     let actionsHtml = '';
                     if (!reg.dataHoraSaida && !reg.pernoite) {
                         actionsHtml = `
-                            <button class="register-saida-btn text-xs bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-900/30 dark:hover:bg-red-800/50 dark:text-red-300 px-2 py-1 rounded transition-colors border border-red-200 dark:border-red-800" 
+                            <button class="register-saida-btn text-xs bg-red-500/10 hover:bg-red-500/20 border border-red-500/20  text-red-700 dark:text-red-300 px-2 py-1 rounded transition-colors border border-red-200 dark:border-red-800" 
                                     data-registro-id="${reg.id}" data-client-id="${lClient.id}" data-bike-id="${lBike.id}">
                                 Registrar Saída
                             </button>
@@ -2361,7 +2361,7 @@ export class RegistrosManager {
                     ` : '';
 
                     return `
-                        <tr class="border-b border-slate-100 dark:border-slate-700/50 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                        <tr class="border-b border-slate-100 dark:border-slate-700/50 last:border-0 hover:theme-glass-panel transition-colors">
                             <td class="px-4 py-2 text-xs text-slate-500 dark:text-slate-400 w-12 text-center">${index + 1}º</td>
                             <td class="px-4 py-2 text-sm text-slate-700 dark:text-slate-300">
                                 ${new Date(reg.dataHoraEntrada).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
@@ -2382,14 +2382,14 @@ export class RegistrosManager {
 
                 return `
                     <!-- Linha Mestra (Último Registro) -->
-                     <tr class="record-row border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group-row cursor-pointer" data-registro-id="${lRegistro.id}" data-saida-registrada="${lRegistro.dataHoraSaida ? 'true' : 'false'}" data-pernoite="${lRegistro.pernoite ? 'true' : 'false'}" title="${!lRegistro.dataHoraSaida && !lRegistro.pernoite ? 'Duplo clique para registrar saída rápida' : ''}">
+                     <tr class="record-row border-b border-slate-100 dark:border-slate-700 hover:theme-glass-panel transition-colors group-row cursor-pointer" data-registro-id="${lRegistro.id}" data-saida-registrada="${lRegistro.dataHoraSaida ? 'true' : 'false'}" data-pernoite="${lRegistro.pernoite ? 'true' : 'false'}" title="${!lRegistro.dataHoraSaida && !lRegistro.pernoite ? 'Duplo clique para registrar saída rápida' : ''}">
                         \u003ctd class="p-2 align-top">
                              <div class="flex items-center gap-2">
                                 <div class="flex-1 min-w-0">
                                     <p class="font-medium text-slate-800 dark:text-slate-100 truncate" title="${lClient.nome}">${lClient.nome}</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${lClient.cpf}</p>
                                 </div>
-                                <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 text-xs font-bold border border-blue-200 dark:border-blue-800 whitespace-nowrap" title="${group.items.length} acessos no total">
+                                <span class="px-2 py-0.5 rounded-full bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold border border-blue-200 dark:border-blue-800 whitespace-nowrap" title="${group.items.length} acessos no total">
                                     ${group.items.length} acessos
                                 </span>
                             </div>
@@ -2403,9 +2403,9 @@ export class RegistrosManager {
                         </td>
                         \u003ctd class="p-2 align-top text-slate-600 dark:text-slate-300 whitespace-nowrap">
                             ${lRegistro.pernoite && lRegistro.dataHoraEntradaOriginal ?
-                        `${new Date(lRegistro.dataHoraEntradaOriginal).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
+                        `${new Date(lRegistro.dataHoraEntradaOriginal).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
                         : lRegistro.pernoite ?
-                            `${new Date(lRegistro.dataHoraEntrada).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
+                            `${new Date(lRegistro.dataHoraEntrada).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
                             : new Date(lRegistro.dataHoraEntrada).toLocaleString('pt-BR')}
                         </td>
                         \u003ctd class="p-2 align-top text-slate-600 dark:text-slate-300 whitespace-nowrap">
@@ -2417,15 +2417,15 @@ export class RegistrosManager {
                     </tr>
                     
                     <!-- Linha de Detalhes (Expandível - Histórico) -->
-                    <tr class="${isExpanded ? '' : 'hidden'} bg-slate-50/50 dark:bg-slate-800/30 shadow-inner group-details-row">
+                    <tr class="${isExpanded ? '' : 'hidden'} theme-glass-panel/50 shadow-inner group-details-row">
                         <td colspan="7" class="p-0 border-b border-slate-200 dark:border-slate-700">
                             <div class="p-4 pl-12">
                                 <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                                     <i data-lucide="history" class="w-3 h-3"></i>
                                     Histórico Anterior (${previousItems.length})
                                 </p>
-                                <table class="w-full text-left bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
-                                     <thead class="bg-slate-100 dark:bg-slate-700/50 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                <table class="w-full text-left theme-glass-panel rounded-lg overflow-hidden">
+                                     <thead class="theme-glass-panel text-xs text-slate-500 dark:text-slate-400 font-medium">
                                         <tr>
                                             <th class="px-4 py-2 w-12 text-center">#</th>
                                             <th class="px-4 py-2">Entrada</th>
@@ -2447,7 +2447,7 @@ export class RegistrosManager {
                 const { client, bike, registro } = group.items[0];
 
                 return `
-                                        <tr class="record-row border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors" data-registro-id="${registro.id}" data-saida-registrada="${registro.dataHoraSaida ? 'true' : 'false'}" data-pernoite="${registro.pernoite ? 'true' : 'false'}" title="${!registro.dataHoraSaida && !registro.pernoite ? 'Duplo clique para registrar saída rápida' : ''}">
+                                        <tr class="record-row border-b border-slate-100 dark:border-slate-700 hover:theme-glass-panel cursor-pointer transition-colors" data-registro-id="${registro.id}" data-saida-registrada="${registro.dataHoraSaida ? 'true' : 'false'}" data-pernoite="${registro.pernoite ? 'true' : 'false'}" title="${!registro.dataHoraSaida && !registro.pernoite ? 'Duplo clique para registrar saída rápida' : ''}">
                                             \u003ctd class="p-2 align-top">
                                                 <div class="flex-1 min-w-0">
                                                     <p class="font-medium text-slate-800 dark:text-slate-100 truncate" title="${client.nome}">${client.nome}</p>
@@ -2463,9 +2463,9 @@ export class RegistrosManager {
                                             </td>
                                             \u003ctd class="p-2 align-top text-slate-600 dark:text-slate-300 whitespace-nowrap">
                                                 ${registro.pernoite && registro.dataHoraEntradaOriginal ?
-                        `${new Date(registro.dataHoraEntradaOriginal).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
+                        `${new Date(registro.dataHoraEntradaOriginal).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
                         : registro.pernoite ?
-                            `${new Date(registro.dataHoraEntrada).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
+                            `${new Date(registro.dataHoraEntrada).toLocaleString('pt-BR')} <span class="ml-2 text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>`
                             : new Date(registro.dataHoraEntrada).toLocaleString('pt-BR')}
                                             </td>
                                             \u003ctd class="p-2 align-top text-slate-600 dark:text-slate-300 whitespace-nowrap">${registro.dataHoraSaida ? new Date(registro.dataHoraSaida).toLocaleString('pt-BR') : ''}</td>
@@ -2505,8 +2505,8 @@ export class RegistrosManager {
                                                                 </div>
                                                             </div>
                                                             <div class="flex items-center gap-2">
-                                                                <span class="text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full">PERNOITE Ativo</span>
-                                                                ${canEditRegistros ? `<button class="reverter-pernoite-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                                                <span class="text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full">PERNOITE Ativo</span>
+                                                                ${canEditRegistros ? `<button class="reverter-pernoite-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20" 
                                                                         data-registro-id="${registro.id}"
                                                                         title="Reverter pernoite">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2520,8 +2520,8 @@ export class RegistrosManager {
                                                         </div>
                                                     ` : registro.dataHoraSaida && canEditRegistros ? `
                                                         <div class="flex items-center gap-2">
-                                                            <span class="text-xs font-medium ${registro.acessoRemovido ? 'text-red-600 bg-red-100 dark:text-red-400 dark:bg-red-900/50' : 'text-green-600 bg-green-100 dark:text-green-400 dark:bg-green-900/50'} px-2 py-1 rounded-full">${registro.acessoRemovido ? 'Acesso Removido' : 'Concluído'}</span>
-                                                            <button class="reverter-acao-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20" 
+                                                            <span class="text-xs font-medium ${registro.acessoRemovido ? 'text-red-600 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 dark:text-red-400' : 'text-green-600 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 dark:text-green-400'} px-2 py-1 rounded-full">${registro.acessoRemovido ? 'Acesso Removido' : 'Concluído'}</span>
+                                                            <button class="reverter-acao-btn text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors p-1 rounded hover:bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20" 
                                                                     data-registro-id="${registro.id}"
                                                                     title="Reverter ação">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2533,7 +2533,7 @@ export class RegistrosManager {
                                                             </button>
                                                         </div>
                                                     ` : registro.dataHoraSaida ? `
-                                                        <span class="text-xs font-medium ${registro.acessoRemovido ? 'text-red-600 bg-red-100 dark:text-red-400 dark:bg-red-900/50' : 'text-green-600 bg-green-100 dark:text-green-400 dark:bg-green-900/50'} px-2 py-1 rounded-full">${registro.acessoRemovido ? 'Acesso Removido' : 'Concluído'}</span>
+                                                        <span class="text-xs font-medium ${registro.acessoRemovido ? 'text-red-600 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 dark:text-red-400' : 'text-green-600 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 dark:text-green-400'} px-2 py-1 rounded-full">${registro.acessoRemovido ? 'Acesso Removido' : 'Concluído'}</span>
                                                     ` : `
                                                         <span class="text-xs text-slate-500">Sem ações disponíveis</span>
                                                     `}
@@ -2545,15 +2545,15 @@ export class RegistrosManager {
                         if (!Array.isArray(c)) { c = []; }
                         return c.length > 0 ? `
                                                                 <div class="relative">
-                                                                    <button class="view-comments-btn flex items-center justify-center w-8 h-8 bg-amber-100 dark:bg-amber-900/30 rounded-full cursor-pointer" 
+                                                                    <button class="view-comments-btn flex items-center justify-center w-8 h-8 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-full cursor-pointer" 
                                                                             data-client-id="${client.id}"
                                                                             title="Ver comentários">
                                                                         <i data-lucide="message-circle" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
                                                                     </button>
-                                                                    <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-amber-500 rounded-full">${c.length}</span>
+                                                                    <span class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white btn-premium-amber rounded-full">${c.length}</span>
                                                                 </div>
                                                             ` : `
-                                                                <button class="view-comments-btn text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 transition-colors p-1 rounded hover:bg-amber-50 dark:hover:bg-amber-900/20" 
+                                                                <button class="view-comments-btn text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 transition-colors p-1 rounded hover:bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20" 
                                                                         data-client-id="${client.id}"
                                                                         title="Ver comentários">
                                                                     <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -2561,7 +2561,7 @@ export class RegistrosManager {
                                                             `;
                     })()}
                                                         ${canEditRegistros ? `
-                                                        <button class="edit-registro-btn text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700" 
+                                                        <button class="edit-registro-btn text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors p-1 rounded hover:theme-glass-panel " 
                                                                 data-registro-id="${registro.id}"
                                                                 title="Editar registro">
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2642,7 +2642,7 @@ export class RegistrosManager {
             };
             const iconName = iconMap[emoji] || 'circle';
             return `
-                        <div class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors cursor-pointer categoria-box" data-categoria="${categoria}">
+                        <div class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700 theme-glass-panel/30 hover:theme-glass-panel transition-colors cursor-pointer categoria-box" data-categoria="${categoria}">
                             <i data-lucide="${iconName}" class="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0"></i>
                             <div class="flex-1">
                                 <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${categoria}</p>
@@ -2667,12 +2667,12 @@ export class RegistrosManager {
         return `
             <div class="space-y-3">
                 ${pernoiteRecords.map(({ client, bike, registro }) => `
-                    <div class="flex items-center justify-between p-3 rounded-lg border border-purple-200 dark:border-purple-800/50 bg-purple-50 dark:bg-purple-900/20">
+                    <div class="flex items-center justify-between p-3 rounded-lg border border-purple-200 dark:border-purple-800/50 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20">
                         <div class="flex-1">
                             <p class="font-medium text-slate-800 dark:text-slate-100">${client.nome}</p>
                             <p class="text-xs text-slate-500 dark:text-slate-400">${bike.modelo} (${bike.marca} - ${bike.cor})</p>
                         </div>
-                        <span class="text-xs font-medium text-purple-600 bg-purple-100 dark:text-purple-400 dark:bg-purple-900/50 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>
+                        <span class="text-xs font-medium text-purple-600 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 dark:text-purple-400 px-2 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="moon" class="w-3 h-3"></i> PERNOITE</span>
                     </div>
                 `).join('')}
             </div>

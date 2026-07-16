@@ -279,20 +279,20 @@ class MobileAccess {
         icon.className = 'w-8 h-8';
 
         if (type === 'error') {
-            container.classList.add('bg-red-100');
+            container.classList.add('bg-red-500/10 hover:bg-red-500/20 border border-red-500/20');
             icon.classList.add('text-red-600');
             icon.setAttribute('data-lucide', 'alert-circle');
-            this.elements.btnCloseNotification.className = 'w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md';
+            this.elements.btnCloseNotification.className = 'w-full btn-premium-red  text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md';
         } else if (type === 'warning') {
-            container.classList.add('bg-amber-100');
+            container.classList.add('bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20');
             icon.classList.add('text-amber-600');
             icon.setAttribute('data-lucide', 'alert-triangle');
-            this.elements.btnCloseNotification.className = 'w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md';
+            this.elements.btnCloseNotification.className = 'w-full btn-premium-amber  text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md';
         } else {
-            container.classList.add('bg-blue-100');
+            container.classList.add('bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20');
             icon.classList.add('text-blue-600');
             icon.setAttribute('data-lucide', 'info');
-            this.elements.btnCloseNotification.className = 'w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md';
+            this.elements.btnCloseNotification.className = 'w-full btn-premium text-white font-bold py-3 px-4 rounded-xl transition-colors active:scale-95 shadow-md';
         }
 
         if (window.lucide) {
@@ -342,9 +342,9 @@ class MobileAccess {
                     // We map the click to the global window.app instance
                     return `
                     <li>
-                        <button type="button" class="w-full text-left px-4 py-4 text-white hover:bg-white/10 active:bg-white/20 transition-colors flex items-center gap-3 border-b border-white/5 last:border-0"
+                        <button type="button" class="w-full text-left px-4 py-4 text-white hover:theme-glass-panel/10 active:theme-glass-panel/20 transition-colors flex items-center gap-3 border-b border-white/5 last:border-0"
                             onclick="window.app.selectBike('${bike.id}', '${displayName}')">
-                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 shadow-inner">
+                            <div class="w-10 h-10 rounded-full theme-glass-panel/10 flex items-center justify-center flex-shrink-0 shadow-inner">
                                 <i data-lucide="bike" class="w-5 h-5 text-white"></i>
                             </div>
                             <span class="font-medium text-sm truncate flex-1">${displayName}</span>

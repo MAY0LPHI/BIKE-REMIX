@@ -168,7 +168,7 @@ export class ConexoesQRManager {
                     <i data-lucide="alert-circle" class="h-12 w-12 text-red-500 mx-auto mb-2"></i>
                     <p class="text-red-600 dark:text-red-400">${message}</p>
                     <button id="retry-load-solicitacoes" 
-                            class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            class="mt-4 px-4 py-2 btn-premium text-white rounded-md ">
                         Tentar Novamente
                     </button>
                 </div>
@@ -231,15 +231,15 @@ export class ConexoesQRManager {
             minute: '2-digit'
         });
 
-        const statusClass = s.status === 'pendente' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400' :
-            s.status === 'aprovado' ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400' :
-                'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400';
+        const statusClass = s.status === 'pendente' ? 'bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/20 text-yellow-800 dark:text-yellow-400' :
+            s.status === 'aprovado' ? 'bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-800 dark:text-green-400' :
+                'bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-800 dark:text-red-400';
 
         const statusText = s.status === 'pendente' ? 'Pendente' :
             s.status === 'aprovado' ? 'Aprovado' : 'Rejeitado';
 
         return `
-            <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4 mb-4 hover:shadow-md transition-shadow">
+            <div class="theme-glass-panel rounded-lg p-4 mb-4 hover:shadow-md transition-shadow">
                 <div class="flex justify-between items-start">
                     <div class="flex-1">
                         <div class="flex items-center gap-2 mb-2">
@@ -283,12 +283,12 @@ export class ConexoesQRManager {
                     ${s.status === 'pendente' ? `
                     <div class="flex gap-2 ml-4">
                         <button data-action="aprovar" data-id="${s.id}" 
-                                class="flex items-center px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-md transition-colors">
+                                class="flex items-center px-3 py-2 btn-premium text-white text-sm font-medium rounded-md transition-colors">
                             <i data-lucide="check" class="h-4 w-4 mr-1"></i>
                             Aprovar
                         </button>
                         <button data-action="rejeitar" data-id="${s.id}" 
-                                class="flex items-center px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-md transition-colors">
+                                class="flex items-center px-3 py-2 btn-premium-red  text-white text-sm font-medium rounded-md transition-colors">
                             <i data-lucide="x" class="h-4 w-4 mr-1"></i>
                             Rejeitar
                         </button>

@@ -1,17 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-    --color-primary: #2563eb;
-    --color-secondary: #1e40af;
+    /* Color Palette */
+    --color-primary: #3b82f6;          /* Vibrant Blue */
+    --color-primary-hover: #2563eb;    /* Royal Blue */
+    --color-primary-rgb: 59, 130, 246;
+    
+    --color-indigo: #6366f1;           /* Premium Accent */
+    --color-indigo-hover: #4f46e5;
+    --color-indigo-rgb: 99, 102, 241;
+
+    --color-success: #10b981;          /* Emerald Success */
+    --color-success-hover: #059669;
+    --color-success-rgb: 16, 185, 129;
+
+    --color-danger: #ef4444;           /* Coral Rose Danger */
+    --color-danger-hover: #dc2626;
+    --color-danger-rgb: 239, 68, 68;
+
+    --color-warning: #f59e0b;          /* Amber Warning */
+    --color-warning-hover: #d97706;
+    --color-warning-rgb: 245, 158, 11;
+
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-slate-950: #0b0f19;
+
+    /* Depth/Shadows (Multi-layered, extremely soft) */
+    --shadow-soft-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.03);
+    --shadow-soft-md: 0 12px 24px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+    --shadow-soft-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.01);
+    --shadow-premium: 0 30px 60px -15px rgba(0, 0, 0, 0.15), 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+    
+    /* Typography Engine */
+    --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+    /* Glassmorphism Defaults */
+    --glass-bg-light: rgba(255, 255, 255, 0.7);
+    --glass-border-light: rgba(255, 255, 255, 0.5);
+    --glass-blur-light: 24px;
+    
+    --glass-bg-dark: rgba(15, 23, 42, 0.5);
+    --glass-border-dark: rgba(255, 255, 255, 0.08);
+    --glass-blur-dark: 24px;
 }
 
 body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
 }
 
 .modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(15, 23, 42, 0.4);
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
 }
@@ -21,9 +76,7 @@ body {
 }
 
 html.dark .modal-backdrop {
-    background-color: rgba(15, 23, 42, 0.9);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
 .modal-content {
@@ -1030,212 +1083,242 @@ html.dark .client-item.dark\:bg-blue-900\/50 span {
 }
 
 /* ==========================================================
-   GLASSMORPHISM THEME UTILITIES
-   Theme-aware frosted glass panels, inputs, headers, etc.
+   GLASSMORPHISM THEME UTILITIES (UNIFIED PREMIUM LOOK)
    ========================================================== */
 
-/* Glass Panels (Replaces standard solid card backgrounds) */
-.theme-glass-panel {
-    background: rgba(255, 255, 255, 0.7) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(203, 213, 225, 0.6) !important;
-    /* slate-300 */
-    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06) !important;
-    transition: all 0.3s ease;
-}
-
-html.dark .theme-glass-panel {
-    background: rgba(30, 41, 59, 0.6) !important;
-    /* slate-800 with opacity */
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
-    /* slate-400 with opacity */
-    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.3) !important;
-}
-
-/* Glass Inputs (Replaces standard solid inputs) */
-.theme-glass-input {
-    background: rgba(255, 255, 255, 0.5) !important;
-    border: 1px solid rgba(203, 213, 225, 0.6) !important;
-    /* slate-300 */
-    color: #1e293b !important;
-    transition: all 0.2s ease;
-}
-
-.theme-glass-input:focus {
-    background: rgba(255, 255, 255, 0.8) !important;
-    border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
-    outline: none;
-}
-
-html.dark .theme-glass-input {
-    background: rgba(15, 23, 42, 0.4) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
-    /* slate-400 with opacity */
-    color: #f1f5f9 !important;
-}
-
-html.dark .theme-glass-input:focus {
-    background: rgba(15, 23, 42, 0.6) !important;
-    border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
-}
-
-/* Fix placeholder colors for glass inputs */
-.theme-glass-input::placeholder {
-    color: rgba(71, 85, 105, 0.7) !important;
-    /* slate-600 */
-}
-
-html.dark .theme-glass-input::placeholder {
-    color: rgba(148, 163, 184, 0.6) !important;
-    /* slate-400 */
-}
-
-/* Glass Header (Enhanced blur for main navigation) */
-.theme-glass-header {
-    background: rgba(255, 255, 255, 0.4) !important;
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.5) !important;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.2) !important;
-}
-
-html.dark .theme-glass-header {
-    background: rgba(15, 23, 42, 0.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Glass Table Rows */
-.theme-glass-table-row {
-    background-color: transparent !important;
-    transition: background-color 0.2s;
-}
-
-.theme-glass-table-row:hover {
-    background-color: rgba(241, 245, 249, 0.6) !important;
-    /* slate-100 */
-}
-
-html.dark .theme-glass-table-row:hover {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Glass Action Buttons (Like Mobile) */
-.theme-glass-action-btn {
+/* Panels */
+.theme-glass-panel, .glass-panel {
+    background: var(--glass-bg-light) !important;
+    backdrop-filter: blur(var(--glass-blur-light)) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(190%) !important;
+    border: 1px solid var(--glass-border-light) !important;
+    box-shadow: var(--shadow-soft-md) !important;
+    border-radius: 20px !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.theme-glass-panel:hover, .glass-panel:hover {
+    box-shadow: var(--shadow-soft-lg) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+html.dark .theme-glass-panel, html.dark .glass-panel {
+    background: var(--glass-bg-dark) !important;
+    backdrop-filter: blur(var(--glass-blur-dark)) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-dark)) saturate(150%) !important;
+    border: 1px solid var(--glass-border-dark) !important;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .theme-glass-panel:hover, html.dark .glass-panel:hover {
+    border-color: rgba(96, 165, 250, 0.25) !important;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.05) !important;
+}
+
+/* Modals */
+.modal-content {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: var(--shadow-premium) !important;
+    border-radius: 24px !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html.dark .modal-content {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(24px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Inputs */
+.theme-glass-input {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(203, 213, 225, 0.7) !important;
+    color: var(--color-slate-800) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.theme-glass-input:focus {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02), 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+    outline: none !important;
+}
+
+html.dark .theme-glass-input {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--color-slate-100) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.dark .theme-glass-input:focus {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
+}
+
+.theme-glass-input::placeholder {
+    color: var(--color-slate-400) !important;
+}
+
+html.dark .theme-glass-input::placeholder {
+    color: var(--color-slate-500) !important;
+}
+
+/* Header */
+.theme-glass-header {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: var(--shadow-soft-sm) !important;
+    border-radius: 30px !important;
+    margin: 1rem 1.5rem !important;
+    top: 1rem !important;
+    max-width: 95% !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html.dark .theme-glass-header {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Table Rows & Dynamic List Items */
+.theme-glass-table-row {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: 12px !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.theme-glass-table-row:hover {
+    background-color: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+    box-shadow: var(--shadow-soft-sm) !important;
+    transform: translateY(-1px);
+}
+
+html.dark .theme-glass-table-row {
+    background-color: rgba(255, 255, 255, 0.01) !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+
+html.dark .theme-glass-table-row:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(96, 165, 250, 0.2) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Action Buttons */
+.theme-glass-action-btn {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border-radius: 12px !important;
+}
+
 .theme-glass-action-btn:hover {
-    transform: scale(1.02);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-soft-md) !important;
 }
 
 .theme-glass-action-btn:active {
-    transform: scale(0.97);
+    transform: translateY(0) scale(0.98) !important;
 }
 
 /* ==========================================================
-   LIQUID GLASS NAVIGATION BAR
+   LIQUID GLASS NAVIGATION BAR (REDESIGNED: TABS EDITORIAL)
    ========================================================== */
 .liquid-glass-nav-container {
     position: sticky;
     top: 5rem;
-    /* Below the main header */
     z-index: 40;
     display: flex;
     justify-content: center;
     width: 100%;
     padding: 0 1rem;
     pointer-events: none;
-    /* Let clicks pass through container */
     margin-bottom: 2rem;
 }
 
 .liquid-glass-nav {
     pointer-events: auto;
-    /* Re-enable clicks for the nav itself */
-    background: rgba(255, 255, 255, 0.4) !important;
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(16px) !important;
     border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-    border-radius: 9999px;
-    /* Pill shape */
-    padding: 0.5rem 1.5rem;
+    box-shadow: var(--shadow-soft-sm) !important;
+    border-radius: 16px !important;
+    padding: 0.35rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-    overflow-x: auto;
-    /* Allow scrolling on small screens */
-    scrollbar-width: none;
-    /* Hide scrollbar Firefox */
-}
-
-.liquid-glass-nav::-webkit-scrollbar {
-    display: none;
-    /* Hide scrollbar Chrome/Safari */
+    gap: 0.35rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.dark .liquid-glass-nav {
-    background: rgba(15, 23, 42, 0.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    background: rgba(30, 41, 59, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
 }
 
 .liquid-glass-item {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    /* Pill items */
-    color: var(--text-color, #475569);
-    /* slate-600 */
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 12px !important;
+    color: var(--color-slate-500) !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     cursor: pointer;
-    min-width: 80px;
-    position: relative;
-    overflow: hidden;
-}
-
-html.dark .liquid-glass-item {
-    color: #94a3b8;
-    /* slate-400 */
+    background: transparent !important;
+    border: 1px solid transparent !important;
 }
 
 .liquid-glass-item:hover {
-    background: rgba(255, 255, 255, 0.5);
-    color: #0f172a;
-    transform: translateY(-2px);
-}
-
-html.dark .liquid-glass-item:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #f8fafc;
+    background: rgba(59, 130, 246, 0.05) !important;
+    color: var(--color-primary-hover) !important;
 }
 
 .liquid-glass-item.active {
-    background: var(--color-primary, #3b82f6);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: var(--color-primary) !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.05) !important;
+}
+
+html.dark .liquid-glass-item {
+    color: var(--color-slate-400) !important;
+}
+
+html.dark .liquid-glass-item:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--color-slate-100) !important;
 }
 
 html.dark .liquid-glass-item.active {
-    background: var(--theme-primary, var(--color-primary, #3b82f6));
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(96, 165, 250, 0.3) !important;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15) !important;
 }
 
 .liquid-glass-item i {
-    width: 20px;
-    height: 20px;
-    margin-bottom: 2px;
-    transition: transform 0.3s ease;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .liquid-glass-item:hover i {
@@ -1247,218 +1330,887 @@ html.dark .liquid-glass-item.active {
 }
 
 .liquid-glass-item span {
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
-/* ===== THEME-AWARE ACTION BUTTONS ===== */
-.theme-action-btn {
-    background-color: var(--theme-primary, var(--color-primary, #2563eb)) !important;
+/* ===== THEME-AWARE PREMIUM BUTTONS ===== */
+.theme-action-btn, .btn-premium {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover)) !important;
     color: #ffffff !important;
-    transition: all 0.2s ease-in-out;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-.theme-action-btn:hover {
-    background-color: var(--theme-secondary, var(--color-secondary, #1d4ed8)) !important;
-    transform: scale(1.02);
+.theme-action-btn:hover, .btn-premium:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
 }
 
-.theme-action-btn:active {
-    transform: scale(0.98);
+html.dark .theme-action-btn, html.dark .btn-premium {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
 }
 
-html.dark .theme-action-btn {
-    background-color: var(--theme-primary, var(--color-primary, #3b82f6)) !important;
+html.dark .theme-action-btn:hover, html.dark .btn-premium:hover {
+    box-shadow: 0 6px 22px rgba(59, 130, 246, 0.45) !important;
 }
 
-html.dark .theme-action-btn:hover {
-    background-color: var(--theme-secondary, var(--color-secondary, #2563eb)) !important;
+/* Green Premium Button */
+.btn-premium-green {
+    background: linear-gradient(135deg, var(--color-success), var(--color-success-hover)) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-premium-green:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4) !important;
+}
+
+html.dark .btn-premium-green {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35) !important;
+}
+
+html.dark .btn-premium-green:hover {
+    box-shadow: 0 6px 22px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* Red Premium Button */
+.btn-premium-red {
+    background: linear-gradient(135deg, var(--color-danger), var(--color-danger-hover)) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-premium-red:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4) !important;
+}
+
+html.dark .btn-premium-red {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35) !important;
+}
+
+html.dark .btn-premium-red:hover {
+    box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45) !important;
+}
+
+/* Purple Premium Button */
+.btn-premium-purple {
+    background: linear-gradient(135deg, var(--color-indigo), var(--color-indigo-hover)) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-premium-purple:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4) !important;
+}
+
+html.dark .btn-premium-purple {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed) !important;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35) !important;
+}
+
+html.dark .btn-premium-purple:hover {
+    box-shadow: 0 6px 22px rgba(139, 92, 246, 0.45) !important;
+}
+
+/* Amber Premium Button */
+.btn-premium-amber {
+    background: linear-gradient(135deg, var(--color-warning), var(--color-warning-hover)) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-premium-amber:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4) !important;
+}
+
+html.dark .btn-premium-amber {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35) !important;
+}
+
+html.dark .btn-premium-amber:hover {
+    box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45) !important;
 }
 
 /* Theme Outline Button */
 .theme-outline-btn {
     background-color: transparent !important;
-    color: var(--text-color, #334155) !important;
-    border-color: var(--theme-primary, var(--color-primary, #2563eb)) !important;
-    transition: all 0.2s ease-in-out;
+    color: var(--color-slate-700) !important;
+    border: 1.5px solid var(--color-primary) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--font-display);
+    font-weight: 600 !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .theme-outline-btn:hover {
-    background-color: rgba(37, 99, 235, 0.05) !important;
-    transform: scale(1.02);
+    background-color: rgba(59, 130, 246, 0.05) !important;
+    transform: translateY(-2px) !important;
+    color: var(--color-primary-hover) !important;
 }
 
 html.dark .theme-outline-btn {
-    color: #ffffff !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: var(--color-slate-200) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 html.dark .theme-outline-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    border-color: rgba(255, 255, 255, 0.6) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    color: #ffffff !important;
 }
-/* ── Edit Registro Modal: unifica visual de todos os dropdowns com theme-glass-input ── */
 
-/* Trigger button (Categoria) — mesmo visual do theme-glass-input */
+/* List Item Stagger Animations */
+@keyframes premiumFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stagger-in > * {
+    animation: premiumFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-in > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.16s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.20s; }
+.stagger-in > *:nth-child(6) { animation-delay: 0.24s; }
+.stagger-in > *:nth-child(7) { animation-delay: 0.28s; }
+.stagger-in > *:nth-child(8) { animation-delay: 0.32s; }
+
+/* Edit Registro Modal Style Alignment */
 #edit-registro-modal .dropdown-button {
-    background: rgba(255, 255, 255, 0.5) !important;
-    border: 1px solid rgba(203, 213, 225, 0.6) !important;
-    border-radius: 0.75rem !important;
-    padding: 0.5rem 0.75rem !important;
-    color: #1e293b !important;
-    min-height: 38px;
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(203, 213, 225, 0.7) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    color: var(--color-slate-800) !important;
+    min-height: 44px;
     font-size: 0.875rem !important;
     box-shadow: none !important;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     width: 100%;
-    box-sizing: border-box;
 }
 
 html.dark #edit-registro-modal .dropdown-button {
-    background: rgba(15, 23, 42, 0.4) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
-    color: #f1f5f9 !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--color-slate-100) !important;
 }
 
 #edit-registro-modal .dropdown-button.active,
 #edit-registro-modal .dropdown-button:hover {
     border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
-    background: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
 }
 
 html.dark #edit-registro-modal .dropdown-button.active,
 html.dark #edit-registro-modal .dropdown-button:hover {
-    background: rgba(15, 23, 42, 0.6) !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
 }
 
-#edit-registro-modal .dropdown-button .dropdown-arrow {
-    color: rgba(100, 116, 139, 0.8) !important;
-    transition: transform 0.2s ease;
+/* ── INPUTS GLOBAIS: base (modo claro) ── */
+/* Obs: não usamos background-color aqui pois o browser autofill sobrescreve.
+   Usamos apenas border, color e transition. O fundo é controlado via box-shadow inset. */
+input[type="text"], input[type="password"], input[type="number"],
+input[type="email"], input[type="tel"], input[type="datetime-local"],
+select, textarea {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(203, 213, 225, 0.7) !important;
+    color: var(--color-slate-800) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-#edit-registro-modal .dropdown-button.active .dropdown-arrow {
-    color: var(--color-primary) !important;
-    transform: rotate(180deg);
+input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus,
+input[type="email"]:focus, input[type="tel"]:focus, input[type="datetime-local"]:focus,
+select:focus, textarea:focus {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
 }
 
-/* Containers com posicionamento relativo para o menu ficar sob o botao */
-#edit-registro-modal .custom-dropdown-wrapper {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
+/* ── MODO ESCURO: sobrescreve o fundo dos inputs ── */
+html.dark input[type="text"], html.dark input[type="password"],
+html.dark input[type="number"], html.dark input[type="email"],
+html.dark input[type="tel"], html.dark input[type="datetime-local"],
+html.dark select, html.dark textarea {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: var(--color-slate-100) !important;
 }
 
-#edit-registro-modal .custom-dropdown {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
+html.dark input[type="text"]:focus, html.dark input[type="password"]:focus,
+html.dark input[type="number"]:focus, html.dark input[type="email"]:focus,
+html.dark input[type="tel"]:focus, html.dark input[type="datetime-local"]:focus,
+html.dark select:focus, html.dark textarea:focus {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
 }
 
-/* Menu posicionado absolutamente, mesmo tamanho do botao-pai */
-#edit-registro-modal .dropdown-menu {
-    position: absolute !important;
-    top: 100%;
-    left: 0 !important;
-    right: 0 !important;
-    width: auto !important;
-    z-index: 10025 !important;
-    border-radius: 0.5rem !important;
-    max-height: 240px !important;
-    overflow-y: auto !important;
-    margin-top: 4px;
+/* ── AUTOFILL FIX (CRÍTICO) ──────────────────────────────────────────────────
+   Browsers (Chrome, Edge, Safari, Firefox) aplicam seu próprio estilo de fundo
+   em campos autopreenchidos (autofill). Esse estilo IGNORA background-color e
+   !important — é o único comportamento no CSS onde !important não é suficiente.
+
+   SOLUÇÃO: usar -webkit-box-shadow com inset de 1000px para "pintar por cima"
+   do fundo do autofill sem alterar o fundo real do elemento.
+
+   Para texto branco em campos escuros: -webkit-text-fill-color sobrescreve a cor
+   do texto dentro de campos autopreenchidos.
+─────────────────────────────────────────────────────────────────────────────── */
+
+/* Modo Claro: fundo branco suave no autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.9) inset !important;
+    -webkit-text-fill-color: var(--color-slate-800) !important;
+    caret-color: var(--color-slate-800) !important;
+    border-color: rgba(203, 213, 225, 0.7) !important;
+    /* Atrasa a remoção do estilo de autofill para suavizar transição */
+    transition: background-color 9999s ease-in-out 0s, color 9999s ease-in-out 0s !important;
 }
 
-/* Bicicleta custom dropdown wrapper — precisa de posição relativa para o menu absoluto */
-#edit-registro-bike-custom-dropdown {
-    position: relative !important;
+/* Modo Escuro: fundo escuro no autofill — a correção principal */
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark input:-webkit-autofill:active {
+    /* O box-shadow inset de 1000px usa uma cor quase idêntica ao fundo com rgba(0,0,0,0.3) 
+       para que campos autofilled e normais fiquem EXATAMENTE iguais. */
+    -webkit-box-shadow: 0 0 0 1000px #080c16 inset !important;
+    -webkit-text-fill-color: var(--color-slate-100) !important;
+    caret-color: var(--color-slate-100) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    transition: background-color 9999s ease-in-out 0s, color 9999s ease-in-out 0s !important;
 }
 
-/* ─── Filtro de Usuário — Aba Auditoria (select nativo estilizado) ── */
-.audit-select-wrapper {
-    position: relative;
+/* Firefox: não suporta -webkit-autofill, mas respeita filter */
+@-moz-document url-prefix() {
+    html.dark input {
+        filter: none;
+    }
+}
+
+/* Clean Login Card Layout */
+#login-container {
+    background: radial-gradient(circle at top, #f8fafc 0%, #f1f5f9 100%) !important;
+}
+
+html.dark #login-container {
+    background: radial-gradient(circle at top, #0b0f19 0%, #060813 100%) !important;
+}
+
+#login-container .theme-glass-panel {
+    background: var(--glass-bg-light) !important;
+    backdrop-filter: blur(var(--glass-blur-light)) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(190%) !important;
+    border: 1px solid var(--glass-border-light) !important;
+    box-shadow: var(--shadow-soft-lg) !important;
+    border-radius: 24px !important;
+    padding: 3rem !important;
+    max-width: 440px !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark #login-container .theme-glass-panel {
+    background: var(--glass-bg-dark) !important;
+    backdrop-filter: blur(var(--glass-blur-dark)) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-dark)) saturate(150%) !important;
+    border: 1px solid var(--glass-border-dark) !important;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ========================================================
+   SPA Layout (100vh) - Adaptável à tela
+======================================================== */
+
+.app-viewport {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#app-container, #app {
+    min-height: 0;
+}
+
+.app-scrollable-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    /* Custom scrollbar for better appearance */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.app-scrollable-content::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.app-scrollable-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.app-scrollable-content::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 10px;
+}
+
+.app-scrollable-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.5);
+}
+
+/* ================================================================
+   MOBILE-FIRST RESPONSIVE SYSTEM
+   Hierarquia: base = mobile (< 640px), escalando progressivamente
+   Breakpoints baseados em ponto de quebra do conteúdo, não em devices.
+
+   Escala:
+   <375px  → relógios/ultra-small (clamp mínimo)
+   375-639 → smartphones (coluna única, bottom nav)
+   640-767 → tablets portátil (2 colunas)
+   768-1023→ tablets paisagem (nav horizontal)
+   1024+   → desktop/ultrawide (grid completo)
+================================================================ */
+
+/* ── 1. OVERFLOW LOCKDOWN GLOBAL
+   Previne scroll horizontal indesejado em qualquer resolução.
+   html/body nunca excedem 100vw. ── */
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%; /* Evita auto-zoom de fonte no iOS */
+}
+
+/* ── 2. SAFE AREA INSET SUPPORT (iPhone Notch / Android Gestures)
+   Usa env() para respeitar as áreas reservadas da UI nativa.
+   Garante que conteúdo nunca fique atrás de gestos do sistema. ── */
+:root {
+    --safe-top:    env(safe-area-inset-top,    0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left:   env(safe-area-inset-left,   0px);
+    --safe-right:  env(safe-area-inset-right,  0px);
+}
+
+.safe-padding {
+    padding-left:  max(1rem, var(--safe-left));
+    padding-right: max(1rem, var(--safe-right));
+}
+
+/* ── 3. FLUID TYPOGRAPHY ENGINE (clamp)
+   Fontes escalam suavemente entre resoluções mínima e máxima.
+   Fórmula: clamp(mínimo, valor-fluido, máximo)
+   Elimina "degraus" bruscos ao trocar de breakpoint. ── */
+
+/* Títulos Display (h1 principal de seções) */
+h1, .text-display {
+    font-size: clamp(1.5rem, 4vw + 0.5rem, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+/* Subtítulos / Headings de Seção */
+h2, .text-heading {
+    font-size: clamp(1.125rem, 2.5vw + 0.25rem, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+/* Texto de Corpo — legível em todos os tamanhos */
+body, p, .text-body {
+    font-size: clamp(0.875rem, 1.5vw + 0.25rem, 1rem);
+    line-height: 1.65;
+}
+
+/* Labels e metadados */
+.text-label, label, .text-xs {
+    font-size: clamp(0.6875rem, 1vw + 0.125rem, 0.75rem);
+}
+
+/* ── 4. TOUCH TARGETS — ERGONOMIA MÍNIMA 44×44px (WCAG 2.5.5)
+   Garante que todos os elementos interativos sejam atingíveis
+   com o polegar em qualquer dispositivo touch. ── */
+button,
+a,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+.liquid-glass-item,
+.modal-close,
+.dropdown-button,
+.dropdown-option {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Exceção para botões de largura total (evitar forçar width em full-width buttons) */
+button[class*="w-full"],
+.w-full button {
+    min-width: unset;
     width: 100%;
 }
 
-.audit-native-select {
+/* ── 5. HOVER GUARD — Touch devices não disparam :hover acidentalmente
+   @media (hover: none) cobre dispositivos touch sem mouse.
+   Removemos transformações de hover que causariam flickers. ── */
+@media (hover: none) {
+    .theme-glass-panel:hover {
+        transform: none !important;
+        box-shadow: var(--shadow-soft-md) !important;
+    }
+    .theme-glass-action-btn:hover {
+        transform: none !important;
+    }
+    .btn-premium:hover,
+    .btn-premium-green:hover,
+    .btn-premium-red:hover,
+    .btn-premium-purple:hover,
+    .btn-premium-amber:hover {
+        transform: none !important;
+    }
+    .liquid-glass-item:hover {
+        background: transparent !important;
+        color: var(--color-slate-500) !important;
+    }
+    /* Mantém o :active para feedback visual no toque */
+    button:active,
+    a:active,
+    [role="button"]:active {
+        transform: scale(0.97);
+        transition: transform 0.1s ease;
+    }
+}
+
+/* ── 6. MODAL FULL-SCREEN EM MOBILE
+   Em telas pequenas, modais devem ocupar toda a tela com scroll interno.
+   Isso evita que o fundo da página role junto ao modal (body-scroll leak). ── */
+@media (max-width: 639px) {
+    /* O backdrop ocupa tela cheia — sem mudança */
+    
+    /* O conteúdo do modal ocupa 100dvh com layout flex */
+    .modal-content {
+        border-radius: 1.25rem 1.25rem 0 0 !important; /* Sheet modal (bottom-up) */
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Centralizador do modal vira alinhamento de bottom sheet */
+    .modal-content-wrapper,
+    [class*="min-h-screen"][class*="flex"][class*="items-center"] {
+        align-items: flex-end !important;
+    }
+
+    /* Indicador de arraste (drag handle visual) */
+    .modal-content::before {
+        content: '';
+        display: block;
+        width: 2.5rem;
+        height: 0.25rem;
+        background: rgba(148, 163, 184, 0.5);
+        border-radius: 9999px;
+        margin: 0.75rem auto 0;
+    }
+}
+
+/* ── 7. TABELAS ADAPTATIVAS → CARDS EMPILHADOS
+   .responsive-table transforma tabela em cards em telas < 640px.
+   Cada linha vira um card com label:valor empilhados verticalmente.
+   Isso preserva legibilidade sem scroll horizontal em tabelas complexas. ── */
+.responsive-table {
     width: 100%;
-    appearance: none;
-    -webkit-appearance: none;
-    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    border-collapse: collapse;
+}
+
+@media (max-width: 639px) {
+    .responsive-table thead {
+        display: none; /* Esconde cabeçalho — labels via data-label */
+    }
+    .responsive-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft-sm);
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    html.dark .responsive-table tr {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.625rem 1rem;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        font-size: 0.875rem;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .responsive-table td:last-child {
+        border-bottom: none;
+    }
+    /* Label extraído via atributo data-label="Nome da Coluna" */
+    .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-slate-500);
+        flex-shrink: 0;
+    }
+}
+
+/* ── 8. SCROLL HORIZONTAL CONTROLADO (Para tabelas que precisam de scroll)
+   Alternativa à transformação em cards — scroll horizontal com
+   overscroll contido para não afetar o scroll da página. ── */
+.scroll-x-container {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; /* Momentum scroll iOS */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
     border-radius: 0.75rem;
-    border: 1px solid #e2e8f0;
-    background-color: white;
-    color: #334155;
-    font-size: 0.875rem;
-    font-weight: 500;
+}
+
+.scroll-x-container table {
+    min-width: 600px; /* Força a tabela a não quebrar antes deste tamanho */
+}
+
+/* ── 9. BOTTOM NAVIGATION BAR (Mobile)
+   Substituição da navegação horizontal (liquid-glass-nav) em telas mobile.
+   Exibida fixada na base da tela com padding de safe area para iPhones. ── */
+.mobile-bottom-nav {
+    display: none; /* Oculto por padrão — visível só em mobile */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding-bottom: var(--safe-bottom);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid rgba(226, 232, 240, 0.6);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+}
+
+html.dark .mobile-bottom-nav {
+    background: rgba(15, 23, 42, 0.85);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-bottom-nav-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.5rem 0.25rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
     cursor: pointer;
+    color: var(--color-slate-400);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    min-width: 52px;
+    min-height: 48px;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+}
+
+.mobile-nav-item span {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+}
+
+.mobile-nav-item.active {
+    color: var(--color-primary);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.mobile-nav-item i {
+    width: 20px;
+    height: 20px;
+}
+
+@media (max-width: 767px) {
+    .mobile-bottom-nav {
+        display: block;
+    }
+
+    /* Espaço reservado no conteúdo para a bottom nav não sobrepor */
+    .app-scrollable-content,
+    main {
+        padding-bottom: calc(4.5rem + var(--safe-bottom));
+    }
+
+    /* Oculta a nav horizontal em mobile — substituída pela bottom bar */
+    .liquid-glass-nav-container {
+        display: none !important;
+    }
+}
+
+/* ── 10. GRID RESPONSIVO UTILITÁRIO
+   Sistema de grid fluido baseado em ponto de quebra de conteúdo,
+   não em devices específicos. ── */
+
+/* Layout de cards: 1 → 2 → 3 → 4 colunas progressivamente */
+.grid-responsive-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 480px) {
+    .grid-responsive-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .grid-responsive-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .grid-responsive-cards {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+/* Layout de stats (1 → 2 → 4) */
+.grid-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+}
+
+@media (min-width: 768px) {
+    .grid-stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+/* ── 11. ASPECT RATIO LOCKDOWN para imagens
+   Previne CLS (Cumulative Layout Shift) enquanto imagens carregam.
+   object-fit: cover garante proporção sem distorção. ── */
+.img-aspect-square {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
+}
+
+.img-aspect-bike {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Em telas muito pequenas, imagens pesadas são ocultadas */
+@media (max-width: 374px) {
+    .hide-on-tiny {
+        display: none !important;
+    }
+    .img-aspect-bike {
+        aspect-ratio: 16 / 9; /* Mais estreito para ganhar vertical */
+    }
+}
+
+/* ── 12. HEADER/NAVBAR RESPONSIVO
+   Em mobile: height reduzida, título abreviado, padding seguro.
+   Em desktop: expansão completa com logo e info do usuário. ── */
+@media (max-width: 639px) {
+    .theme-glass-header {
+        margin: 0.5rem !important;
+        border-radius: 16px !important;
+        padding: 0 0.75rem !important;
+    }
+
+    /* Oculta textos secundários do header em telas muito pequenas */
+    .header-subtitle {
+        display: none;
+    }
+}
+
+/* ── 13. MODAL BODY-SCROLL LOCK
+   Quando um modal está aberto, impede o scroll do corpo da página.
+   Aplicado via JS com body.modal-open. ── */
+body.modal-open {
+    overflow: hidden;
+    /* Em iOS Safari, position:fixed é necessário para bloquear scroll */
+    position: fixed;
+    width: 100%;
+}
+
+/* ── 14. LIQUID GLASS NAV — WRAPPING em telas intermediárias
+   Em tablets (640-767px), a nav pode ter múltiplas linhas se necessário.
+   Em telas menores, é substituída pela bottom nav. ── */
+@media (min-width: 640px) and (max-width: 767px) {
+    .liquid-glass-nav {
+        flex-wrap: wrap !important;
+        max-width: 95vw;
+        gap: 0.25rem !important;
+    }
+    .liquid-glass-item span {
+        font-size: 0.7rem !important;
+    }
+}
+
+/* ── 15. DOBRÁVEIS / FOLDABLE SCREEN SUPPORT
+   @media (max-width: 280px) cobre telas ultra-estreitas como o exterior
+   de dobráveis (Galaxy Z Fold fechado: 260px de largura). ── */
+@media (max-width: 280px) {
+    body {
+        font-size: 12px;
+    }
+    .liquid-glass-nav-container,
+    .mobile-bottom-nav {
+        font-size: 0.6rem;
+    }
+    .mobile-nav-item span {
+        display: none; /* Oculta labels, deixa só ícones */
+    }
+    h1, .text-display {
+        font-size: 1.125rem !important;
+    }
+}
+
+/* ── 16. CONTAINER RESPONSIVO FLUIDO (substitui max-w fixos)
+   Margem lateral progride de 1rem (mobile) até 5% (ultrawide).
+   Garante que o conteúdo nunca encoste nas bordas em nenhuma resolução. ── */
+.container-fluid {
+    width: 100%;
+    padding-left:  max(1rem, calc(5vw - 1rem));
+    padding-right: max(1rem, calc(5vw - 1rem));
+    margin: 0 auto;
+}
+
+@media (min-width: 1400px) {
+    .container-fluid {
+        max-width: 1400px;
+        padding-left:  2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* ── 17. FOCUS VISIBLE — Acessibilidade de teclado
+   Garante que elementos interativos sejam visíveis durante navegação
+   por teclado (Tab), sem mostrar outline durante uso com mouse/touch. ── */
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+:focus:not(:focus-visible) {
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
-.audit-native-select:hover {
-    border-color: #cbd5e1;
+/* ── 18. PRINT / A11Y — Tela de impressão básica
+   Oculta elementos de navegação e UI ao imprimir. ── */
+@media print {
+    .mobile-bottom-nav,
+    .liquid-glass-nav-container,
+    nav,
+    header,
+    .modal-backdrop {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .theme-glass-panel {
+        background: white !important;
+        backdrop-filter: none !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+    }
 }
 
-.audit-native-select:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
-}
-
-html.dark .audit-native-select {
-    background: rgba(15, 23, 42, 0.6) !important;
-    border-color: #475569 !important;
-    color: #e2e8f0 !important;
-    color-scheme: dark;
-}
-
-html.dark .audit-native-select:hover {
-    border-color: #60a5fa !important;
-}
-
-html.dark .audit-native-select:focus {
-    border-color: #60a5fa !important;
-    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2) !important;
-}
-
-html.dark .audit-native-select option {
-    background-color: #1e293b;
-    color: #e2e8f0;
-}
-
-.audit-select-arrow {
-    position: absolute;
-    right: 0.75rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #94a3b8;
-    pointer-events: none;
-    transition: color 0.15s ease;
-}
-
-html.dark .audit-select-arrow {
-    color: #94a3b8 !important;
-}
-
-/* Esconde o botão de calendário nativo dos inputs datetime no modal de edição
-   para evitar que apareça "por baixo" dos dropdowns abertos (limitação do Chromium) */
-#edit-registro-modal input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-    display: none !important;
-}
-
-/* Garante que os itens do dropdown tenham fundo opaco (evita transparência) */
-#edit-registro-modal .dropdown-menu .dropdown-option {
-    background-color: white !important;
-}
-
-html.dark #edit-registro-modal .dropdown-menu .dropdown-option {
-    background-color: #1e293b !important;
-}
-
-html.dark #edit-registro-modal .dropdown-menu .dropdown-option:hover,
-html.dark #edit-registro-modal .dropdown-menu .dropdown-option.selected {
-    background-color: var(--color-primary) !important;
-    color: white !important;
-}

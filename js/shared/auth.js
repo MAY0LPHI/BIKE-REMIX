@@ -45,6 +45,37 @@
 import { Storage } from './storage.js';
 import { logAction } from './audit-logger.js';
 
+// Interceptor global do Fetch para injetar o Token de Autorização automaticamente
+(function() {
+    const originalFetch = window.fetch;
+    window.fetch = async function(url, options = {}) {
+        const token = localStorage.getItem('biciclet_token');
+        if (token && url.toString().includes('/api/')) {
+            const isPublicRoute = url.toString().includes('/api/auth/login') || url.toString().includes('/api/auth/register');
+            if (!isPublicRoute) {
+                options.headers = options.headers || {};
+                if (options.headers instanceof Headers) {
+                    if (!options.headers.has('Authorization')) {
+                        options.headers.append('Authorization', `Bearer ${token}`);
+                    }
+                } else if (Array.isArray(options.headers)) {
+                    const hasAuth = options.headers.some(([key]) => key.toLowerCase() === 'authorization');
+                    if (!hasAuth) {
+                        options.headers.push(['Authorization', `Bearer ${token}`]);
+                    }
+                } else {
+                    const hasAuth = Object.keys(options.headers).some(key => key.toLowerCase() === 'authorization');
+                    if (!hasAuth) {
+                        options.headers['Authorization'] = `Bearer ${token}`;
+                    }
+                }
+            }
+        }
+        return originalFetch(url, options);
+    };
+})();
+
+
 
 const STORAGE_KEY_USERS = 'bicicletario_users';
 const STORAGE_KEY_SESSION = 'bicicletario_session';

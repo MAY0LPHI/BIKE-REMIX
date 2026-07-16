@@ -53,6 +53,7 @@ export class OfflineStorage {
         this.syncQueue = [];
         this.isOnline = navigator.onLine;
         this.apiBaseUrl = API_BASE_URL;
+        this.isSyncing = false;
         this.initEventListeners();
     }
 
@@ -280,26 +281,36 @@ export class OfflineStorage {
             return;
         }
 
-        const pendingOps = await this.getPendingSync();
-
-        if (pendingOps.length === 0) {
-            console.log('✅ Nenhuma operação pendente para sincronizar');
+        if (this.isSyncing) {
+            console.log('🔄 Sincronização em andamento - ignorando chamada concorrente');
             return;
         }
 
-        console.log(`🔄 Sincronizando ${pendingOps.length} operações pendentes...`);
+        this.isSyncing = true;
+        try {
+            const pendingOps = await this.getPendingSync();
 
-        for (const op of pendingOps) {
-            try {
-                await this.syncOperation(op);
-                await this.markAsSynced(op.id);
-            } catch (error) {
-                console.error('❌ Erro ao sincronizar operação:', error);
+            if (pendingOps.length === 0) {
+                console.log('✅ Nenhuma operação pendente para sincronizar');
+                return;
             }
-        }
 
-        console.log('✅ Sincronização concluída');
-        this.showSyncCompleteNotification();
+            console.log(`🔄 Sincronizando ${pendingOps.length} operações pendentes...`);
+
+            for (const op of pendingOps) {
+                try {
+                    await this.syncOperation(op);
+                    await this.markAsSynced(op.id);
+                } catch (error) {
+                    console.error('❌ Erro ao sincronizar operação:', error);
+                }
+            }
+
+            console.log('✅ Sincronização concluída');
+            this.showSyncCompleteNotification();
+        } finally {
+            this.isSyncing = false;
+        }
     }
 
     /**
@@ -392,7 +403,7 @@ export class OfflineStorage {
         if (!indicator) {
             // Cria elementos de forma segura
             const container = document.createElement('div');
-            container.className = 'fixed top-4 right-4 z-[10000] bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center gap-2';
+            container.className = 'fixed top-4 right-4 z-[10000] btn-premium-red text-white px-4 py-2 rounded-lg shadow-lg flex items-center gap-2';
 
             // Ícone SVG
             const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -450,8 +461,8 @@ export class OfflineStorage {
      */
     _createNotification(type, message) {
         const colors = {
-            'online': 'bg-green-500',
-            'sync': 'bg-blue-500'
+            'online': 'btn-premium-green',
+            'sync': 'btn-premium'
         };
         const icons = {
             'online': 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',

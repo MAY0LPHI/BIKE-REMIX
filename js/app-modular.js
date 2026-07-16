@@ -401,25 +401,25 @@ class App {
         const session = Auth.getCurrentSession();
         const html = `
             <div id="password-change-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 w-full max-w-md">
+                <div class="theme-glass-panel rounded-lg shadow-xl p-6 w-full max-w-md">
                     <h2 class="text-xl font-semibold mb-4 text-slate-800 dark:text-slate-100">Mudança de Senha Obrigatória</h2>
                     <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Por segurança, você deve alterar sua senha antes de continuar.</p>
                     <form id="password-change-form">
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nova Senha</label>
-                            <input type="password" id="new-password" required minlength="6" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white">
+                            <input type="password" id="new-password" required minlength="6" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500  dark:text-white">
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mínimo de 6 caracteres</p>
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Confirmar Nova Senha</label>
-                            <input type="password" id="confirm-password" required minlength="6" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white">
+                            <input type="password" id="confirm-password" required minlength="6" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500  dark:text-white">
                         </div>
                         <div id="password-change-error" class="hidden text-red-600 dark:text-red-400 text-sm mb-3"></div>
                         <div class="flex gap-3">
-                            <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors">
+                            <button type="submit" class="flex-1 btn-premium text-white px-4 py-2 rounded-md transition-colors">
                                 Alterar Senha
                             </button>
-                            <button type="button" id="modal-logout-btn" class="px-4 py-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                            <button type="button" id="modal-logout-btn" class="px-4 py-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-md hover:theme-glass-panel  transition-colors">
                                 Sair
                             </button>
                         </div>
@@ -623,9 +623,9 @@ class App {
                     const isOwner = currentUsername && comment.usuario === currentUsername;
                     const canDeleteComment = isOwner || canEditClients;
                     return `
-                        <div class="flex gap-3 p-3 rounded-lg bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600">
+                        <div class="flex gap-3 p-3 rounded-lg theme-glass-panel  border border-slate-200 dark:border-slate-600">
                             <div class="flex-shrink-0">
-                                <div class="flex items-center justify-center w-8 h-8 bg-amber-100 dark:bg-amber-900/30 rounded-full">
+                                <div class="flex items-center justify-center w-8 h-8 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-full">
                                     <i data-lucide="user" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
                                 </div>
                             </div>

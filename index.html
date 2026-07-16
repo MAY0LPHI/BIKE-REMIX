@@ -52,35 +52,45 @@
             }
         }
     </script>
-    <script src="libs/tailwind.min.js?v=99"></script>
-    <script>tailwind.config.darkMode = 'class';</script>
     <!--
       Script de tema IIFE (Immediately Invoked Function Expression)
-      Executado IMEDIATAMENTE ao carregar o HTML, antes do CSS completo carregar.
-      Isso evita o "flash" de tema errado: sem isso, a tela piscaria
-      mostrando o tema claro por uma fração de segundo antes de mudar para o escuro.
-
-      Lógica:
-      - Lê 'themePreference' do LocalStorage (salvo nas Configurações)
-      - Valores possíveis: 'dark', 'light', 'system'
-      - Se for 'system', verifica a preferência do sistema operacional
-      - Adiciona ou remove a classe 'dark' do <html> imediatamente
+      DEVE ser executado ANTES do tailwind.min.js para evitar FOUC.
+      Aplica a classe 'dark' e o background correto antes da primeira pintura.
     -->
     <script>
         (function () {
             try {
-                const savedTheme = localStorage.getItem('themePreference') || 'system';
-                const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var savedTheme = localStorage.getItem('themePreference') || 'system';
+                var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var isDark = savedTheme === 'dark' || (savedTheme === 'system' && systemDark);
 
-                if (savedTheme === 'dark' || (savedTheme === 'system' && systemDark)) {
+                if (isDark) {
                     document.documentElement.classList.add('dark');
                 } else {
                     document.documentElement.classList.remove('dark');
                 }
+
+                // ── ANTI-FLASH (FOUC Fix): aplica o background ANTES do CSS/Tailwind carregar.
+                // Sem isso, o body fica branco por ms até o Tailwind aplicar dark:from-slate-900.
+                var bgDark  = 'linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%)';
+                var bgLight = 'linear-gradient(135deg,#eff6ff 0%,#f1f5f9 100%)';
+                document.documentElement.style.background = isDark ? bgDark : bgLight;
+                window.__themeBgApplied = true;
             } catch (e) {
                 console.warn('Erro ao aplicar tema inicial:', e);
             }
         })();
+    </script>
+    <script src="libs/tailwind.min.js?v=99"></script>
+    <script>
+        tailwind.config.darkMode = 'class';
+        // Remove o background inline após o Tailwind processar as classes do body.
+        // requestAnimationFrame garante que o Tailwind já pintou antes de limpar.
+        if (window.__themeBgApplied) {
+            requestAnimationFrame(function() {
+                document.documentElement.style.background = '';
+            });
+        }
     </script>
     <!-- Lucide Icons: biblioteca de ícones SVG. Usada em todo o sistema com <i data-lucide="nome-do-icone"> -->
     <script src="libs/lucide.js?v=1" defer></script>
@@ -94,6 +104,11 @@
       Carregado ANTES do app-modular.js pois outros módulos dependem dele.
     -->
     <script src="js/shared/platform.js"></script>
+
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Estilos personalizados do sistema (cores, componentes customizados, animações) -->
     <link rel="stylesheet" href="style.css?v=5">
@@ -209,21 +224,23 @@
             -->
             <header
                 class="theme-glass-header sticky top-4 z-50 mx-4 lg:mx-auto max-w-[95%] rounded-[2rem] lg:rounded-full mb-6">
-                <div class="px-3 sm:px-6 py-2 flex flex-col xl:flex-row items-center justify-between gap-3 xl:gap-0">
+                <!-- flex-row sempre: garante que logo, nav e user ficam na mesma linha.
+                     flex-wrap permite quebra suave em telas muito estreitas sem empilhar verticalmente. -->
+                <div class="px-3 sm:px-6 py-2 flex flex-row flex-wrap items-center justify-between gap-y-2 gap-x-3">
 
-                    <!-- Esquerda: Logo e nome do sistema -->
+                    <!-- Esquerda: Logo e nome do sistema —— shrink-0 impede que o logo encolha -->
                     <!-- O botão bike-logo-btn abre o guia de atalhos ao ser clicado (via app-modular.js) -->
-                    <div class="flex items-center space-x-3 w-full xl:w-1/4 justify-center xl:justify-start">
+                    <div class="flex items-center space-x-2 shrink-0">
                         <button
                             class="bike-logo-btn text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-all hover:scale-110 focus:outline-none"
                             title="Guia de Atalhos e Tutorial" aria-label="Abrir guia de atalhos">
-                            <i data-lucide="bike" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                            <i data-lucide="bike" class="w-6 h-6"></i>
                         </button>
-                        <div class="text-center xl:text-left">
-                            <h1 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 leading-tight">
+                        <div>
+                            <h1 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight whitespace-nowrap">
                                 Gestão de Bicicletário</h1>
                             <span
-                                class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest hidden sm:block">Shop
+                                class="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest hidden sm:block whitespace-nowrap">Shop
                                 Boulevard V.V.</span>
                         </div>
                     </div>
@@ -281,7 +298,8 @@
                       - #logout-btn: chama handleLogout() no app-modular.js
                       Nota: esta seção é responsiva - elementos reduzidos em telas pequenas
                     -->
-                    <div class="flex items-center justify-center md:justify-end space-x-2 sm:space-x-3 w-full xl:w-1/4">
+                    <!-- Direita: Ações e informações do usuário — shrink-0 + ml-auto fixa à direita na mesma linha -->
+                    <div class="flex items-center shrink-0 ml-auto space-x-2 sm:space-x-3">
                         <a href="/admin-mobile.html" target="_blank" id="admin-mobile-btn"
                             class="flex items-center px-2 sm:px-3 py-1.5 sm:py-2 bg-blue-500/20 dark:bg-blue-500/30 text-blue-700 dark:text-blue-300 rounded-full hover:bg-blue-500/30 dark:hover:bg-blue-500/40 transition-colors"
                             title="Painel Admin Mobile">
@@ -471,7 +489,7 @@
                                     #client-details-placeholder é ocultado
                                   - O item abaixo é um exemplo/placeholder que o JS substitui
                                 -->
-                                <div id="client-list" class="space-y-3 max-h-[40vh] overflow-y-auto pr-2">
+                                <div id="client-list" class="stagger-in space-y-3 max-h-[40vh] overflow-y-auto pr-2">
                                     <div class="client-item p-3 rounded-lg border border-slate-200 theme-glass-table-row backdrop-blur-md hover:border-blue-400 cursor-pointer transition-colors dark:border-slate-700 dark:hover:bg-slate-700/50 dark:hover:border-blue-500 "
                                         data-id="288ac6a1-2cfe-4427-bee1-97e214349f24">
                                         <p class="font-semibold text-slate-800 dark:text-slate-100">Marcelo Jorge</p>
@@ -619,7 +637,7 @@
                                         <th class="font-semibold text-slate-600 dark:text-slate-300 p-3">Ação</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody class="stagger-in">
 
                                     <tr class="border-b border-slate-100 dark:border-slate-700">
                                         <td class="p-3 align-top">
@@ -1329,7 +1347,7 @@
                                 Adicionar Usuário
                             </button>
                         </div>
-                        <div id="users-list" class="space-y-4">
+                        <div id="users-list" class="stagger-in space-y-4">
                         </div>
                     </div>
 

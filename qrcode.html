@@ -7,45 +7,71 @@
     <title>QR Code - Estação BICICLET</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="libs/tailwind.min.js"></script>
+    <script>
+        (function () {
+            try {
+                const theme = localStorage.getItem('biciclet_theme') || 'dark';
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: #f8fafc;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0f172a;
+            }
         }
     </style>
 </head>
 
-<body>
-    <div class="container max-w-2xl mx-auto p-4">
-        <div class="bg-white rounded-lg shadow-xl p-8 text-center">
-            <h1 class="text-4xl font-bold mb-2">🚲 BICICLET</h1>
-            <p class="text-xl text-gray-600 mb-8">Sistema de Gerenciamento de Bicicletário</p>
+<body class="theme-glass-panel min-h-screen flex items-center justify-center text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+    <div class="container max-w-lg mx-auto p-6">
+        <div class="theme-glass-panel rounded-xl shadow-sm p-8 text-center transition-colors duration-300">
+            <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-2">🚲 BICICLET</h1>
+            <p class="text-lg text-slate-500 dark:text-slate-400 mb-8">Sistema de Gerenciamento de Bicicletário</p>
 
             <div id="qrContainer" class="mb-8">
                 <div class="animate-pulse">
-                    <div class="h-64 w-64 bg-gray-200 rounded mx-auto"></div>
+                    <div class="h-64 w-64 theme-glass-panel   rounded-xl mx-auto"></div>
                 </div>
             </div>
 
             <div class="text-center">
-                <p class="text-2xl font-bold mb-4">Escaneie o QR Code</p>
-                <p class="text-gray-600 mb-2">Use a câmera do seu celular para:</p>
-                <ul class="text-left inline-block text-gray-700 space-y-2">
-                    <li>✓ Fazer login no sistema</li>
-                    <li>✓ Criar uma nova conta</li>
-                    <li>✓ Registrar entrada/saída de bicicletas</li>
-                </ul>
+                <p class="text-xl font-bold text-slate-800 dark:text-white mb-4">Escaneie o QR Code</p>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Use a câmera do seu celular para:</p>
+                <div class="inline-block text-left">
+                    <ul class="text-slate-600 dark:text-slate-300 space-y-2 text-sm">
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Fazer login no sistema
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Criar uma nova conta
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Registrar entrada/saída de bicicletas
+                        </li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="mt-8 pt-8 border-t">
-                <p class="text-sm text-gray-500">
-                    Estação: <span id="stationName" class="font-semibold">Carregando...</span>
+            <div class="mt-8 pt-8 border-t border-slate-100 dark:border-slate-700/50">
+                <p class="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                    Estação: <span id="stationName" class="font-semibold text-slate-700 dark:text-slate-300">Carregando...</span>
                 </p>
                 <button id="btnRefresh"
-                    class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    class="mt-4 btn-premium text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     Atualizar QR Code
                 </button>
             </div>
@@ -70,11 +96,11 @@
                     qrContainer.innerHTML = `
                         <img src="${data.qr_code}" 
                              alt="QR Code" 
-                             class="mx-auto w-64 h-64 border-4 border-gray-300 rounded-lg shadow-lg">
+                             class="mx-auto w-64 h-64  rounded-xl p-2 theme-glass-panel">
                     `;
                 } else {
                     qrContainer.innerHTML = `
-                        <div class="text-red-500">
+                        <div class="text-rose-500 p-4 border border-rose-200 dark:border-rose-900/30 bg-rose-50 rounded-xl">
                             <p class="font-bold">Erro ao gerar QR Code</p>
                             <p class="text-sm">${data.error || 'Tente novamente'}</p>
                         </div>
@@ -82,7 +108,7 @@
                 }
             } catch (error) {
                 qrContainer.innerHTML = `
-                    <div class="text-red-500">
+                    <div class="text-rose-500 p-4 border border-rose-200 dark:border-rose-900/30 bg-rose-50 rounded-xl">
                         <p class="font-bold">Erro de conexão</p>
                         <p class="text-sm">Verifique sua conexão e tente novamente</p>
                     </div>

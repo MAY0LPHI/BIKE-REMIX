@@ -318,8 +318,22 @@ export class AuditLogger {
         if (d.formato) details.push(`Formato: ${d.formato}`);
         if (d.resultado) details.push(`Resultado: ${d.resultado}`);
         if (d.periodo) {
-            const inicio = d.periodo.inicio ? new Date(d.periodo.inicio).toLocaleDateString('pt-BR') : 'Início';
-            const fim = d.periodo.fim ? new Date(d.periodo.fim).toLocaleDateString('pt-BR') : 'Hoje';
+            const formatLocalDateString = (dateStr, fallback) => {
+                if (!dateStr) return fallback;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+                    const parts = dateStr.split('-');
+                    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+                }
+                try {
+                    const date = new Date(dateStr);
+                    if (isNaN(date.getTime())) return dateStr;
+                    return date.toLocaleDateString('pt-BR');
+                } catch (e) {
+                    return dateStr;
+                }
+            };
+            const inicio = formatLocalDateString(d.periodo.inicio, 'Início');
+            const fim = formatLocalDateString(d.periodo.fim, 'Hoje');
             details.push(`Período: ${inicio} até ${fim}`);
         }
 

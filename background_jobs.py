@@ -230,7 +230,8 @@ class ImportWorker:
                     job_id, i + 1,
                     f'Salvando registro {i + 1} de {len(registros)}...'
                 )
-                time.sleep(0.01)
+                if (i + 1) % 50 == 0 or (i + 1) == len(registros):
+                    time.sleep(0.01)
             
             self.job_manager.complete_job(job_id, {
                 'imported': len(registros)
@@ -307,19 +308,30 @@ class ImportWorker:
                 else:
                     self._save_registro_json(registro)
                 current += 1
-                self.job_manager.update_progress(
-                    job_id, current,
-                    f'Salvando registro {i + 1} de {len(registros)}...'
-                )
-                time.sleep(0.005)
+                if (i + 1) % 50 == 0 or (i + 1) == len(registros):
+                    self.job_manager.update_progress(
+                        job_id, current,
+                        f'Salvando registro {i + 1} de {len(registros)}...'
+                    )
+                    time.sleep(0.005)
             
+            # Efetivamente restaura os usuários do backup no OfflineAuthManager
+            if usuarios:
+                try:
+                    from auth_manager import get_auth_manager
+                    auth_mgr = get_auth_manager()
+                    auth_mgr.restore_users_from_backup(usuarios)
+                except Exception as ex:
+                    logger.error(f"Erro ao restaurar usuários do backup: {ex}")
+
             for i, usuario in enumerate(usuarios):
                 current += 1
-                self.job_manager.update_progress(
-                    job_id, current,
-                    f'Salvando usuário {i + 1} de {len(usuarios)}...'
-                )
-                time.sleep(0.01)
+                if (i + 1) % 10 == 0 or (i + 1) == len(usuarios):
+                    self.job_manager.update_progress(
+                        job_id, current,
+                        f'Salvando usuário {i + 1} de {len(usuarios)}...'
+                    )
+                    time.sleep(0.01)
             
             if categorias:
                 if storage_mode == 'sqlite' and self.db_manager:

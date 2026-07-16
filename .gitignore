@@ -93,3 +93,8 @@ Bicicletario_Portatil.zip
 
 
 .git.backup.*
+
+# Dados gerados pelo navegador e runtime local
+dados/navegador/
+scripts/runtime/
+scripts/dados/
